@@ -1,6 +1,6 @@
-# Goldberg Revisited, Part —: the Tetrahedra (Lean 4)
+# Goldberg/Hill Revisited; the Tetrahedra (Lean 4)
 
-DICTO · Goldberg's Space-Fillers Revisited: Knowns and Unknowns. Part —: The Tetrahedra · with Claude (Anthropic).
+DICTO · Goldberg/Hill Revisited; the Tetrahedra · with Claude (Anthropic).
 
 Every member of each of Goldberg's three families of tetrahedra (M. Goldberg, "Three infinite families of
 tetrahedral space-fillers", J. Combin. Theory A 16 (1974) 348–354; Hill's three types of 1895), Sommerville's four
