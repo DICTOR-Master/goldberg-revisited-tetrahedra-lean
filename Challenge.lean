@@ -121,6 +121,20 @@ noncomputable def dihedralSum (p q r s : Space) : ℝ :=
   dihedral p q r s + dihedral p r q s + dihedral p s q r + dihedral q r p s + dihedral q s p r +
     dihedral r s p q
 
+/-- **a row of Goldberg's tables**: the six edge lengths and the six dihedral angles of the tetrahedron
+`A B C D`, both in the order `AB, AC, AD, BC, BD, CD` (the angle at `AB` is `dihedral A B C D`, and so on) -/
+def TetraRow (A B C D : Space) (lAB lAC lAD lBC lBD lCD θAB θAC θAD θBC θBD θCD : ℝ) : Prop :=
+  dist A B = lAB ∧ dist A C = lAC ∧ dist A D = lAD ∧ dist B C = lBC ∧ dist B D = lBD ∧ dist C D = lCD ∧
+    dihedral A B C D = θAB ∧ dihedral A C B D = θAC ∧ dihedral A D B C = θAD ∧ dihedral B C A D = θBC ∧
+    dihedral B D A C = θBD ∧ dihedral C D A B = θCD
+
+/-- **the six edge lengths of `A B C D`, multiplied by `k`**, in the order `AB, AC, AD, BC, BD, CD`. Two
+tetrahedra whose corners, in a given order, have the same six lengths are congruent; with a factor `k` they are
+similar (Hill gives his tetrahedra by their lengths in his own unit) -/
+def ScaledLengths (k : ℝ) (A B C D : Space) (lAB lAC lAD lBC lBD lCD : ℝ) : Prop :=
+  k * dist A B = lAB ∧ k * dist A C = lAC ∧ k * dist A D = lAD ∧ k * dist B C = lBC ∧ k * dist B D = lBD ∧
+    k * dist C D = lCD
+
 -- END DEFINITIONS
 
 /-- **Goldberg's first family: every member fills space** -/
@@ -180,6 +194,152 @@ theorem baumgartnerT2_AD :
 theorem baumgartnerT2_BD :
     Real.cos (dihedral !₂[0, 0, 0] !₂[1 / 2, -1 / 2, 3 / 2] !₂[1, 1, 1] !₂[0, 0, 2]) = √3 / 6 ∧
       dihedral !₂[0, 0, 0] !₂[1 / 2, -1 / 2, 3 / 2] !₂[1, 1, 1] !₂[0, 0, 2] < π / 2 := by
+  sorry
+
+
+/-! ## Goldberg's tables cell by cell, the angle sums, Hill's types and Edmonds's two values
+
+Every printed length and dihedral angle of Goldberg's Table II (three families, every `a > 0`, edge `e = 1`) and
+Table I (in Goldberg's lettering), as rows `TetraRow`; the angle sums; the printed values that fail; Hill's three types
+and his tetrahedra of Art. 9 as `ScaledLengths` (six lengths in a given vertex order: congruence, or similarity with
+the factor shown); Edmonds's two equations of case (xi). -/
+
+/-- **Goldberg's Table II, first family `ABCD`, every cell** (lengths `AB` to `CD`, then the dihedral angles; `e = 1`, `b = √(1 + a²)`, `c = √(1 + 4a²)`, `sin α = b/c`) -/
+theorem goldbergTetra1_table (a : ℝ) (ha : 0 < a) :
+    TetraRow (!₂[0, 0, 0] : Space) (!₂[1, 0, a] : Space) (!₂[1/2, √3/2, 2*a] : Space) (!₂[0, 0, 3*a] : Space)
+      (√(1 + a ^ 2)) (√(1 + 4 * a ^ 2)) (3 * a) (√(1 + a ^ 2)) (√(1 + 4 * a ^ 2)) (√(1 + a ^ 2)) (Real.arcsin (√(1 + a ^ 2) / √(1 + 4 * a ^ 2))) (π / 2) (π / 3) (π - 2 * Real.arcsin (√(1 + a ^ 2) / √(1 + 4 * a ^ 2))) (π / 2) (Real.arcsin (√(1 + a ^ 2) / √(1 + 4 * a ^ 2))) := by
+  sorry
+
+/-- **Goldberg's Table II, second family `ABCG`, every cell** (`sin β = √3 a/2b`; the lengths `BG`, `CG` as printed, `√(4b² - 3a²)/2`) -/
+theorem goldbergTetra2_table (a : ℝ) (ha : 0 < a) :
+    TetraRow (!₂[0, 0, 0] : Space) (!₂[1, 0, a] : Space) (!₂[1/2, √3/2, 2*a] : Space) (!₂[0, 0, 3*a/2] : Space)
+      (√(1 + a ^ 2)) (√(1 + 4 * a ^ 2)) (3 * a / 2) (√(1 + a ^ 2)) (√(4 * √(1 + a ^ 2) ^ 2 - 3 * a ^ 2) / 2) (√(4 * √(1 + a ^ 2) ^ 2 - 3 * a ^ 2) / 2) (Real.arcsin (√(1 + a ^ 2) / √(1 + 4 * a ^ 2))) (π / 2) (π / 3) (π / 2 - Real.arcsin (√(1 + a ^ 2) / √(1 + 4 * a ^ 2))) (π / 2 + Real.arcsin (√3 * a / (2 * √(1 + a ^ 2)))) (π / 2 - Real.arcsin (√3 * a / (2 * √(1 + a ^ 2)))) := by
+  sorry
+
+/-- **Goldberg's Table II, third family `ABDH`, every cell** (in the order `AB, AD, AH, BD, BH, DH`; `sin γ = a/c`; `AH = DH = √(b² + 2c²)/2` as printed) -/
+theorem goldbergTetra3_table (a : ℝ) (ha : 0 < a) :
+    TetraRow (!₂[0, 0, 0] : Space) (!₂[1, 0, a] : Space) (!₂[0, 0, 3*a] : Space) (!₂[3/4, √3/4, 3*a/2] : Space)
+      (√(1 + a ^ 2)) (3 * a) (√(√(1 + a ^ 2) ^ 2 + 2 * √(1 + 4 * a ^ 2) ^ 2) / 2) (√(1 + 4 * a ^ 2)) (√(1 + a ^ 2) / 2) (√(√(1 + a ^ 2) ^ 2 + 2 * √(1 + 4 * a ^ 2) ^ 2) / 2) (Real.arcsin (√(1 + a ^ 2) / √(1 + 4 * a ^ 2))) (π / 6) (π / 2 + Real.arcsin (a / √(1 + 4 * a ^ 2))) (π / 2) (π - 2 * Real.arcsin (√(1 + a ^ 2) / √(1 + 4 * a ^ 2))) (π / 2 - Real.arcsin (a / √(1 + 4 * a ^ 2))) := by
+  sorry
+
+/-- **Goldberg's Table I, Sommerville No. 1, every cell** in Goldberg's lettering -/
+theorem sommerville1_table  :
+    TetraRow (!₂[0, 0, 0] : Space) (!₂[1, 1, 1] : Space) (!₂[1, -1, 1] : Space) (!₂[0, 0, 2] : Space)
+      (√3) (√3) (2) (2) (√3) (√3) (π / 3) (π / 3) (π / 2) (π / 2) (π / 3) (π / 3) := by
+  sorry
+
+/-- **Goldberg's Table I, Sommerville No. 2, every cell** in Goldberg's lettering -/
+theorem sommerville2_table  :
+    TetraRow (!₂[1, 1, 1] : Space) (!₂[0, 0, 0] : Space) (!₂[0, 0, 1] : Space) (!₂[1, -1, 1] : Space)
+      (√3) (√2) (2) (1) (√3) (√2) (π / 3) (π / 2) (π / 4) (π / 2) (π / 3) (π / 2) := by
+  sorry
+
+/-- **Goldberg's Table I, Sommerville No. 3, every cell** in Goldberg's lettering -/
+theorem sommerville3_table  :
+    TetraRow (!₂[1, 1, 1] : Space) (!₂[0, 0, 0] : Space) (!₂[-1, -1, 1] : Space) (!₂[1, -1, 1] : Space)
+      (√3) (2 * √2) (2) (√3) (√3) (2) (π / 3) (π / 2) (π / 4) (π / 3) (2 * π / 3) (π / 4) := by
+  sorry
+
+/-- **Goldberg's Table I, Sommerville No. 4, every cell** in Goldberg's lettering (the angles `180° - θ`, `90° + θ/2` with `cos θ = 2/3`) -/
+theorem sommerville4_table  :
+    TetraRow (!₂[0, 0, 0] : Space) (!₂[1, 1, 1] : Space) (!₂[1, -1, 1] : Space) (!₂[1/2, 0, 1] : Space)
+      (√3) (√3) (√5 / 2) (2) (√5 / 2) (√5 / 2) (π / 6) (π / 6) (π - Real.arccos (2 / 3)) (π / 4) (π / 2 + Real.arccos (2 / 3) / 2) (π / 2 + Real.arccos (2 / 3) / 2) := by
+  sorry
+
+/-- **Goldberg's Table I, Baumgartner's T₂, every cell** in Goldberg's lettering (the angles at `AD` and `BD` as computed: Table I prints them exchanged) -/
+theorem baumgartnerT2_table  :
+    TetraRow (!₂[1, 1, 1] : Space) (!₂[0, 0, 0] : Space) (!₂[0, 0, 2] : Space) (!₂[1/2, -1/2, 3/2] : Space)
+      (√3) (√3) (√11 / 2) (2) (√11 / 2) (√3 / 2) (π / 6) (π / 3) (π / 2 + Real.arcsin (√3 / 6)) (π / 2) (π / 2 - Real.arcsin (√3 / 6)) (π / 3) := by
+  sorry
+
+/-- the angle sum of the first family, as printed: `7π/3` -/
+theorem goldbergTetra1_dihedralSum (a : ℝ) (ha : 0 < a) :
+    dihedralSum (!₂[0, 0, 0] : Space) (!₂[1, 0, a] : Space) (!₂[1/2, √3/2, 2*a] : Space) (!₂[0, 0, 3*a] : Space) = 7 * π / 3 := by
+  sorry
+
+/-- the angle sum of the second family, as printed: `7π/3` -/
+theorem goldbergTetra2_dihedralSum (a : ℝ) (ha : 0 < a) :
+    dihedralSum (!₂[0, 0, 0] : Space) (!₂[1, 0, a] : Space) (!₂[1/2, √3/2, 2*a] : Space) (!₂[0, 0, 3*a/2] : Space) = 7 * π / 3 := by
+  sorry
+
+/-- **the angle sum of the third family is `8π/3 - α`** (Goldberg's Table II prints `7π/3 - α`) -/
+theorem goldbergTetra3_dihedralSum (a : ℝ) (ha : 0 < a) :
+    dihedralSum (!₂[0, 0, 0] : Space) (!₂[1, 0, a] : Space) (!₂[0, 0, 3*a] : Space) (!₂[3/4, √3/4, 3*a/2] : Space) = 8 * π / 3 - Real.arcsin (√(1 + a ^ 2) / √(1 + 4 * a ^ 2)) := by
+  sorry
+
+/-- the printed sum `7π/3 - α` of the third family fails for every member -/
+theorem goldbergTetra3_dihedralSum_ne_printed (a : ℝ) (ha : 0 < a) :
+    dihedralSum (!₂[0, 0, 0] : Space) (!₂[1, 0, a] : Space) (!₂[0, 0, 3*a] : Space) (!₂[3/4, √3/4, 3*a/2] : Space) ≠ 7 * π / 3 - Real.arcsin (√(1 + a ^ 2) / √(1 + 4 * a ^ 2)) := by
+  sorry
+
+/-- the angle sum of Sommerville's No. 1, as printed: 420° = `7π/3` -/
+theorem sommerville1_dihedralSum  :
+    dihedralSum (!₂[0, 0, 0] : Space) (!₂[1, 1, 1] : Space) (!₂[1, -1, 1] : Space) (!₂[0, 0, 2] : Space) = 7 * π / 3 := by
+  sorry
+
+/-- the angle sum of Sommerville's No. 2, as printed: 435° = `29π/12` -/
+theorem sommerville2_dihedralSum  :
+    dihedralSum (!₂[1, 1, 1] : Space) (!₂[0, 0, 0] : Space) (!₂[0, 0, 1] : Space) (!₂[1, -1, 1] : Space) = 29 * π / 12 := by
+  sorry
+
+/-- the angle sum of Sommerville's No. 3, as printed: 420° = `7π/3` -/
+theorem sommerville3_dihedralSum  :
+    dihedralSum (!₂[1, 1, 1] : Space) (!₂[0, 0, 0] : Space) (!₂[-1, -1, 1] : Space) (!₂[1, -1, 1] : Space) = 7 * π / 3 := by
+  sorry
+
+/-- the printed value `90° - φ` at `AD` of `T₂` fails (`sin φ = √3/6`; the angle there is `90° + φ`) -/
+theorem baumgartnerT2_AD_ne_printed :
+    dihedral (!₂[1, 1, 1] : Space) (!₂[1/2, -1/2, 3/2] : Space) (!₂[0, 0, 0] : Space) (!₂[0, 0, 2] : Space) ≠ π / 2 - Real.arcsin (√3 / 6) := by
+  sorry
+
+/-- **Hill's first type is Goldberg's first family.** Hill (1895, Art. 4) gives `ABCD` by `AB = BD = DC = √(1 + r²)`, `AD = BC = 2`, `AC = √(9 - 3r²)` (his unit), `0 < r² < 3`. Read Hill's `A, B, D, C` as Goldberg's `A, B, C, D`: the member `a` with `4r²a² = 3 - r²`, scaled by `2r/√3` (Goldberg's `e` in Hill's unit), has Hill's six lengths -/
+theorem hill_first_type (a r : ℝ) (ha : 0 < a) (hr : 0 < r) (hrel : 4 * r ^ 2 * a ^ 2 = 3 - r ^ 2) :
+    ScaledLengths (2 * r / √3) (!₂[0, 0, 0] : Space) (!₂[1, 0, a] : Space) (!₂[0, 0, 3*a] : Space) (!₂[1/2, √3/2, 2*a] : Space)
+      (√(r ^ 2 + 1)) (√(9 - 3 * r ^ 2)) (2) (2) (√(r ^ 2 + 1)) (√(r ^ 2 + 1)) := by
+  sorry
+
+/-- **Hill's second type is Goldberg's second family.** Hill's `BDJA` (Art. 6, `J` the midpoint of `AC`) with his printed lengths `BD = BA = √(r² + 1)`, `BJ = DJ = √(5r² + 1)/2`, `DA = 2`, `JA = √(9 - 3r²)/2` is Goldberg's `B, C, G, A` of the same member, scaled as in `hill_first_type` -/
+theorem hill_second_type (a r : ℝ) (ha : 0 < a) (hr : 0 < r) (hrel : 4 * r ^ 2 * a ^ 2 = 3 - r ^ 2) :
+    ScaledLengths (2 * r / √3) (!₂[1, 0, a] : Space) (!₂[1/2, √3/2, 2*a] : Space) (!₂[0, 0, 3*a/2] : Space) (!₂[0, 0, 0] : Space)
+      (√(r ^ 2 + 1)) (√(5 * r ^ 2 + 1) / 2) (√(r ^ 2 + 1)) (√(5 * r ^ 2 + 1) / 2) (2) (√(9 - 3 * r ^ 2) / 2) := by
+  sorry
+
+/-- **Hill's third type is Goldberg's third family.** Hill's `ACKB` (Art. 7, `K` the midpoint of `BD`) with his printed lengths `AC = √(9 - 3r²)`, `AK = CK = √(r² + 9)/2`, `AB = √(r² + 1)`, `CB = 2`, `KB = √(r² + 1)/2` is Goldberg's `A, D, H, B` of the same member, scaled as in `hill_first_type` -/
+theorem hill_third_type (a r : ℝ) (ha : 0 < a) (hr : 0 < r) (hrel : 4 * r ^ 2 * a ^ 2 = 3 - r ^ 2) :
+    ScaledLengths (2 * r / √3) (!₂[0, 0, 0] : Space) (!₂[0, 0, 3*a] : Space) (!₂[3/4, √3/4, 3*a/2] : Space) (!₂[1, 0, a] : Space)
+      (√(9 - 3 * r ^ 2)) (√(r ^ 2 + 9) / 2) (√(r ^ 2 + 1)) (√(r ^ 2 + 9) / 2) (2) (√(r ^ 2 + 1) / 2) := by
+  sorry
+
+/-- Hill's first type at `r² = 2` (Art. 9 (A): `AB = BD = DC = CA = √3`, `AD = BC = 2`) is Sommerville's No. 1, with Hill's `A, B, C, D` at `P, R, S, Q` -/
+theorem hill_sommerville1  :
+    ScaledLengths (1) (!₂[0, 0, 0] : Space) (!₂[1, 1, 1] : Space) (!₂[1, -1, 1] : Space) (!₂[0, 0, 2] : Space)
+      (√3) (√3) (2) (2) (√3) (√3) := by
+  sorry
+
+/-- Hill's `ABOD` (Art. 9 (A), `O` the midpoint of `BC`: `AB = BD = √3`, `AO = OD = √2`, `AD = 2`, `BO = 1`) is Sommerville's No. 2 -/
+theorem hill_ABOD_sommerville2  :
+    ScaledLengths (1) (!₂[1, 1, 1] : Space) (!₂[0, 0, 0] : Space) (!₂[0, 0, 1] : Space) (!₂[1, -1, 1] : Space)
+      (√3) (√2) (2) (1) (√3) (√2) := by
+  sorry
+
+/-- **Hill's `MABD` is Sommerville's No. 4** (Art. 9 (B), `M` the centre of the sphere through the corners of the `r² = 2` tetrahedron: `MA = MB = MD = √5/2`, `AB = BD = √3`, `AD = 2`); Goldberg's Table I marks No. 4 "(Not in HILL)" -/
+theorem hill_MABD_sommerville4  :
+    ScaledLengths (1) (!₂[1/2, 0, 1] : Space) (!₂[1, 1, 1] : Space) (!₂[0, 0, 0] : Space) (!₂[1, -1, 1] : Space)
+      (√5 / 2) (√5 / 2) (√5 / 2) (√3) (2) (√3) := by
+  sorry
+
+/-- **Edmonds 2007, case (xi), `p = √(3/2)`**: the tetrahedron with `AB = BC = CD = √(3/2)`, `CA = AD = DB = 1` satisfies `2∠AB + 3∠BC = 2π` and not `2∠CA + 3∠AD = 2π` (Edmonds pp. 294–295 assign the first equation to `p = √(2/3)` and the second to `√(3/2)`: exchanged) -/
+theorem edmonds_three_halves :
+    ScaledLengths (1) (!₂[1/2, 0, √10/8] : Space) (!₂[-1/4, √5/4, -√10/8] : Space) (!₂[1/4, -√5/4, -√10/8] : Space) (!₂[-1/2, 0, √10/8] : Space) (√(3 / 2)) 1 1 (√(3 / 2)) 1 (√(3 / 2)) ∧
+      2 * dihedral (!₂[1/2, 0, √10/8] : Space) (!₂[-1/4, √5/4, -√10/8] : Space) (!₂[1/4, -√5/4, -√10/8] : Space) (!₂[-1/2, 0, √10/8] : Space) + 3 * dihedral (!₂[-1/4, √5/4, -√10/8] : Space) (!₂[1/4, -√5/4, -√10/8] : Space) (!₂[1/2, 0, √10/8] : Space) (!₂[-1/2, 0, √10/8] : Space) = 2 * π ∧
+      2 * dihedral (!₂[1/2, 0, √10/8] : Space) (!₂[1/4, -√5/4, -√10/8] : Space) (!₂[-1/4, √5/4, -√10/8] : Space) (!₂[-1/2, 0, √10/8] : Space) + 3 * dihedral (!₂[1/2, 0, √10/8] : Space) (!₂[-1/2, 0, √10/8] : Space) (!₂[-1/4, √5/4, -√10/8] : Space) (!₂[1/4, -√5/4, -√10/8] : Space) < 2 * π := by
+  sorry
+
+/-- **Edmonds 2007, case (xi), `p = √(2/3)`** (Goldberg's first family at `a = √5/5`, scaled by `√5/3`): `2∠CA + 3∠AD = 2π` holds and `2∠AB + 3∠BC = 2π` fails -/
+theorem edmonds_two_thirds :
+    ScaledLengths (√5 / 3) (!₂[0, 0, 0] : Space) (!₂[1, 0, √5/5] : Space) (!₂[1/2, √3/2, 2*√5/5] : Space) (!₂[0, 0, 3*√5/5] : Space) (√(2 / 3)) 1 1 (√(2 / 3)) 1 (√(2 / 3)) ∧
+      2 * dihedral (!₂[0, 0, 0] : Space) (!₂[1/2, √3/2, 2*√5/5] : Space) (!₂[1, 0, √5/5] : Space) (!₂[0, 0, 3*√5/5] : Space) + 3 * dihedral (!₂[0, 0, 0] : Space) (!₂[0, 0, 3*√5/5] : Space) (!₂[1, 0, √5/5] : Space) (!₂[1/2, √3/2, 2*√5/5] : Space) = 2 * π ∧
+      2 * dihedral (!₂[0, 0, 0] : Space) (!₂[1, 0, √5/5] : Space) (!₂[1/2, √3/2, 2*√5/5] : Space) (!₂[0, 0, 3*√5/5] : Space) + 3 * dihedral (!₂[1, 0, √5/5] : Space) (!₂[1/2, √3/2, 2*√5/5] : Space) (!₂[0, 0, 0] : Space) (!₂[0, 0, 3*√5/5] : Space) < 2 * π := by
   sorry
 
 end GoldbergRevisited

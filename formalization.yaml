@@ -1,0 +1,341 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml v0.4
+version: "v0.4"
+
+project:
+  name: "Goldberg's tetrahedral space-fillers of 1974: every member of his three families and each tetrahedron of his Table I fills space; his tables checked cell by cell"
+  description: >-
+    Michael Goldberg (J. Combin. Theory A 16 (1974) 348-354) listed the five
+    space-filling tetrahedra known to him (Table I: Sommerville's four and
+    Baumgartner's T2) and derived three infinite families from an inclined
+    prism over an equilateral triangle (Table II). Every member a > 0 of each
+    family, and each tetrahedron of Table I, fills Euclidean 3-space in a strict
+    sense: it is a compact convex body with non-empty interior, and countably
+    many isometric copies cover space, have pairwise disjoint interiors and
+    are locally finite. Every printed length and dihedral angle of both tables
+    is proved as a cell of the exact solid (Table II for every a > 0), with the
+    angle sums; the printed values that are wrong (the sum of Sommerville No. 4,
+    the sum of the third family, the angles of T2 at AD and BD) are proved to
+    fail. Hill's three types of 1895 are proved to be Goldberg's three families
+    (six lengths in a vertex order, with Hill's scale), and Hill's MABD to be
+    Sommerville No. 4; two exchanged values of Edmonds (2007) are decided.
+    The library also proves the Dehn invariant zero for every family member
+    and the five tetrahedra of Table I.
+  authors:
+    - "DICTO"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "DICTO"
+
+classification:
+  arxiv: ["math.MG"]
+  msc2020: ["52C22", "52B10"]
+
+sources:
+  - title: "Goldberg's Space-Fillers Revisited: Knowns and Unknowns. Part —: The Tetrahedra (draft, not yet released)"
+    authors:
+      - "DICTO"
+    id: "not yet released"
+    type: "paper"
+    location: "https://dictospheres.com"
+    relationship: "formalizes"
+    note: "Theorem 1, Propositions 3 and 4, the table check of Section 4 and the Hill identifications of Section 2."
+    license: "CC-BY-SA-4.0"
+    author_endorsement: "participated"
+  - title: "Three infinite families of tetrahedral space-fillers"
+    authors:
+      - "Michael Goldberg"
+    id: "doi:10.1016/0097-3165(74)90058-2"
+    type: "paper"
+    location: "https://doi.org/10.1016/0097-3165(74)90058-2"
+    relationship: "formalizes"
+    note: "Tables I and II and the construction of Section 3."
+    license: "unknown"
+    author_endorsement: "none"
+  - title: "Determination of the volumes of certain species of tetrahedra without employment of the method of limits"
+    authors:
+      - "M. J. M. Hill"
+    id: "Proc. London Math. Soc. 27 (1895-96) 39-53"
+    type: "paper"
+    location: "Proc. London Math. Soc. 27 (1895-96) 39-53"
+    relationship: "formalizes"
+    note: "the three types (Arts. 4, 6, 7) and the special figures of Art. 9."
+    license: "public domain"
+    author_endorsement: "none"
+  - title: "Sommerville's missing tetrahedra"
+    authors:
+      - "Allan L. Edmonds"
+    id: "doi:10.1007/s00454-006-1293-4"
+    type: "paper"
+    location: "https://doi.org/10.1007/s00454-006-1293-4"
+    relationship: "formalizes"
+    note: "the two equations of case (xi), pp. 294-295."
+    license: "unknown"
+    author_endorsement: "none"
+
+related_formalizations:
+  - id: "PALOMAR-2026-12-06-000062"
+    relationship: "other"
+    note: >-
+      DICTO's Part I entry (Goldberg's pentahedra), registered on Palomar;
+      this entry reuses its framework modules (FillsSpace, tiling certificates,
+      the truncated prism) unchanged.
+
+status:
+  scope: >-
+    Formalised (compared theorems): goldbergTetra1_fillsSpace, goldbergTetra2_fillsSpace, goldbergTetra3_fillsSpace, sommerville1_fillsSpace, sommerville2_fillsSpace, sommerville3_fillsSpace, sommerville4_fillsSpace, baumgartnerT2_fillsSpace, sommerville4_dihedralSum, sommerville4_dihedralSum_ne_printed, baumgartnerT2_dihedralSum, baumgartnerT2_AD, baumgartnerT2_BD, goldbergTetra1_table, goldbergTetra2_table, goldbergTetra3_table, sommerville1_table, sommerville2_table, sommerville3_table, sommerville4_table, baumgartnerT2_table, goldbergTetra1_dihedralSum, goldbergTetra2_dihedralSum, goldbergTetra3_dihedralSum, goldbergTetra3_dihedralSum_ne_printed, sommerville1_dihedralSum, sommerville2_dihedralSum, sommerville3_dihedralSum, baumgartnerT2_AD_ne_printed, hill_first_type, hill_second_type, hill_third_type, hill_sommerville1, hill_ABOD_sommerville2, hill_MABD_sommerville4, edmonds_three_halves, edmonds_two_thirds. Library, not compared:
+    the Dehn invariant zero for every family member and the five tetrahedra of
+    Table I (TetraFamDehn, TetraDehn); negative controls (TetraControls). Not
+    formalised: that the tilings are face to face or use directly congruent
+    copies only; which tetrahedra fill space (open).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus (Anthropic)"]
+      framework: "Claude Code (Opus)"
+      tool_setup: >-
+        A Claude Code agent wrote the Lean statements and proofs in a terminal
+        session, compiling with Lake against Mathlib v4.35.0-rc2 on a Linux
+        workstation; tiling certificates, table cells and Dehn data generated by
+        Python scripts (sympy, exact) and checked in Lean (decide +kernel,
+        linear_combination with computed cofactors); plain Mathlib tactics otherwise.
+      cost:
+        wall_time: "about two days (22-23 December 2026)"
+        spend_usd: "subscription-based"
+        hardware: "local Linux workstation"
+      prompting_notes: >-
+        DICTO set the project and the strict definition of filling space; the
+        agent rebuilt every tetrahedron exactly and proved each family for every
+        member, each table cell and each correction, with negative controls.
+  spend_usd: "subscription-based"
+  notes: >-
+    DICTO directed the work; the Lean statements and proofs were written by
+    the agent. Every milestone was checked by a Lake build, by #print axioms
+    (only propext, Classical.choice and Quot.sound) and by the three-kernel
+    comparator. No independent human line-by-line audit of the Lean code has
+    been made.
+
+fidelity:
+  divergences: >-
+    (1) Goldberg's families are stated with the prism edge e = 1 (no loss up to
+    similarity) and corners at the heights 0, a, 2a, 3a. (2) Table I is stated in
+    rational coordinates, in a lettering that matches every printed length.
+    (3) The cell of T2 defining φ is cut off in the copy read; the angles are
+    stated with sin φ = √3/6, the value of Goldberg's own Table II at α = π/3.
+    (4) Hill's tetrahedra are given by their lengths (his definition); they are
+    stated as six lengths in a vertex order (ScaledLengths), which determines a
+    tetrahedron up to isometry, with Hill's scale 2r/√3 and the relation
+    4r²a² = 3 - r² between his r and Goldberg's a. (5) FillsSpace allows any
+    isometries, reflections included.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    The statement file was compared with the paper (correspondence in
+    README.md). In the repository, TetraControls has certificates that fail
+    (a moved copy, a doubled lattice), and the compared theorems
+    sommerville4_dihedralSum_ne_printed, goldbergTetra3_dihedralSum_ne_printed
+    and baumgartnerT2_AD_ne_printed show the printed values fail. The paper
+    has not had human peer review.
+
+alignment:
+  namespace: "GoldbergRevisited"
+  statements:
+    - source: "Goldberg Revisited, the Tetrahedra, Theorem 1, first family"
+      lean: "GoldbergRevisited.goldbergTetra1_fillsSpace"
+      module: "Challenge"
+      status: "proved"
+      note: "every member a > 0 of Goldberg's first family ABCD fills space."
+    - source: "Goldberg Revisited, the Tetrahedra, Theorem 1, second family"
+      lean: "GoldbergRevisited.goldbergTetra2_fillsSpace"
+      module: "Challenge"
+      status: "proved"
+      note: "every member a > 0 of the second family ABCG fills space."
+    - source: "Goldberg Revisited, the Tetrahedra, Theorem 1, third family"
+      lean: "GoldbergRevisited.goldbergTetra3_fillsSpace"
+      module: "Challenge"
+      status: "proved"
+      note: "every member a > 0 of the third family ABDH fills space."
+    - source: "Goldberg Revisited, the Tetrahedra, Theorem 1, Sommerville No. 1"
+      lean: "GoldbergRevisited.sommerville1_fillsSpace"
+      module: "Challenge"
+      status: "proved"
+      note: "fills space (periodic tiling, certificate checked in the kernel)."
+    - source: "Goldberg Revisited, the Tetrahedra, Theorem 1, Sommerville No. 2"
+      lean: "GoldbergRevisited.sommerville2_fillsSpace"
+      module: "Challenge"
+      status: "proved"
+      note: "fills space."
+    - source: "Goldberg Revisited, the Tetrahedra, Theorem 1, Sommerville No. 3"
+      lean: "GoldbergRevisited.sommerville3_fillsSpace"
+      module: "Challenge"
+      status: "proved"
+      note: "fills space."
+    - source: "Goldberg Revisited, the Tetrahedra, Theorem 1, Sommerville No. 4"
+      lean: "GoldbergRevisited.sommerville4_fillsSpace"
+      module: "Challenge"
+      status: "proved"
+      note: "fills space."
+    - source: "Goldberg Revisited, the Tetrahedra, Theorem 1, Baumgartner's T2"
+      lean: "GoldbergRevisited.baumgartnerT2_fillsSpace"
+      module: "Challenge"
+      status: "proved"
+      note: "fills space."
+    - source: "Goldberg Revisited, the Tetrahedra, Proposition 3, No. 4 angle sum"
+      lean: "GoldbergRevisited.sommerville4_dihedralSum"
+      module: "Challenge"
+      status: "proved"
+      note: "the six dihedral angles sum to 31π/12 (465°)."
+    - source: "Goldberg Revisited, the Tetrahedra, Proposition 3, No. 4 printed sum fails"
+      lean: "GoldbergRevisited.sommerville4_dihedralSum_ne_printed"
+      module: "Challenge"
+      status: "proved"
+      note: "the sum is not the printed 7π/3 (420°)."
+    - source: "Goldberg Revisited, the Tetrahedra, Proposition 3, T2 angle sum"
+      lean: "GoldbergRevisited.baumgartnerT2_dihedralSum"
+      module: "Challenge"
+      status: "proved"
+      note: "the sum is 7π/3."
+    - source: "Goldberg Revisited, the Tetrahedra, Proposition 3, T2 at AD"
+      lean: "GoldbergRevisited.baumgartnerT2_AD"
+      module: "Challenge"
+      status: "proved"
+      note: "the angle at Goldberg's AD is obtuse, cosine -√3/6."
+    - source: "Goldberg Revisited, the Tetrahedra, Proposition 3, T2 at BD"
+      lean: "GoldbergRevisited.baumgartnerT2_BD"
+      module: "Challenge"
+      status: "proved"
+      note: "the angle at Goldberg's BD is acute, cosine √3/6."
+    - source: "Goldberg Revisited, the Tetrahedra, Table 2 / Section 4, Table II first family"
+      lean: "GoldbergRevisited.goldbergTetra1_table"
+      module: "Challenge"
+      status: "proved"
+      note: "all six lengths and six angles as printed, every a > 0."
+    - source: "Goldberg Revisited, the Tetrahedra, Table 2 / Section 4, Table II second family"
+      lean: "GoldbergRevisited.goldbergTetra2_table"
+      module: "Challenge"
+      status: "proved"
+      note: "all twelve cells as printed, every a > 0."
+    - source: "Goldberg Revisited, the Tetrahedra, Table 2 / Section 4, Table II third family"
+      lean: "GoldbergRevisited.goldbergTetra3_table"
+      module: "Challenge"
+      status: "proved"
+      note: "all twelve cells as printed, every a > 0."
+    - source: "Goldberg Revisited, the Tetrahedra, Section 4, Table I No. 1"
+      lean: "GoldbergRevisited.sommerville1_table"
+      module: "Challenge"
+      status: "proved"
+      note: "all twelve cells as printed, Goldberg's lettering."
+    - source: "Goldberg Revisited, the Tetrahedra, Section 4, Table I No. 2"
+      lean: "GoldbergRevisited.sommerville2_table"
+      module: "Challenge"
+      status: "proved"
+      note: "all twelve cells as printed."
+    - source: "Goldberg Revisited, the Tetrahedra, Section 4, Table I No. 3"
+      lean: "GoldbergRevisited.sommerville3_table"
+      module: "Challenge"
+      status: "proved"
+      note: "all twelve cells as printed."
+    - source: "Goldberg Revisited, the Tetrahedra, Section 4, Table I No. 4"
+      lean: "GoldbergRevisited.sommerville4_table"
+      module: "Challenge"
+      status: "proved"
+      note: "all twelve cells as printed (180° - θ, 90° + θ/2 with cos θ = 2/3)."
+    - source: "Goldberg Revisited, the Tetrahedra, Section 4, Table I T2"
+      lean: "GoldbergRevisited.baumgartnerT2_table"
+      module: "Challenge"
+      status: "proved"
+      note: "all twelve cells, the angles at AD and BD as computed (printed exchanged)."
+    - source: "Goldberg Revisited, the Tetrahedra, Section 4, Table II first family sum"
+      lean: "GoldbergRevisited.goldbergTetra1_dihedralSum"
+      module: "Challenge"
+      status: "proved"
+      note: "7π/3 as printed."
+    - source: "Goldberg Revisited, the Tetrahedra, Section 4, Table II second family sum"
+      lean: "GoldbergRevisited.goldbergTetra2_dihedralSum"
+      module: "Challenge"
+      status: "proved"
+      note: "7π/3 as printed."
+    - source: "Goldberg Revisited, the Tetrahedra, Section 4, Table II third family sum"
+      lean: "GoldbergRevisited.goldbergTetra3_dihedralSum"
+      module: "Challenge"
+      status: "proved"
+      note: "8π/3 - α (printed 7π/3 - α)."
+    - source: "Goldberg Revisited, the Tetrahedra, Section 4, third family printed sum fails"
+      lean: "GoldbergRevisited.goldbergTetra3_dihedralSum_ne_printed"
+      module: "Challenge"
+      status: "proved"
+      note: "not 7π/3 - α, for every member."
+    - source: "Goldberg Revisited, the Tetrahedra, Section 4, Table I No. 1 sum"
+      lean: "GoldbergRevisited.sommerville1_dihedralSum"
+      module: "Challenge"
+      status: "proved"
+      note: "420° as printed."
+    - source: "Goldberg Revisited, the Tetrahedra, Section 4, Table I No. 2 sum"
+      lean: "GoldbergRevisited.sommerville2_dihedralSum"
+      module: "Challenge"
+      status: "proved"
+      note: "435° as printed."
+    - source: "Goldberg Revisited, the Tetrahedra, Section 4, Table I No. 3 sum"
+      lean: "GoldbergRevisited.sommerville3_dihedralSum"
+      module: "Challenge"
+      status: "proved"
+      note: "420° as printed."
+    - source: "Goldberg Revisited, the Tetrahedra, Section 4, T2 printed AD fails"
+      lean: "GoldbergRevisited.baumgartnerT2_AD_ne_printed"
+      module: "Challenge"
+      status: "proved"
+      note: "the angle at AD is not 90° - φ (sin φ = √3/6)."
+    - source: "Goldberg Revisited, the Tetrahedra, Section 2, Hill's first type"
+      lean: "GoldbergRevisited.hill_first_type"
+      module: "Challenge"
+      status: "proved"
+      note: "Hill's six printed lengths (Art. 4) on Goldberg's first family, scaled by 2r/√3."
+    - source: "Goldberg Revisited, the Tetrahedra, Section 2, Hill's second type"
+      lean: "GoldbergRevisited.hill_second_type"
+      module: "Challenge"
+      status: "proved"
+      note: "Hill's BDJA (Art. 6) is Goldberg's B, C, G, A, scaled."
+    - source: "Goldberg Revisited, the Tetrahedra, Section 2, Hill's third type"
+      lean: "GoldbergRevisited.hill_third_type"
+      module: "Challenge"
+      status: "proved"
+      note: "Hill's ACKB (Art. 7) is Goldberg's A, D, H, B, scaled."
+    - source: "Goldberg Revisited, the Tetrahedra, Section 2, Hill Art. 9 (A)"
+      lean: "GoldbergRevisited.hill_sommerville1"
+      module: "Challenge"
+      status: "proved"
+      note: "Hill's first type at r² = 2 is Sommerville No. 1."
+    - source: "Goldberg Revisited, the Tetrahedra, Section 2, Hill Art. 9 (A)"
+      lean: "GoldbergRevisited.hill_ABOD_sommerville2"
+      module: "Challenge"
+      status: "proved"
+      note: "Hill's ABOD is Sommerville No. 2."
+    - source: "Goldberg Revisited, the Tetrahedra, Section 2, Hill Art. 9 (B)"
+      lean: "GoldbergRevisited.hill_MABD_sommerville4"
+      module: "Challenge"
+      status: "proved"
+      note: "Hill's MABD is Sommerville No. 4 (Goldberg's header '(Not in HILL)')."
+    - source: "Goldberg Revisited, the Tetrahedra, Section 4.3, Edmonds p = √(3/2)"
+      lean: "GoldbergRevisited.edmonds_three_halves"
+      module: "Challenge"
+      status: "proved"
+      note: "2∠AB + 3∠BC = 2π holds and 2∠CA + 3∠AD = 2π fails."
+    - source: "Goldberg Revisited, the Tetrahedra, Section 4.3, Edmonds p = √(2/3)"
+      lean: "GoldbergRevisited.edmonds_two_thirds"
+      module: "Challenge"
+      status: "proved"
+      note: "2∠CA + 3∠AD = 2π holds and 2∠AB + 3∠BC = 2π fails."
+
+acknowledgements: >-
+  Mathlib and the Lean FRO toolchain; the Palomar template. Mathematical
+  credits as listed under sources and as cited in the paper: Goldberg (1974),
+  Hill (1895), Sommerville (1923), Baumgartner (1968, 1971), Edmonds (2007),
+  Bongiovanni, Diaz, Kakkar and Sothanaphan; Kedlaya, Kolpakov, Poonen and
+  Rubinstein; Debrunner (1980).

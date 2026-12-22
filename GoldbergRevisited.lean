@@ -10,3 +10,4 @@ public import GoldbergRevisited.TetraAngles
 public import GoldbergRevisited.TetraControls
 public import GoldbergRevisited.TetraDehn
 public import GoldbergRevisited.TetraFamDehn
+public import GoldbergRevisited.TetraTable

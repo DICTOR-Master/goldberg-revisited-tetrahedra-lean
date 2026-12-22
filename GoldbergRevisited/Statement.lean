@@ -110,4 +110,18 @@ noncomputable def dihedralSum (p q r s : Space) : ℝ :=
   dihedral p q r s + dihedral p r q s + dihedral p s q r + dihedral q r p s + dihedral q s p r +
     dihedral r s p q
 
+/-- **a row of Goldberg's tables**: the six edge lengths and the six dihedral angles of the tetrahedron
+`A B C D`, both in the order `AB, AC, AD, BC, BD, CD` (the angle at `AB` is `dihedral A B C D`, and so on) -/
+def TetraRow (A B C D : Space) (lAB lAC lAD lBC lBD lCD θAB θAC θAD θBC θBD θCD : ℝ) : Prop :=
+  dist A B = lAB ∧ dist A C = lAC ∧ dist A D = lAD ∧ dist B C = lBC ∧ dist B D = lBD ∧ dist C D = lCD ∧
+    dihedral A B C D = θAB ∧ dihedral A C B D = θAC ∧ dihedral A D B C = θAD ∧ dihedral B C A D = θBC ∧
+    dihedral B D A C = θBD ∧ dihedral C D A B = θCD
+
+/-- **the six edge lengths of `A B C D`, multiplied by `k`**, in the order `AB, AC, AD, BC, BD, CD`. Two
+tetrahedra whose corners, in a given order, have the same six lengths are congruent; with a factor `k` they are
+similar (Hill gives his tetrahedra by their lengths in his own unit) -/
+def ScaledLengths (k : ℝ) (A B C D : Space) (lAB lAC lAD lBC lBD lCD : ℝ) : Prop :=
+  k * dist A B = lAB ∧ k * dist A C = lAC ∧ k * dist A D = lAD ∧ k * dist B C = lBC ∧ k * dist B D = lBD ∧
+    k * dist C D = lCD
+
 end GoldbergRevisited
