@@ -1,0 +1,26 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "GoldbergRevisited.goldbergTetra1_fillsSpace",
+    "GoldbergRevisited.goldbergTetra2_fillsSpace",
+    "GoldbergRevisited.goldbergTetra3_fillsSpace",
+    "GoldbergRevisited.sommerville1_fillsSpace",
+    "GoldbergRevisited.sommerville2_fillsSpace",
+    "GoldbergRevisited.sommerville3_fillsSpace",
+    "GoldbergRevisited.sommerville4_fillsSpace",
+    "GoldbergRevisited.baumgartnerT2_fillsSpace",
+    "GoldbergRevisited.sommerville4_dihedralSum",
+    "GoldbergRevisited.sommerville4_dihedralSum_ne_printed",
+    "GoldbergRevisited.baumgartnerT2_dihedralSum",
+    "GoldbergRevisited.baumgartnerT2_AD",
+    "GoldbergRevisited.baumgartnerT2_BD"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

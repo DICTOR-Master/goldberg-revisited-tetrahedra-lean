@@ -1,0 +1,113 @@
+module
+
+public import Mathlib
+
+@[expose] public section
+
+/-!
+# Goldberg Revisited, the tetrahedra: the definitions of the statements (copied from Challenge.lean)
+
+All the definitions of `Challenge.lean`, copied word for word, in the same order and context, in this one
+module: Lean names the auxiliary proof terms of a file after the first definition that needs one and reuses them,
+so the comparator accepts the library only when the whole definitions block is one verbatim copy
+(`scripts/compare_statements.py` checks this).
+
+A solid `P` in Euclidean 3-space *fills space* (`FillsSpace P`) when some family of isometries of space
+(rotations, reflections and translations), indexed by a countable type, carries `P` to copies that form a tiling
+(`IsTiling`): `P` is a convex body (compact, convex, non-empty interior), and the copies cover space, have pairwise
+disjoint interiors, and are locally finite (every bounded set meets only finitely many copies).
+
+The pieces: Goldberg's three families of tetrahedra (M. Goldberg, "Three infinite families of tetrahedral
+space-fillers", J. Combin. Theory A 16 (1974) 348–354), the four tetrahedra of D. M. Y. Sommerville ("Space-filling
+tetrahedra in Euclidean space", Proc. Edinburgh Math. Soc. 41 (1923) 49–57) and Baumgartner's `T₂` (Goldberg 1974,
+Table I), in coordinates. The dihedral angle of a tetrahedron at an edge is the angle between the components of
+the other two edge vectors perpendicular to the edge. The centre pyramid of the cube (`cubePyramid`) and `intShift`
+are kept from Part I because the framework modules use them.
+-/
+
+namespace GoldbergRevisited
+
+open Set
+open scoped Real
+
+/-- Euclidean 3-space -/
+abbrev Space := EuclideanSpace ℝ (Fin 3)
+
+/-- `P` is a convex body: compact, convex, with non-empty interior -/
+def IsConvexBody (P : Set Space) : Prop :=
+  IsCompact P ∧ Convex ℝ P ∧ (interior P).Nonempty
+
+/-- **the isometric copies `g i '' P` tile space**: (d) `P` is a convex body (compact, convex, non-empty
+interior), the index type is countable, and the copies (a) cover space, (b) have pairwise disjoint interiors, and
+(c) are locally finite: every bounded set meets only finitely many of them -/
+def IsTiling {ι : Type} (P : Set Space) (g : ι → Space ≃ᵃⁱ[ℝ] Space) : Prop :=
+  IsConvexBody P ∧ Countable ι ∧ (⋃ i, g i '' P) = univ ∧
+    (Pairwise fun i j => Disjoint (interior (g i '' P)) (interior (g j '' P))) ∧
+    ∀ B : Set Space, Bornology.IsBounded B → {i | (g i '' P ∩ B).Nonempty}.Finite
+
+/-- **`P` fills space**: some family of isometric copies of `P` (rotations, reflections, translations) is a
+tiling in the sense of `IsTiling` -/
+def FillsSpace (P : Set Space) : Prop :=
+  ∃ (ι : Type) (g : ι → Space ≃ᵃⁱ[ℝ] Space), IsTiling P g
+
+/-- the translation of space by the integer vector `x` -/
+noncomputable def intShift (x : Fin 3 → ℤ) : Space ≃ᵃⁱ[ℝ] Space :=
+  AffineIsometryEquiv.constVAdd ℝ Space (WithLp.toLp 2 fun i => (x i : ℝ))
+
+/-- the centre pyramid of the unit cube: the convex hull of the face `z = 0` of `[0,1]³` and the centre -/
+def cubePyramid : Set Space :=
+  convexHull ℝ {!₂[0, 0, 0], !₂[1, 0, 0], !₂[1, 1, 0], !₂[0, 1, 0], !₂[1 / 2, 1 / 2, 1 / 2]}
+
+/-- Goldberg's first family (1974), the tetrahedron `ABCD` of the inclined prism over the equilateral triangle
+`(0, 0)`, `(1, 0)`, `(1/2, √3/2)` (Goldberg's `e = 1`): `A (0, 0, 0)`, `B (1, 0, a)`, `C (1/2, √3/2, 2a)`,
+`D (0, 0, 3a)` -/
+def goldbergTetra1 (a : ℝ) : Set Space :=
+  convexHull ℝ {!₂[0, 0, 0], !₂[1, 0, a], !₂[1 / 2, √3 / 2, 2 * a], !₂[0, 0, 3 * a]}
+
+/-- Goldberg's second family (1974), `ABCG`: half of `ABCD` by the plane through `BC` and the midpoint
+`G (0, 0, 3a/2)` of `AD` -/
+def goldbergTetra2 (a : ℝ) : Set Space :=
+  convexHull ℝ {!₂[0, 0, 0], !₂[1, 0, a], !₂[1 / 2, √3 / 2, 2 * a], !₂[0, 0, 3 * a / 2]}
+
+/-- Goldberg's third family (1974), `ABDH`: half of `ABCD` by the plane through `AD` and the midpoint
+`H (3/4, √3/4, 3a/2)` of `BC` -/
+def goldbergTetra3 (a : ℝ) : Set Space :=
+  convexHull ℝ {!₂[0, 0, 0], !₂[1, 0, a], !₂[0, 0, 3 * a], !₂[3 / 4, √3 / 4, 3 * a / 2]}
+
+/-- Sommerville's tetrahedron No. 1 (1923), the regular sphenoid: edges `PQ = RS = 2`, the other four `√3` -/
+def sommerville1 : Set Space :=
+  convexHull ℝ {!₂[0, 0, 0], !₂[0, 0, 2], !₂[1, 1, 1], !₂[1, -1, 1]}
+
+/-- Sommerville's No. 2: half of No. 1 by the plane through `RS` and the midpoint `(0, 0, 1)` of `PQ`
+(three right angles at `(0, 0, 1)`) -/
+def sommerville2 : Set Space :=
+  convexHull ℝ {!₂[0, 0, 0], !₂[0, 0, 1], !₂[1, 1, 1], !₂[1, -1, 1]}
+
+/-- Sommerville's No. 3: the centre of the cube `[-1, 1]³` and half of its face `z = 1` (1/12 of the cube) -/
+def sommerville3 : Set Space :=
+  convexHull ℝ {!₂[0, 0, 0], !₂[1, 1, 1], !₂[1, -1, 1], !₂[-1, -1, 1]}
+
+/-- Sommerville's No. 4: the centre `(1/2, 0, 1)` of No. 1 and the face `P R S` of No. 1 (1/4 of No. 1) -/
+def sommerville4 : Set Space :=
+  convexHull ℝ {!₂[1 / 2, 0, 1], !₂[0, 0, 0], !₂[1, 1, 1], !₂[1, -1, 1]}
+
+/-- Baumgartner's `T₂`: half of No. 1 by the plane through the edge `P R` and the midpoint `(1/2, -1/2, 3/2)` of
+`Q S` -/
+def baumgartnerT2 : Set Space :=
+  convexHull ℝ {!₂[0, 0, 0], !₂[1, 1, 1], !₂[1 / 2, -1 / 2, 3 / 2], !₂[0, 0, 2]}
+
+/-- the component of `v` perpendicular to `u` -/
+noncomputable def edgePerp (u v : Space) : Space :=
+  v - (inner ℝ u v / inner ℝ u u) • u
+
+/-- the dihedral angle of the tetrahedron `p q r s` at its edge `p q`: the angle between the components of
+`r - p` and `s - p` perpendicular to `q - p` -/
+noncomputable def dihedral (p q r s : Space) : ℝ :=
+  InnerProductGeometry.angle (edgePerp (q - p) (r - p)) (edgePerp (q - p) (s - p))
+
+/-- the sum of the six dihedral angles of the tetrahedron `p q r s` -/
+noncomputable def dihedralSum (p q r s : Space) : ℝ :=
+  dihedral p q r s + dihedral p r q s + dihedral p s q r + dihedral q r p s + dihedral q s p r +
+    dihedral r s p q
+
+end GoldbergRevisited
