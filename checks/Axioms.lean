@@ -1,6 +1,7 @@
 import Solution
 import GoldbergRevisited.TetraControls
 import GoldbergRevisited.TetraDehn
+import GoldbergRevisited.TetraFamDehn
 
 open GoldbergRevisited
 
@@ -26,3 +27,6 @@ open GoldbergRevisited
 #print axioms somm1Shifted_others_pass
 #print axioms somm1Wide_vol_fails
 #print axioms somm4Wide_vol_fails
+#print axioms goldbergTetra1_dehnSet
+#print axioms goldbergTetra2_dehnSet
+#print axioms goldbergTetra3_dehnSet

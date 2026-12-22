@@ -9,3 +9,4 @@ public import GoldbergRevisited.TetraT2
 public import GoldbergRevisited.TetraAngles
 public import GoldbergRevisited.TetraControls
 public import GoldbergRevisited.TetraDehn
+public import GoldbergRevisited.TetraFamDehn
