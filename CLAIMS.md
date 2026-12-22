@@ -1,6 +1,6 @@
 # Claims and the theorems that prove them
 
-Goldberg/Hill Revisited; the Tetrahedra.
+Goldberg (& Hill) Revisited; the Tetrahedra.
 
 Each line: claim :: kind :: checked theorems :: why the theorems prove the claim itself and not only instances of it.
 `FillsSpace P`: `P` is compact and convex with non-empty interior, and countably many isometric copies cover space, have
