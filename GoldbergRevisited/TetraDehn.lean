@@ -8,7 +8,7 @@ public import DehnCanon.Dehn4Simplex
 /-!
 # The Dehn invariant of the five tetrahedra of Goldberg's Table I is zero
 
-The Dehn invariant (`DehnCanon.Library.dehnSet`, the library of `dehn-canon-lean`, copied here word for word):
+The Dehn invariant (`DehnCanon.Library.dehnSet`, the DehnCanon library, copied here word for word):
 the sum over the edges of (length) ⊗ (dihedral angle class in `ℝ / ℚπ`), in `ℝ ⊗[ℚ] (ℝ / ℚπ)`. For a tetrahedron
 given by its corners, outward face normals and barycentric weights (`IsTetraData`) the library gives the invariant
 as the sum over the six edges (`IsTetraData.dehnSet_eq`) and each angle class from the Gram numbers of the two face
