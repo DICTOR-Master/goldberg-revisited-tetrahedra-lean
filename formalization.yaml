@@ -12,8 +12,9 @@ project:
     family, and each tetrahedron of Table I, fills Euclidean 3-space in a strict
     sense: it is a compact convex body with non-empty interior, and countably
     many isometric copies cover space, have pairwise disjoint interiors and
-    are locally finite. Every printed length and dihedral angle of both tables
-    is proved as a cell of the exact solid (Table II for every a > 0), with the
+    are locally finite. Every length and dihedral angle of both tables is proved as a cell
+    of the exact solid (Table II for every a > 0; as printed except the
+    angles of T2 at AD and BD), with the
     angle sums; the printed values that are wrong (the sum of Sommerville No. 4,
     the sum of the third family, the angles of T2 at AD and BD) are proved to
     fail. Hill's three types of 1895 are proved to be Goldberg's three families
@@ -78,16 +79,27 @@ related_formalizations:
     relationship: "other"
     note: >-
       DICTO's Part I entry (Goldberg's pentahedra), registered on Palomar;
-      this entry reuses its framework modules (FillsSpace, tiling certificates,
-      the truncated prism) unchanged.
+      this entry uses its definition of FillsSpace and its framework modules Basic, Cert,
+      Tiling, Volume, Split, CubePyramid and TruncPrism unchanged (version 1), and
+      Transfer with one heading line changed.
+  - id: "PALOMAR-2026-11-20-000003"
+    relationship: "other"
+    note: "DICTO's entry dehn-canon-lean, the source of the DehnCanon library (copied) used for the Dehn invariants (library, not compared)."
+  - id: "PALOMAR-2026-11-20-000013"
+    relationship: "other"
+    note: "DICTO's Grünbaum k = 10 entry; the covering step of Tiling.lean follows its method."
+  - id: "PALOMAR-2026-12-12-000015"
+    relationship: "other"
+    note: "DICTO's Part II entry (Goldberg's hexahedra), same definition of FillsSpace."
+  - id: "PALOMAR-2026-12-19-000331"
+    relationship: "other"
+    note: "DICTO's Part III entry (Goldberg's heptahedra), same definition of FillsSpace."
 
 status:
   scope: >-
     Formalised (compared theorems): goldbergTetra1_fillsSpace, goldbergTetra2_fillsSpace, goldbergTetra3_fillsSpace, sommerville1_fillsSpace, sommerville2_fillsSpace, sommerville3_fillsSpace, sommerville4_fillsSpace, baumgartnerT2_fillsSpace, sommerville4_dihedralSum, sommerville4_dihedralSum_ne_printed, baumgartnerT2_dihedralSum, baumgartnerT2_AD, baumgartnerT2_BD, goldbergTetra1_table, goldbergTetra2_table, goldbergTetra3_table, sommerville1_table, sommerville2_table, sommerville3_table, sommerville4_table, baumgartnerT2_table, goldbergTetra1_dihedralSum, goldbergTetra2_dihedralSum, goldbergTetra3_dihedralSum, goldbergTetra3_dihedralSum_ne_printed, sommerville1_dihedralSum, sommerville2_dihedralSum, sommerville3_dihedralSum, baumgartnerT2_AD_ne_printed, hill_first_type, hill_second_type, hill_third_type, hill_sommerville1, hill_ABOD_sommerville2, hill_MABD_sommerville4, edmonds_three_halves, edmonds_two_thirds. Library, not compared:
     the Dehn invariant zero for every family member and the five tetrahedra of
-    Table I (TetraFamDehn, TetraDehn); negative controls (TetraControls). Not
-    formalised: that the tilings are face to face or use directly congruent
-    copies only; which tetrahedra fill space (open).
+    Table I (TetraFamDehn, TetraDehn); negative controls (TetraControls). Not formalised: the faithfulness of the transcriptions to the printed pages (Goldberg's Tables I and II, Hill's lengths, Edmonds's two equations and the values of p he assigns them); that six lengths in a vertex order fix a tetrahedron up to isometry (classical; it is what turns the ScaledLengths statements into "Hill's types are Goldberg's families"), and that 4r²a² = 3 - r² matches all 0 < r² < 3 with all a > 0; Hill's printed angles and volumes (the identifications are proved through his lengths); that the tilings are face to face or use directly congruent copies only; which tetrahedra fill space (open).
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -137,8 +149,7 @@ review:
   reviewers:
     - "none"
   notes: >-
-    The statement file was compared with the paper (correspondence in
-    README.md). In the repository, TetraControls has certificates that fail
+    The statement file was compared with the paper (correspondence in CLAIMS.md and in the alignment section). In the repository, TetraControls has certificates that fail
     (a moved copy, a doubled lattice), and the compared theorems
     sommerville4_dihedralSum_ne_printed, goldbergTetra3_dihedralSum_ne_printed
     and baumgartnerT2_AD_ne_printed show the printed values fail. The paper

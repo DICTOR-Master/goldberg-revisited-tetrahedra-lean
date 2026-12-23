@@ -34,14 +34,16 @@ types); Hill computed their volumes and did not claim that they fill space.
 (1923) 49–57, Nos. 1–4) and `baumgartnerT2` (L. Baumgartner's `T₂`, as listed by Goldberg), in coordinates in which
 all corners are rational. Each fills space.
 
-**Two printed values of Goldberg's tables, corrected.** `dihedral p q r s` is the dihedral angle of the tetrahedron
+**Three printed values of Goldberg's tables, corrected** (the sum of No. 4, the angles of `T₂` at `AD` and `BD`, the sum
+of the third family). `dihedral p q r s` is the dihedral angle of the tetrahedron
 `p q r s` at its edge `p q` (the angle between the components of `r - p` and `s - p` perpendicular to `q - p`);
 `dihedralSum` adds the six. The dihedral angles of Sommerville's No. 4 sum to `31π/12` (465°), not the 420° that
 Goldberg's Table I prints. In Baumgartner's `T₂` (corners `P (0, 0, 0)`, `R (1, 1, 1)`, `N (1/2, -1/2, 3/2)`,
 `Q (0, 0, 2)`; Goldberg's letters `A = R`, `B = P`, `C = Q`, `D = N`) the angle at `AD = RN` is obtuse, with
 cosine `-√3/6`, and the angle at `BD = PN` is acute, with cosine `√3/6`; Table I prints `AD = 90° - φ` and
-`BD = 90° + φ` with `φ > 0`. The six angles of `T₂` sum to `7π/3`; `T₂` is the member `α = π/3` of Goldberg's
-third family, where his Table II prints the sum `7π/3 - α = 2π`.
+`BD = 90° + φ` with `φ > 0`. The six angles of `T₂` sum to `7π/3`; `T₂` is the member `α = π/3` (`a² = 1/8`, scale `2√6/3`) of Goldberg's third family, where his Table II prints the sum
+`7π/3 - α = 2π` and `goldbergTetra3_dihedralSum` gives `8π/3 - α = 7π/3`; that `T₂` is this member is read from the
+lengths of `goldbergTetra3_table` and `baumgartnerT2_table` and is not a compared statement.
 -/
 
 namespace GoldbergRevisited
