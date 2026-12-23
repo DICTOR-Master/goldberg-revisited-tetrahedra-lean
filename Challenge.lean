@@ -26,7 +26,7 @@ types); Hill computed their volumes and did not claim that they fill space.
 (1923) 49–57, Nos. 1–4) and `baumgartnerT2` (L. Baumgartner's `T₂`, as listed by Goldberg), in coordinates in which
 all corners are rational. Each fills space.
 
-**Three printed values of Goldberg's tables, corrected** (the sum of No. 4, the angles of `T₂` at `AD` and `BD`, the sum
+**Four printed values of Goldberg's tables, corrected** (the sum of No. 4, the two angles of `T₂` at `AD` and `BD`, the sum
 of the third family). `dihedral p q r s` is the dihedral angle of the tetrahedron
 `p q r s` at its edge `p q` (the angle between the components of `r - p` and `s - p` perpendicular to `q - p`);
 `dihedralSum` adds the six. The dihedral angles of Sommerville's No. 4 sum to `31π/12` (465°), not the 420° that
@@ -201,8 +201,9 @@ theorem baumgartnerT2_BD :
 
 /-! ## Goldberg's tables cell by cell, the angle sums, Hill's types and Edmonds's two values
 
-Every printed length and dihedral angle of Goldberg's Table II (three families, every `a > 0`, edge `e = 1`) and
-Table I (in Goldberg's lettering), as rows `TetraRow`; the angle sums; the printed values that fail; Hill's three types
+Every length and dihedral angle of Goldberg's Table II (three families, every `a > 0`, edge `e = 1`) and
+Table I (in Goldberg's lettering), as rows `TetraRow`, as printed except the angles of `T₂` at `AD` and `BD`, which are
+stated as computed; the angle sums; the printed values that fail; Hill's three types
 and his tetrahedra of Art. 9 as `ScaledLengths` (six lengths in a given vertex order: congruence, or similarity with
 the factor shown); Edmonds's two equations of case (xi). -/
 
@@ -289,7 +290,7 @@ theorem sommerville3_dihedralSum  :
     dihedralSum (!₂[1, 1, 1] : Space) (!₂[0, 0, 0] : Space) (!₂[-1, -1, 1] : Space) (!₂[1, -1, 1] : Space) = 7 * π / 3 := by
   sorry
 
-/-- the printed value `90° - φ` at `AD` of `T₂` fails (`sin φ = √3/6`; the angle there is `90° + φ`) -/
+/-- the printed value `90° - φ` at `AD` of `T₂` fails (`sin φ = √3/6`, the value of Table II at `α = π/3`; the angle there is `90° + φ`) -/
 theorem baumgartnerT2_AD_ne_printed :
     dihedral (!₂[1, 1, 1] : Space) (!₂[1/2, -1/2, 3/2] : Space) (!₂[0, 0, 0] : Space) (!₂[0, 0, 2] : Space) ≠ π / 2 - Real.arcsin (√3 / 6) := by
   sorry

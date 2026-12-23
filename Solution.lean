@@ -34,7 +34,7 @@ types); Hill computed their volumes and did not claim that they fill space.
 (1923) 49–57, Nos. 1–4) and `baumgartnerT2` (L. Baumgartner's `T₂`, as listed by Goldberg), in coordinates in which
 all corners are rational. Each fills space.
 
-**Three printed values of Goldberg's tables, corrected** (the sum of No. 4, the angles of `T₂` at `AD` and `BD`, the sum
+**Four printed values of Goldberg's tables, corrected** (the sum of No. 4, the two angles of `T₂` at `AD` and `BD`, the sum
 of the third family). `dihedral p q r s` is the dihedral angle of the tetrahedron
 `p q r s` at its edge `p q` (the angle between the components of `r - p` and `s - p` perpendicular to `q - p`);
 `dihedralSum` adds the six. The dihedral angles of Sommerville's No. 4 sum to `31π/12` (465°), not the 420° that

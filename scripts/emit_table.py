@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Generate the cell theorems of GoldbergRevisited/TetraTable.lean and the matching Challenge/Solution statements:
-every printed length and dihedral angle of Goldberg's Table I (five tetrahedra) and Table II (three families, every
+every length and dihedral angle of Goldberg's Table I (five tetrahedra) and Table II (three families, every
 a > 0), the angle sums, Hill's three types and his special figures of Art. 9 as length-congruences, and Edmonds's two
 sums. For each angle: the six inner products of the edge vectors at one corner (exact; √n as symbols reduced modulo
 n), the cosine data d, X, Y, the printed angle's cosine t and t² = T; each identity is closed in Lean by
@@ -252,7 +252,7 @@ T2L = tx(TABLAB['baumgartnerT2'])
 st = f"dihedral {T2L[0]} {T2L[3]} {T2L[1]} {T2L[2]} ≠ π / 2 - Real.arcsin (√3 / 6)"
 out.append(f"theorem tab_t2_AD_ne : {st} := by\n  obtain ⟨-, -, -, -, -, -, -, -, h3, -, -, -⟩ := tab_baumgartnerT2\n"
            f"  rw [h3]; intro h; linarith [Real.arcsin_pos.2 (by positivity : (0 : ℝ) < √3 / 6)]")
-chal.append(f"/-- the printed value `90° - φ` at `AD` of `T₂` fails (`sin φ = √3/6`; the angle there is `90° + φ`) -/\ntheorem baumgartnerT2_AD_ne_printed :\n    {st} := by\n  sorry")
+chal.append(f"/-- the printed value `90° - φ` at `AD` of `T₂` fails (`sin φ = √3/6`, the value of Table II at `α = π/3`; the angle there is `90° + φ`) -/\ntheorem baumgartnerT2_AD_ne_printed :\n    {st} := by\n  sorry")
 sol.append(f"theorem baumgartnerT2_AD_ne_printed :\n    {st} :=\n  tab_t2_AD_ne")
 
 # ---------------------------------------------------------------- Hill's types and Art. 9, Edmonds's two values

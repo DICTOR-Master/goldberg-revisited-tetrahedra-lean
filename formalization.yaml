@@ -81,7 +81,11 @@ related_formalizations:
       DICTO's Part I entry (Goldberg's pentahedra), registered on Palomar;
       this entry uses its definition of FillsSpace and its framework modules Basic, Cert,
       Tiling, Volume, Split, CubePyramid and TruncPrism unchanged (version 1), and
-      Transfer with one heading line changed.
+      Transfer with one heading line changed. The first-family proof in
+      TetraFamilies is copied from its library module PentaColumns (piece 5-XII
+      at h = 0); its compared theorems are 5-XII for a, h > 0 and 5-XI for
+      0 < l < 1, so the three family theorems here (h = 0; l = 0 and l = 1) are
+      new compared statements.
   - id: "PALOMAR-2026-11-20-000003"
     relationship: "other"
     note: "DICTO's entry dehn-canon-lean, the source of the DehnCanon library (copied) used for the Dehn invariants (library, not compared)."
@@ -99,7 +103,7 @@ status:
   scope: >-
     Formalised (compared theorems): goldbergTetra1_fillsSpace, goldbergTetra2_fillsSpace, goldbergTetra3_fillsSpace, sommerville1_fillsSpace, sommerville2_fillsSpace, sommerville3_fillsSpace, sommerville4_fillsSpace, baumgartnerT2_fillsSpace, sommerville4_dihedralSum, sommerville4_dihedralSum_ne_printed, baumgartnerT2_dihedralSum, baumgartnerT2_AD, baumgartnerT2_BD, goldbergTetra1_table, goldbergTetra2_table, goldbergTetra3_table, sommerville1_table, sommerville2_table, sommerville3_table, sommerville4_table, baumgartnerT2_table, goldbergTetra1_dihedralSum, goldbergTetra2_dihedralSum, goldbergTetra3_dihedralSum, goldbergTetra3_dihedralSum_ne_printed, sommerville1_dihedralSum, sommerville2_dihedralSum, sommerville3_dihedralSum, baumgartnerT2_AD_ne_printed, hill_first_type, hill_second_type, hill_third_type, hill_sommerville1, hill_ABOD_sommerville2, hill_MABD_sommerville4, edmonds_three_halves, edmonds_two_thirds. Library, not compared:
     the Dehn invariant zero for every family member and the five tetrahedra of
-    Table I (TetraFamDehn, TetraDehn); negative controls (TetraControls). Not formalised: the faithfulness of the transcriptions to the printed pages (Goldberg's Tables I and II, Hill's lengths, Edmonds's two equations and the values of p he assigns them); that six lengths in a vertex order fix a tetrahedron up to isometry (classical; it is what turns the ScaledLengths statements into "Hill's types are Goldberg's families"), and that 4r²a² = 3 - r² matches all 0 < r² < 3 with all a > 0; Hill's printed angles and volumes (the identifications are proved through his lengths); that the tilings are face to face or use directly congruent copies only; which tetrahedra fill space (open).
+    Table I (TetraFamDehn, TetraDehn); negative controls (TetraControls). Not formalised: the faithfulness of the transcriptions to the printed pages (Goldberg's Tables I and II, Hill's lengths, Edmonds's two equations and the values of p he assigns them); the definition of φ in the T2 row of Table I (cut off in the copy read); that six lengths in a vertex order fix a tetrahedron up to isometry (classical; it is what turns the ScaledLengths statements into "Hill's types are Goldberg's families"), and that 4r²a² = 3 - r² matches all 0 < r² < 3 with all a > 0; Hill's printed angles and volumes (the identifications are proved through his lengths); that the tilings are face to face or use directly congruent copies only; which tetrahedra fill space (open).
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
