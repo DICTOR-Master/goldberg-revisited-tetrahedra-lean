@@ -7,6 +7,8 @@ public import GoldbergRevisited.TetraFamDehn
 public import GoldbergRevisited.TetraTable
 public import GoldbergRevisited.TetraParts
 public import GoldbergRevisited.TetraSym
+public import GoldbergRevisited.TetraCongr
+public import GoldbergRevisited.TetraSame
 public import GoldbergRevisited.TetraDehnInv
 /-! Axioms of every compared theorem and of the library theorems (Dehn invariants, controls). Expected for each:
 `[propext, Classical.choice, Quot.sound]`. Run: `lake env lean checks/Axioms.lean`. -/
@@ -91,6 +93,23 @@ open GoldbergRevisited
 #print axioms goldbergFamilies_volume
 #print axioms tableI_volume
 #print axioms hill_first_type_volume
+#print axioms congruent_of_six_lengths
+#print axioms similar_of_scaled_lengths
+#print axioms congruence_carries_corners
+#print axioms congruence_determinant
+#print axioms isometry_fixing_corners
+#print axioms hill_halves_orientation
+#print axioms tableI_parts_orientation
+#print axioms baumgartnerT2_symmetry_trivial
+#print axioms sommerville2_congruent_to_no_member
+#print axioms sommerville4_congruent_to_no_member
+#print axioms goldberg_screw
+#print axioms goldberg_halfTurn
+#print axioms hill_first_type_congruent
+#print axioms hill_second_type_congruent
+#print axioms hill_third_type_congruent
+#print axioms specialMembers_congruent
+#print axioms hill_goldberg_parameters
 #print axioms goldbergTetra1_dehnInvariant
 #print axioms goldbergTetra2_dehnInvariant
 #print axioms goldbergTetra3_dehnInvariant

@@ -45,6 +45,12 @@ angles (`cornerExcess`: the sum of the three dihedral angles at a corner minus `
 Edmonds's Proposition 5.1; Goldberg's prism tetrahedra, special members, halves, quarters and volumes. All hold as
 printed.
 
+**Congruence.** Six lengths in a vertex order fix a tetrahedron up to an isometry of space
+(`congruent_of_six_lengths`, `similar_of_scaled_lengths`), a congruence of tetrahedra carries corners to corners
+(`congruence_carries_corners`), and the sign of the determinant of the edge vectors tells a direct congruence from a
+mirror image (`congruence_determinant`); the identifications, "in no family", "unsymmetric", Hill's mirror images,
+Goldberg's screw and the half-turn are stated as congruences of sets.
+
 **The Dehn invariants.** `dehnInvariant P`, defined from the set `P` alone, is zero for every member of the three
 families and for the five tetrahedra of Table I.
 -/
@@ -201,6 +207,25 @@ is the input: no list of edges is given -/
 noncomputable def dehnInvariant (P : Set Space) : DehnValue :=
   ∑ᶠ θ : AngleClass,
     TensorProduct.tmul ℚ (MeasureTheory.Measure.hausdorffMeasure 1 {x | edgeClass P x = θ}).toReal θ
+
+/-- `k` times the set `P` -/
+def scaleSet (k : ℝ) (P : Set Space) : Set Space := (fun x => k • x) '' P
+
+/-- **congruent sets**: an isometry of space (a rotation, reflection or translation, or a product of these)
+carries `P` onto `Q` -/
+def CongruentSets (P Q : Set Space) : Prop := ∃ g : Space ≃ᵃⁱ[ℝ] Space, g '' P = Q
+
+/-- the determinant of the linear part of an isometry of space: `1` for a direct isometry (a rotation, a
+translation, a screw), `-1` for one that reverses orientation (a mirror image) -/
+noncomputable def isoDet (g : Space ≃ᵃⁱ[ℝ] Space) : ℝ :=
+  LinearMap.det (g.linearIsometryEquiv.toLinearEquiv : Space →ₗ[ℝ] Space)
+
+/-- the determinant of the edge vectors `B - A`, `C - A`, `D - A` of the tetrahedron `A B C D` (six times its
+signed volume) -/
+def edgeDet (A B C D : Space) : ℝ :=
+  (B 0 - A 0) * ((C 1 - A 1) * (D 2 - A 2) - (C 2 - A 2) * (D 1 - A 1)) -
+    (B 1 - A 1) * ((C 0 - A 0) * (D 2 - A 2) - (C 2 - A 2) * (D 0 - A 0)) +
+    (B 2 - A 2) * ((C 0 - A 0) * (D 1 - A 1) - (C 1 - A 1) * (D 0 - A 0))
 
 -- END DEFINITIONS
 
@@ -626,6 +651,139 @@ theorem tableI_volume  :
 theorem hill_first_type_volume (r : ℝ) (hr : 0 < r) (hr3 : r ^ 2 < 3) :
     ScaledLengths (1) (!₂[0, 0, 0] : Space) (!₂[2*r*√3/3, 0, √3*√(3 - r ^ 2)/3] : Space) (!₂[0, 0, √3*√(3 - r ^ 2)] : Space) (!₂[r*√3/3, r, 2*√3*√(3 - r ^ 2)/3] : Space) (√(r ^ 2 + 1)) (√(9 - 3 * r ^ 2)) (2) (2) (√(r ^ 2 + 1)) (√(r ^ 2 + 1)) ∧
       MeasureTheory.volume (convexHull ℝ {(!₂[0, 0, 0] : Space), (!₂[2*r*√3/3, 0, √3*√(3 - r ^ 2)/3] : Space), (!₂[0, 0, √3*√(3 - r ^ 2)] : Space), (!₂[r*√3/3, r, 2*√3*√(3 - r ^ 2)/3] : Space)}) = ENNReal.ofReal (r ^ 2 * √(3 - r ^ 2) / 3) := by
+  sorry
+
+
+/-! ## Congruence: from lengths, corners, direct and mirror images
+
+`CongruentSets P Q`: an isometry of space carries `P` onto `Q`; `scaleSet k P` is `k` times `P`; `isoDet g` is the
+determinant of the isometry `g` (`1` direct, `-1` mirror image); `edgeDet A B C D` is the determinant of the edge
+vectors. Six lengths in a vertex order give a congruence; a congruence of tetrahedra carries corners to corners;
+the sign of the determinant tells a direct congruence from a mirror image. With these: Hill's three types and the
+special members as congruences, No. 2 and No. 4 congruent to no similar copy of a member, `T₂` with no symmetry,
+Hill's halves as mirror images, the parts of Table I, Goldberg's screw and the half-turn of `ABCD`, and the
+correspondence of Hill's `r` with Goldberg's `a`. -/
+
+/-- **Six lengths in a vertex order fix a tetrahedron up to congruence.** If the corners `A, B, C, D` and `A', B', C', D'` of two tetrahedra of space have the same six lengths in this order, an isometry of space carries each corner to the corresponding corner and the first tetrahedron onto the second. (This turns every statement of six lengths in this file into a congruence.) -/
+theorem congruent_of_six_lengths (A B C D A' B' C' D' : Space) (hAB : dist A B = dist A' B') (hAC : dist A C = dist A' C') (hAD : dist A D = dist A' D') (hBC : dist B C = dist B' C') (hBD : dist B D = dist B' D') (hCD : dist C D = dist C' D') :
+    ∃ g : Space ≃ᵃⁱ[ℝ] Space, g A = A' ∧ g B = B' ∧ g C = C' ∧ g D = D' ∧
+      g '' convexHull ℝ {A, B, C, D} = convexHull ℝ {A', B', C', D'} := by
+  sorry
+
+/-- **`ScaledLengths` gives a similarity.** If `k ≥ 0` times the six lengths of `A B C D` are `l₁, …, l₆` (`ScaledLengths`), every tetrahedron `A' B' C' D'` with the six lengths `l₁, …, l₆` in this order is the image of `k` times `A B C D` under an isometry of space, corner by corner. (So each `ScaledLengths` theorem of this file says: every tetrahedron with the printed lengths is congruent to `k` times the stated solid.) -/
+theorem similar_of_scaled_lengths (k : ℝ) (hk : 0 ≤ k) (A B C D : Space) (lAB lAC lAD lBC lBD lCD : ℝ)
+    (h : ScaledLengths k A B C D lAB lAC lAD lBC lBD lCD) (A' B' C' D' : Space)
+    (hAB : dist A' B' = lAB) (hAC : dist A' C' = lAC) (hAD : dist A' D' = lAD) (hBC : dist B' C' = lBC)
+    (hBD : dist B' D' = lBD) (hCD : dist C' D' = lCD) :
+    ∃ g : Space ≃ᵃⁱ[ℝ] Space, g (k • A) = A' ∧ g (k • B) = B' ∧ g (k • C) = C' ∧ g (k • D) = D' ∧
+      g '' scaleSet k (convexHull ℝ {A, B, C, D}) = convexHull ℝ {A', B', C', D'} := by
+  sorry
+
+/-- **A congruence of tetrahedra carries corners to corners.** If an isometry of space carries the tetrahedron `A B C D` onto the tetrahedron `A' B' C' D'`, and this has non-zero volume, it carries the set of the four corners onto the set of the four corners -/
+theorem congruence_carries_corners (A B C D A' B' C' D' : Space) (g : Space ≃ᵃⁱ[ℝ] Space)
+    (h : g '' convexHull ℝ {A, B, C, D} = convexHull ℝ {A', B', C', D'})
+    (hv : MeasureTheory.volume (convexHull ℝ ({A', B', C', D'} : Set Space)) ≠ 0) :
+    g '' {A, B, C, D} = {A', B', C', D'} := by
+  sorry
+
+/-- **Direct or mirror image, by the sign of the determinant of the edge vectors.** An isometry `g` of space multiplies the determinant of the edge vectors of every tetrahedron by its own determinant `isoDet g`: the congruence is direct when the two determinants agree and a mirror image when they are opposite -/
+theorem congruence_determinant (g : Space ≃ᵃⁱ[ℝ] Space) (A B C D : Space) :
+    edgeDet (g A) (g B) (g C) (g D) = isoDet g * edgeDet A B C D := by
+  sorry
+
+/-- **An isometry that fixes the four corners of a tetrahedron with non-zero determinant is the identity** (so the congruence carrying four given corners to four given corners is unique) -/
+theorem isometry_fixing_corners (g : Space ≃ᵃⁱ[ℝ] Space) (A B C D : Space) (hv : edgeDet A B C D ≠ 0)
+    (hA : g A = A) (hB : g B = B) (hC : g C = C) (hD : g D = D) :
+    g = AffineIsometryEquiv.refl ℝ Space := by
+  sorry
+
+/-- **Hill's Art. 9: the halves are mirror images** (1895, pp. 41, 51, 52). The halves `ABEO` and `DBEO` of `ABOD` (first part) and the halves `MPDB` and `MPAB` of `MABD` (second part), placed as in `hill_ABEO` and `hill_MPDB`: an isometry with determinant `-1` carries one half onto the other, and every isometry that carries one half onto the other has determinant `-1` (`isoDet`), so the halves are mirror images and are not directly congruent -/
+theorem hill_halves_orientation :
+    ((∃ g : Space ≃ᵃⁱ[ℝ] Space, isoDet g = -1 ∧ g '' convexHull ℝ {(!₂[0, 0, 0] : Space), (!₂[1, 1, 1] : Space), (!₂[0, 0, 1] : Space), (!₂[1, 0, 1] : Space)} = convexHull ℝ {(!₂[0, 0, 2] : Space), (!₂[1, 1, 1] : Space), (!₂[0, 0, 1] : Space), (!₂[1, 0, 1] : Space)}) ∧
+      ∀ g : Space ≃ᵃⁱ[ℝ] Space, g '' convexHull ℝ {(!₂[0, 0, 0] : Space), (!₂[1, 1, 1] : Space), (!₂[0, 0, 1] : Space), (!₂[1, 0, 1] : Space)} = convexHull ℝ {(!₂[0, 0, 2] : Space), (!₂[1, 1, 1] : Space), (!₂[0, 0, 1] : Space), (!₂[1, 0, 1] : Space)} → isoDet g = -1) ∧
+      ((∃ g : Space ≃ᵃⁱ[ℝ] Space, isoDet g = -1 ∧ g '' convexHull ℝ {(!₂[1/2, 0, 1] : Space), (!₂[0, 0, 1] : Space), (!₂[0, 0, 2] : Space), (!₂[1, 1, 1] : Space)} = convexHull ℝ {(!₂[1/2, 0, 1] : Space), (!₂[0, 0, 1] : Space), (!₂[0, 0, 0] : Space), (!₂[1, 1, 1] : Space)}) ∧
+      ∀ g : Space ≃ᵃⁱ[ℝ] Space, g '' convexHull ℝ {(!₂[1/2, 0, 1] : Space), (!₂[0, 0, 1] : Space), (!₂[0, 0, 2] : Space), (!₂[1, 1, 1] : Space)} = convexHull ℝ {(!₂[1/2, 0, 1] : Space), (!₂[0, 0, 1] : Space), (!₂[0, 0, 0] : Space), (!₂[1, 1, 1] : Space)} → isoDet g = -1) := by
+  sorry
+
+/-- **The parts of Goldberg's Table I: direct or mirror congruence** (`isoDet g` is the determinant of the isometry `g`; points as in `sommerville2_halves`, `sommerville4_quarters`, `baumgartnerT2_halves`). In order: the halves `PMRS`, `QMRS` of No. 1: there are a direct congruence and a mirror image (the part has a mirror symmetry); the halves `PMRS`, `PMTS` of No. 3: there are a direct congruence and a mirror image (the part has a mirror symmetry); the quarter `ZPRS` of No. 1 and the quarters `ZQRS`, `ZRPQ`, `ZSPQ`: there are a direct congruence and a mirror image (the part has a mirror symmetry); there are a direct congruence and a mirror image (the part has a mirror symmetry); there are a direct congruence and a mirror image (the part has a mirror symmetry); the halves `PRNQ`, `RPNS` of No. 1 (`T₂`): every congruence is direct (determinant `1`) -/
+theorem tableI_parts_orientation :
+    ((∃ g : Space ≃ᵃⁱ[ℝ] Space, isoDet g = 1 ∧ g '' convexHull ℝ {(!₂[0, 0, 0] : Space), (!₂[0, 0, 1] : Space), (!₂[1, 1, 1] : Space), (!₂[1, -1, 1] : Space)} = convexHull ℝ {(!₂[0, 0, 2] : Space), (!₂[0, 0, 1] : Space), (!₂[1, 1, 1] : Space), (!₂[1, -1, 1] : Space)}) ∧
+      ∃ g : Space ≃ᵃⁱ[ℝ] Space, isoDet g = -1 ∧ g '' convexHull ℝ {(!₂[0, 0, 0] : Space), (!₂[0, 0, 1] : Space), (!₂[1, 1, 1] : Space), (!₂[1, -1, 1] : Space)} = convexHull ℝ {(!₂[0, 0, 2] : Space), (!₂[0, 0, 1] : Space), (!₂[1, 1, 1] : Space), (!₂[1, -1, 1] : Space)}) ∧
+      ((∃ g : Space ≃ᵃⁱ[ℝ] Space, isoDet g = 1 ∧ g '' convexHull ℝ {(!₂[0, 0, 0] : Space), (!₂[0, 0, 1] : Space), (!₂[1, 1, 1] : Space), (!₂[1, -1, 1] : Space)} = convexHull ℝ {(!₂[0, 0, 0] : Space), (!₂[0, 0, 1] : Space), (!₂[-1, -1, 1] : Space), (!₂[1, -1, 1] : Space)}) ∧
+      ∃ g : Space ≃ᵃⁱ[ℝ] Space, isoDet g = -1 ∧ g '' convexHull ℝ {(!₂[0, 0, 0] : Space), (!₂[0, 0, 1] : Space), (!₂[1, 1, 1] : Space), (!₂[1, -1, 1] : Space)} = convexHull ℝ {(!₂[0, 0, 0] : Space), (!₂[0, 0, 1] : Space), (!₂[-1, -1, 1] : Space), (!₂[1, -1, 1] : Space)}) ∧
+      ((∃ g : Space ≃ᵃⁱ[ℝ] Space, isoDet g = 1 ∧ g '' convexHull ℝ {(!₂[1/2, 0, 1] : Space), (!₂[0, 0, 0] : Space), (!₂[1, 1, 1] : Space), (!₂[1, -1, 1] : Space)} = convexHull ℝ {(!₂[1/2, 0, 1] : Space), (!₂[0, 0, 2] : Space), (!₂[1, 1, 1] : Space), (!₂[1, -1, 1] : Space)}) ∧
+      ∃ g : Space ≃ᵃⁱ[ℝ] Space, isoDet g = -1 ∧ g '' convexHull ℝ {(!₂[1/2, 0, 1] : Space), (!₂[0, 0, 0] : Space), (!₂[1, 1, 1] : Space), (!₂[1, -1, 1] : Space)} = convexHull ℝ {(!₂[1/2, 0, 1] : Space), (!₂[0, 0, 2] : Space), (!₂[1, 1, 1] : Space), (!₂[1, -1, 1] : Space)}) ∧
+      ((∃ g : Space ≃ᵃⁱ[ℝ] Space, isoDet g = 1 ∧ g '' convexHull ℝ {(!₂[1/2, 0, 1] : Space), (!₂[0, 0, 0] : Space), (!₂[1, 1, 1] : Space), (!₂[1, -1, 1] : Space)} = convexHull ℝ {(!₂[1/2, 0, 1] : Space), (!₂[1, 1, 1] : Space), (!₂[0, 0, 0] : Space), (!₂[0, 0, 2] : Space)}) ∧
+      ∃ g : Space ≃ᵃⁱ[ℝ] Space, isoDet g = -1 ∧ g '' convexHull ℝ {(!₂[1/2, 0, 1] : Space), (!₂[0, 0, 0] : Space), (!₂[1, 1, 1] : Space), (!₂[1, -1, 1] : Space)} = convexHull ℝ {(!₂[1/2, 0, 1] : Space), (!₂[1, 1, 1] : Space), (!₂[0, 0, 0] : Space), (!₂[0, 0, 2] : Space)}) ∧
+      ((∃ g : Space ≃ᵃⁱ[ℝ] Space, isoDet g = 1 ∧ g '' convexHull ℝ {(!₂[1/2, 0, 1] : Space), (!₂[0, 0, 0] : Space), (!₂[1, 1, 1] : Space), (!₂[1, -1, 1] : Space)} = convexHull ℝ {(!₂[1/2, 0, 1] : Space), (!₂[1, -1, 1] : Space), (!₂[0, 0, 0] : Space), (!₂[0, 0, 2] : Space)}) ∧
+      ∃ g : Space ≃ᵃⁱ[ℝ] Space, isoDet g = -1 ∧ g '' convexHull ℝ {(!₂[1/2, 0, 1] : Space), (!₂[0, 0, 0] : Space), (!₂[1, 1, 1] : Space), (!₂[1, -1, 1] : Space)} = convexHull ℝ {(!₂[1/2, 0, 1] : Space), (!₂[1, -1, 1] : Space), (!₂[0, 0, 0] : Space), (!₂[0, 0, 2] : Space)}) ∧
+      ((∃ g : Space ≃ᵃⁱ[ℝ] Space, isoDet g = 1 ∧ g '' convexHull ℝ {(!₂[0, 0, 0] : Space), (!₂[1, 1, 1] : Space), (!₂[1/2, -1/2, 3/2] : Space), (!₂[0, 0, 2] : Space)} = convexHull ℝ {(!₂[1, 1, 1] : Space), (!₂[0, 0, 0] : Space), (!₂[1/2, -1/2, 3/2] : Space), (!₂[1, -1, 1] : Space)}) ∧
+      ∀ g : Space ≃ᵃⁱ[ℝ] Space, g '' convexHull ℝ {(!₂[0, 0, 0] : Space), (!₂[1, 1, 1] : Space), (!₂[1/2, -1/2, 3/2] : Space), (!₂[0, 0, 2] : Space)} = convexHull ℝ {(!₂[1, 1, 1] : Space), (!₂[0, 0, 0] : Space), (!₂[1/2, -1/2, 3/2] : Space), (!₂[1, -1, 1] : Space)} → isoDet g = 1) := by
+  sorry
+
+/-- **`T₂` is unsymmetric** (Goldberg 1974, Table I and p. 349): the only isometry of space that carries `T₂` onto itself is the identity. In particular no isometry that reverses orientation does, so `T₂` is not directly congruent to its mirror image -/
+theorem baumgartnerT2_symmetry_trivial (g : Space ≃ᵃⁱ[ℝ] Space) (h : g '' baumgartnerT2 = baumgartnerT2) :
+    g = AffineIsometryEquiv.refl ℝ Space := by
+  sorry
+
+/-- **No. 2 is a member of none of the three families** (Goldberg 1974, p. 354): for every `a` and every factor `k > 0`, no isometry of space carries `k` times the member `a` of the first, the second or the third family onto No. 2 (`CongruentSets`, `scaleSet`) -/
+theorem sommerville2_congruent_to_no_member (a k : ℝ) (hk : 0 < k) :
+    ¬ CongruentSets (scaleSet k (goldbergTetra1 a)) sommerville2 ∧
+      ¬ CongruentSets (scaleSet k (goldbergTetra2 a)) sommerville2 ∧
+      ¬ CongruentSets (scaleSet k (goldbergTetra3 a)) sommerville2 := by
+  sorry
+
+/-- **No. 4 is a member of none of the three families** (Goldberg 1974, p. 354): for every `a` and every factor `k > 0`, no isometry of space carries `k` times the member `a` of the first, the second or the third family onto No. 4 (`CongruentSets`, `scaleSet`) -/
+theorem sommerville4_congruent_to_no_member (a k : ℝ) (hk : 0 < k) :
+    ¬ CongruentSets (scaleSet k (goldbergTetra1 a)) sommerville4 ∧
+      ¬ CongruentSets (scaleSet k (goldbergTetra2 a)) sommerville4 ∧
+      ¬ CongruentSets (scaleSet k (goldbergTetra3 a)) sommerville4 := by
+  sorry
+
+/-- **Goldberg's screw** (1974, Section 3): for every `a > 0` a direct isometry of space (`isoDet g = 1`) carries `A` to `B`, `B` to `C`, `C` to `D`, `D` to `E` and `E` to `F`, hence `ABCD` onto `BCDE` and `BCDE` onto `CDEF`, and moves every point `(1/2, √3/6, z)` of the axis of the prism to `(1/2, √3/6, z + a)`: a rotation about the axis (by 120°, the lateral edge of `A` going to that of `B`) with the rise `a` -/
+theorem goldberg_screw (a : ℝ) (ha : 0 < a) :
+    ∃ g : Space ≃ᵃⁱ[ℝ] Space, isoDet g = 1 ∧ g (!₂[0, 0, 0] : Space) = (!₂[1, 0, a] : Space) ∧ g (!₂[1, 0, a] : Space) = (!₂[1/2, √3/2, 2*a] : Space) ∧
+      g (!₂[1/2, √3/2, 2*a] : Space) = (!₂[0, 0, 3*a] : Space) ∧ g (!₂[0, 0, 3*a] : Space) = (!₂[1, 0, 4*a] : Space) ∧ g (!₂[1, 0, 4*a] : Space) = (!₂[1/2, √3/2, 5*a] : Space) ∧
+      ∀ z : ℝ, g (!₂[1/2, √3/6, z] : Space) = (!₂[1/2, √3/6, z + a] : Space) := by
+  sorry
+
+/-- **The half-turn of `ABCD`** (Goldberg 1974, Section 3): for every `a > 0` a direct isometry (`isoDet g = 1`) exchanges `A` with `D` and `B` with `C` and fixes the midpoints `G` of `AD` and `H` of `BC`; it carries the half `ABCG` onto `DCBG` (the two halves of the second family) and `ABDH` onto `DCAH` (the two halves of the third family), which are therefore directly congruent -/
+theorem goldberg_halfTurn (a : ℝ) (ha : 0 < a) :
+    ∃ g : Space ≃ᵃⁱ[ℝ] Space, isoDet g = 1 ∧ g (!₂[0, 0, 0] : Space) = (!₂[0, 0, 3*a] : Space) ∧ g (!₂[1, 0, a] : Space) = (!₂[1/2, √3/2, 2*a] : Space) ∧
+      g (!₂[1/2, √3/2, 2*a] : Space) = (!₂[1, 0, a] : Space) ∧ g (!₂[0, 0, 3*a] : Space) = (!₂[0, 0, 0] : Space) ∧ g (!₂[0, 0, 3*a/2] : Space) = (!₂[0, 0, 3*a/2] : Space) ∧
+      g (!₂[3/4, √3/4, 3*a/2] : Space) = (!₂[3/4, √3/4, 3*a/2] : Space) := by
+  sorry
+
+/-- **Hill's first type is Goldberg's first family, as a congruence.** For `r, a > 0` with `4r²a² = 3 - r²`: every tetrahedron of space whose corners (here named `A, B, C, D` in the order of the six lengths `AB, AC, AD, BC, BD, CD`) are Hill's `A B C D` with Hill's lengths `AB = BD = DC = √(r² + 1)`, `AC = √(9 - 3r²)`, `AD = BC = 2` (his unit) is congruent to the member `a` of the first family scaled by `2r/√3` -/
+theorem hill_first_type_congruent (a r : ℝ) (ha : 0 < a) (hr : 0 < r) (hrel : 4 * r ^ 2 * a ^ 2 = 3 - r ^ 2) (A B C D : Space)
+    (hAB : dist A B = √(r ^ 2 + 1)) (hAC : dist A C = √(9 - 3 * r ^ 2)) (hAD : dist A D = 2) (hBC : dist B C = 2) (hBD : dist B D = √(r ^ 2 + 1)) (hCD : dist C D = √(r ^ 2 + 1)) :
+    CongruentSets (scaleSet (2 * r / √3) (goldbergTetra1 a)) (convexHull ℝ {A, B, C, D}) := by
+  sorry
+
+/-- **Hill's second type is Goldberg's second family, as a congruence.** For `r, a > 0` with `4r²a² = 3 - r²`: every tetrahedron of space whose corners (here named `A, B, C, D` in the order of the six lengths `AB, AC, AD, BC, BD, CD`) are Hill's `B D J A` with Hill's lengths `BD = BA = √(r² + 1)`, `BJ = DJ = √(5r² + 1)/2`, `DA = 2`, `JA = √(9 - 3r²)/2` (his unit) is congruent to the member `a` of the second family scaled by `2r/√3` -/
+theorem hill_second_type_congruent (a r : ℝ) (ha : 0 < a) (hr : 0 < r) (hrel : 4 * r ^ 2 * a ^ 2 = 3 - r ^ 2) (A B C D : Space)
+    (hAB : dist A B = √(r ^ 2 + 1)) (hAC : dist A C = √(5 * r ^ 2 + 1) / 2) (hAD : dist A D = √(r ^ 2 + 1)) (hBC : dist B C = √(5 * r ^ 2 + 1) / 2) (hBD : dist B D = 2) (hCD : dist C D = √(9 - 3 * r ^ 2) / 2) :
+    CongruentSets (scaleSet (2 * r / √3) (goldbergTetra2 a)) (convexHull ℝ {A, B, C, D}) := by
+  sorry
+
+/-- **Hill's third type is Goldberg's third family, as a congruence.** For `r, a > 0` with `4r²a² = 3 - r²`: every tetrahedron of space whose corners (here named `A, B, C, D` in the order of the six lengths `AB, AC, AD, BC, BD, CD`) are Hill's `A C K B` with Hill's lengths `AC = √(9 - 3r²)`, `AK = CK = √(r² + 9)/2`, `AB = √(r² + 1)`, `CB = 2`, `KB = √(r² + 1)/2` (his unit) is congruent to the member `a` of the third family scaled by `2r/√3` -/
+theorem hill_third_type_congruent (a r : ℝ) (ha : 0 < a) (hr : 0 < r) (hrel : 4 * r ^ 2 * a ^ 2 = 3 - r ^ 2) (A B C D : Space)
+    (hAB : dist A B = √(9 - 3 * r ^ 2)) (hAC : dist A C = √(r ^ 2 + 9) / 2) (hAD : dist A D = √(r ^ 2 + 1)) (hBC : dist B C = √(r ^ 2 + 9) / 2) (hBD : dist B D = 2) (hCD : dist C D = √(r ^ 2 + 1) / 2) :
+    CongruentSets (scaleSet (2 * r / √3) (goldbergTetra3 a)) (convexHull ℝ {A, B, C, D}) := by
+  sorry
+
+/-- **The special members of Goldberg's Table II, as congruences**: scaled by `2√6/3`, the member `a = √2/4` (`α = π/3`) of the first family is congruent to No. 1, the member `a = √2/2` (`α = π/4`) of the second family to No. 3, and the members `a = √2/4` of the second and of the third family to `T₂` -/
+theorem specialMembers_congruent :
+    CongruentSets (scaleSet (2 * √6 / 3) (goldbergTetra1 (√2/4))) sommerville1 ∧
+      CongruentSets (scaleSet (2 * √6 / 3) (goldbergTetra2 (√2/2))) sommerville3 ∧
+      CongruentSets (scaleSet (2 * √6 / 3) (goldbergTetra2 (√2/4))) baumgartnerT2 ∧
+      CongruentSets (scaleSet (2 * √6 / 3) (goldbergTetra3 (√2/4))) baumgartnerT2 := by
+  sorry
+
+/-- **Hill's `r` and Goldberg's `a`**: the relation `4r²a² = 3 - r²` matches every `r` with `0 < r² < 3` with some `a > 0`, and every `a > 0` with some such `r`; so Hill's three types (all `0 < r² < 3`) and Goldberg's three families (all `a > 0`) are the same families of shapes -/
+theorem hill_goldberg_parameters :
+    (∀ r : ℝ, 0 < r → r ^ 2 < 3 → ∃ a : ℝ, 0 < a ∧ 4 * r ^ 2 * a ^ 2 = 3 - r ^ 2) ∧
+      ∀ a : ℝ, 0 < a → ∃ r : ℝ, 0 < r ∧ r ^ 2 < 3 ∧ 4 * r ^ 2 * a ^ 2 = 3 - r ^ 2 := by
   sorry
 
 

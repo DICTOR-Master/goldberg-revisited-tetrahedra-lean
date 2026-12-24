@@ -15,4 +15,6 @@ public import GoldbergRevisited.TetVolume
 public import GoldbergRevisited.TetraValues
 public import GoldbergRevisited.TetraParts
 public import GoldbergRevisited.TetraSym
+public import GoldbergRevisited.TetraCongr
+public import GoldbergRevisited.TetraSame
 public import GoldbergRevisited.TetraDehnInv

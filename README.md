@@ -11,10 +11,14 @@ invariants of every family member and of the five tetrahedra of Goldberg's Table
 are compared theorems too, and all hold as printed: Hill's dihedral angles, his `cos CAD`, his footnote formula, his
 volume and his special figures; Sommerville's solid angles and prism relations; Edmonds's Proposition 5.1; Goldberg's
 prism tetrahedra, special members, halves, quarters and volumes; No. 2 and No. 4 in no family; `T₂` unsymmetric.
+Six lengths in a vertex order are proved to fix a tetrahedron up to an isometry of space, a congruence of tetrahedra
+to carry corners to corners, and the sign of the determinant of the edge vectors to tell a direct congruence from a
+mirror image; with these the identifications are congruences of sets, Hill's halves are mirror images, and
+Goldberg's screw is a direct isometry.
 Lean `v4.35.0-rc2`, Mathlib `v4.35.0-rc2`. No `sorry` outside `Challenge.lean`, no `native_decide`; axioms
 `propext`, `Classical.choice`, `Quot.sound` only.
 
-## Compared statements (`Challenge.lean`, `Solution.lean`, `comparator.json`: 74 theorems, 29 definitions)
+## Compared statements (`Challenge.lean`, `Solution.lean`, `comparator.json`: 91 theorems, 33 definitions)
 
 * `goldbergTetra1_fillsSpace`, `goldbergTetra2_fillsSpace`, `goldbergTetra3_fillsSpace` (every `a > 0`).
 * `sommerville1_fillsSpace` to `sommerville4_fillsSpace`, `baumgartnerT2_fillsSpace`.
@@ -52,6 +56,24 @@ Lean `v4.35.0-rc2`, Mathlib `v4.35.0-rc2`. No `sorry` outside `Challenge.lean`, 
   `√3a/8`: 1/3 of the prism, and 1/2 of that); `tableI_volume` (`2/3, 1/3, 2/3, 1/6, 1/3`);
   `sommerville2_in_no_family`, `sommerville4_in_no_family`, `baumgartnerT2_no_symmetry` (in the form of lengths, for
   every order of the corners).
+* Congruence (`CongruentSets P Q`: an isometry of space carries `P` onto `Q`; `scaleSet k P`; `isoDet g`: the
+  determinant of the isometry, `1` direct, `-1` mirror image; `edgeDet A B C D`: the determinant of the edge vectors):
+  `congruent_of_six_lengths` (equal six lengths in a vertex order give an isometry, corner to corner and tetrahedron
+  onto tetrahedron), `similar_of_scaled_lengths` (the same from a `ScaledLengths` statement: every tetrahedron with
+  the printed lengths is the image of `k` times the stated solid), `congruence_carries_corners` (an isometry carrying
+  a tetrahedron onto one of non-zero volume carries corners to corners), `congruence_determinant`
+  (`edgeDet (g A) (g B) (g C) (g D) = isoDet g * edgeDet A B C D`), `isometry_fixing_corners`.
+* With these: `hill_first_type_congruent`, `hill_second_type_congruent`, `hill_third_type_congruent` (every
+  tetrahedron with Hill's six lengths is congruent to the member `a` scaled by `2r/√3`); `hill_goldberg_parameters`
+  (`4r²a² = 3 - r²` matches all `0 < r² < 3` with all `a > 0`); `specialMembers_congruent`;
+  `sommerville2_congruent_to_no_member`, `sommerville4_congruent_to_no_member` (every `a`, every `k > 0`);
+  `baumgartnerT2_symmetry_trivial` (the only isometry carrying `T₂` onto itself is the identity);
+  `hill_halves_orientation` (the halves `ABEO`, `DBEO` and `MPDB`, `MPAB` are mirror images: a congruence with
+  determinant `-1` exists and every congruence between them has determinant `-1`); `tableI_parts_orientation` (the
+  halves of No. 1 and of No. 3 that are No. 2, and the quarters that are No. 4: a direct congruence and a mirror image
+  both exist; the two halves of No. 1 that are `T₂`: every congruence is direct); `goldberg_screw` (a direct isometry
+  carries `A, B, C, D, E` to `B, C, D, E, F` and raises the axis of the prism by `a`); `goldberg_halfTurn` (a direct
+  isometry exchanges `A, D` and `B, C` and fixes `G` and `H`: the two halves of the second and of the third family).
 * The Dehn invariants (`dehnInvariant P`, defined from the set `P` alone): `goldbergTetra1_dehnInvariant`,
   `goldbergTetra2_dehnInvariant`, `goldbergTetra3_dehnInvariant` (every `a > 0`), `sommerville1_dehnInvariant` to
   `sommerville4_dehnInvariant`, `baumgartnerT2_dehnInvariant`.
@@ -87,9 +109,19 @@ cofactors of `√n² - n` (and of Hill's relation) computed in exact arithmetic 
   `|det(b - a, c - b, d - c)|/6`, exactly (the six orthoschemes of the unit cube, one for each order of the
   coordinates, cover it and meet in null sets, so each has measure `1/6`; an affine map multiplies by `|det|`). Each
   volume statement is this with the determinant computed by the script.
-* Solid angles: `cornerExcess A B C D` is the sum of the three dihedral angles at the edges through `A`, minus `π`;
-  the values follow from the table cells. That the spherical excess is the solid angle (Girard's theorem) is not
-  formalised.
+* Congruence (`TetraCongr.lean`): `exists_isometry_of_dist` (two finite families of points with the same mutual
+  distances are carried one to the other by an isometry: the linear map on the span of the differences is well
+  defined because Gram values are distances, and `LinearIsometry.extend` extends it); corners: an isometry keeps
+  volume, and a corner of a tetrahedron of non-zero volume is an extreme point (otherwise, by Krein–Milman, the
+  tetrahedron would lie in the hull of the other three corners, of volume zero), and extreme points go to extreme
+  points; determinant: the edge vectors are multiplied by the linear part. For a pair of tetrahedra with rational
+  corners (`TetraSame.lean`, generated by `scripts/emit_congruence.py`): the integers `4 · length²` of both, a kernel
+  evaluation over all 256 maps of corners to corners that lists those that keep the six lengths, and for each of them
+  the quotient of the two determinants.
+* Solid angles: Sommerville's fractions are stated for the spherical excess at a corner, `cornerExcess A B C D`, the
+  sum of the three dihedral angles at the edges through `A` minus `π`; the values follow from the table cells. That
+  the spherical excess is the area cut out on the unit sphere (Girard's theorem) is not formalised (Mathlib has no
+  area of spherical triangles).
 
 ## The modules
 
@@ -126,7 +158,8 @@ cofactors of `√n² - n` (and of Hill's relation) computed in exact arithmetic 
   (`edmonds_formulas`), the solid angles (`cornerExcess_of_row`), `dihedral_swap`, `dihedral_rev`.
 * `TetraParts.lean`: the lengths of the prism, the special members, the parts, Hill's figures, and the volumes;
   generated by `scripts/emit_values.py` (the module header followed by the generated theorems).
-* `TetraSym.lean`: No. 2 and No. 4 in no family, `T₂` without symmetry (see above).
+* `TetraSym.lean`: No. 2 and No. 4 in no family, `T₂` without symmetry, in the form of lengths (see above).
+* `TetraCongr.lean`, `TetraSame.lean`: the congruence theorems (see above).
 * `TetraControls.lean`: negative controls (a moved copy fails the separation check; doubled lattices fail the volume
   check).
 * `checks/Axioms.lean`: `#print axioms` for every theorem above.
@@ -137,7 +170,8 @@ cofactors of `√n² - n` (and of Hill's relation) computed in exact arithmetic 
   `g : ι → Space ≃ᵃⁱ[ℝ] Space`: `P` is a convex body, `ι` is countable, the copies `g i '' P` cover space, have
   pairwise disjoint interiors, and are locally finite: every bounded set meets only finitely many copies);
   `FillsSpace P` (some such family exists); `intShift`, and the piece `cubePyramid`; the pieces, `dihedral`,
-  `TetraRow`, `ScaledLengths`, `DihedralRow`, `triArea`, `cornerExcess`; and the Dehn invariant: `piRationals`
+  `TetraRow`, `ScaledLengths`, `DihedralRow`, `triArea`, `cornerExcess`, `scaleSet`, `CongruentSets`, `isoDet`,
+  `edgeDet`; and the Dehn invariant: `piRationals`
   (`ℚπ`), `AngleClass` (`ℝ/ℚπ`), `DehnValue` (`ℝ ⊗ ℝ/ℚπ`), `stayCone` (the directions that stay in the set near a
   point), `coneLine`, `wedgePart`, `wedgeSize`, `coneClass`, `edgeClass` (the angle class of the set at a point: zero
   unless the point is on an edge) and `dehnInvariant` (the sum over the classes `θ` of the length of the set of points

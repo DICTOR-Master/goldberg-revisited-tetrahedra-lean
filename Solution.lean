@@ -11,6 +11,8 @@ public import GoldbergRevisited.TetraAngles
 public import GoldbergRevisited.TetraTable
 public import GoldbergRevisited.TetraParts
 public import GoldbergRevisited.TetraSym
+public import GoldbergRevisited.TetraCongr
+public import GoldbergRevisited.TetraSame
 public import GoldbergRevisited.TetraDehnInv
 
 @[expose] public section
@@ -55,6 +57,12 @@ lengths of `goldbergTetra3_table` and `baumgartnerT2_table`, and is the compared
 angles (`cornerExcess`: the sum of the three dihedral angles at a corner minus `π`) and his prism relations;
 Edmonds's Proposition 5.1; Goldberg's prism tetrahedra, special members, halves, quarters and volumes. All hold as
 printed.
+
+**Congruence.** Six lengths in a vertex order fix a tetrahedron up to an isometry of space
+(`congruent_of_six_lengths`, `similar_of_scaled_lengths`), a congruence of tetrahedra carries corners to corners
+(`congruence_carries_corners`), and the sign of the determinant of the edge vectors tells a direct congruence from a
+mirror image (`congruence_determinant`); the identifications, "in no family", "unsymmetric", Hill's mirror images,
+Goldberg's screw and the half-turn are stated as congruences of sets.
 
 **The Dehn invariants.** `dehnInvariant P`, defined from the set `P` alone, is zero for every member of the three
 families and for the five tetrahedra of Table I.
@@ -407,6 +415,111 @@ theorem hill_first_type_volume (r : ℝ) (hr : 0 < r) (hr3 : r ^ 2 < 3) :
     ScaledLengths (1) (!₂[0, 0, 0] : Space) (!₂[2*r*√3/3, 0, √3*√(3 - r ^ 2)/3] : Space) (!₂[0, 0, √3*√(3 - r ^ 2)] : Space) (!₂[r*√3/3, r, 2*√3*√(3 - r ^ 2)/3] : Space) (√(r ^ 2 + 1)) (√(9 - 3 * r ^ 2)) (2) (2) (√(r ^ 2 + 1)) (√(r ^ 2 + 1)) ∧
       MeasureTheory.volume (convexHull ℝ {(!₂[0, 0, 0] : Space), (!₂[2*r*√3/3, 0, √3*√(3 - r ^ 2)/3] : Space), (!₂[0, 0, √3*√(3 - r ^ 2)] : Space), (!₂[r*√3/3, r, 2*√3*√(3 - r ^ 2)/3] : Space)}) = ENNReal.ofReal (r ^ 2 * √(3 - r ^ 2) / 3) :=
   ⟨hill_unit r hr hr3, hill_unit_vol r hr hr3⟩
+
+theorem congruent_of_six_lengths (A B C D A' B' C' D' : Space) (hAB : dist A B = dist A' B') (hAC : dist A C = dist A' C') (hAD : dist A D = dist A' D') (hBC : dist B C = dist B' C') (hBD : dist B D = dist B' D') (hCD : dist C D = dist C' D') :
+    ∃ g : Space ≃ᵃⁱ[ℝ] Space, g A = A' ∧ g B = B' ∧ g C = C' ∧ g D = D' ∧
+      g '' convexHull ℝ {A, B, C, D} = convexHull ℝ {A', B', C', D'} :=
+  congr_of_lengths A B C D A' B' C' D' hAB hAC hAD hBC hBD hCD
+
+theorem similar_of_scaled_lengths (k : ℝ) (hk : 0 ≤ k) (A B C D : Space) (lAB lAC lAD lBC lBD lCD : ℝ)
+    (h : ScaledLengths k A B C D lAB lAC lAD lBC lBD lCD) (A' B' C' D' : Space)
+    (hAB : dist A' B' = lAB) (hAC : dist A' C' = lAC) (hAD : dist A' D' = lAD) (hBC : dist B' C' = lBC)
+    (hBD : dist B' D' = lBD) (hCD : dist C' D' = lCD) :
+    ∃ g : Space ≃ᵃⁱ[ℝ] Space, g (k • A) = A' ∧ g (k • B) = B' ∧ g (k • C) = C' ∧ g (k • D) = D' ∧
+      g '' scaleSet k (convexHull ℝ {A, B, C, D}) = convexHull ℝ {A', B', C', D'} :=
+  similar_of_lengths k hk A B C D lAB lAC lAD lBC lBD lCD h A' B' C' D' hAB hAC hAD hBC hBD hCD
+
+theorem congruence_carries_corners (A B C D A' B' C' D' : Space) (g : Space ≃ᵃⁱ[ℝ] Space)
+    (h : g '' convexHull ℝ {A, B, C, D} = convexHull ℝ {A', B', C', D'})
+    (hv : MeasureTheory.volume (convexHull ℝ ({A', B', C', D'} : Set Space)) ≠ 0) :
+    g '' {A, B, C, D} = {A', B', C', D'} :=
+  corners_of_congr A B C D A' B' C' D' g h hv
+
+theorem congruence_determinant (g : Space ≃ᵃⁱ[ℝ] Space) (A B C D : Space) :
+    edgeDet (g A) (g B) (g C) (g D) = isoDet g * edgeDet A B C D :=
+  edgeDet_iso g A B C D
+
+theorem isometry_fixing_corners (g : Space ≃ᵃⁱ[ℝ] Space) (A B C D : Space) (hv : edgeDet A B C D ≠ 0)
+    (hA : g A = A) (hB : g B = B) (hC : g C = C) (hD : g D = D) :
+    g = AffineIsometryEquiv.refl ℝ Space :=
+  iso_eq_refl g A B C D hv hA hB hC hD
+
+theorem hill_halves_orientation :
+    ((∃ g : Space ≃ᵃⁱ[ℝ] Space, isoDet g = -1 ∧ g '' convexHull ℝ {(!₂[0, 0, 0] : Space), (!₂[1, 1, 1] : Space), (!₂[0, 0, 1] : Space), (!₂[1, 0, 1] : Space)} = convexHull ℝ {(!₂[0, 0, 2] : Space), (!₂[1, 1, 1] : Space), (!₂[0, 0, 1] : Space), (!₂[1, 0, 1] : Space)}) ∧
+      ∀ g : Space ≃ᵃⁱ[ℝ] Space, g '' convexHull ℝ {(!₂[0, 0, 0] : Space), (!₂[1, 1, 1] : Space), (!₂[0, 0, 1] : Space), (!₂[1, 0, 1] : Space)} = convexHull ℝ {(!₂[0, 0, 2] : Space), (!₂[1, 1, 1] : Space), (!₂[0, 0, 1] : Space), (!₂[1, 0, 1] : Space)} → isoDet g = -1) ∧
+      ((∃ g : Space ≃ᵃⁱ[ℝ] Space, isoDet g = -1 ∧ g '' convexHull ℝ {(!₂[1/2, 0, 1] : Space), (!₂[0, 0, 1] : Space), (!₂[0, 0, 2] : Space), (!₂[1, 1, 1] : Space)} = convexHull ℝ {(!₂[1/2, 0, 1] : Space), (!₂[0, 0, 1] : Space), (!₂[0, 0, 0] : Space), (!₂[1, 1, 1] : Space)}) ∧
+      ∀ g : Space ≃ᵃⁱ[ℝ] Space, g '' convexHull ℝ {(!₂[1/2, 0, 1] : Space), (!₂[0, 0, 1] : Space), (!₂[0, 0, 2] : Space), (!₂[1, 1, 1] : Space)} = convexHull ℝ {(!₂[1/2, 0, 1] : Space), (!₂[0, 0, 1] : Space), (!₂[0, 0, 0] : Space), (!₂[1, 1, 1] : Space)} → isoDet g = -1) :=
+  ⟨⟨ex_hA, all_hA⟩, ⟨ex_hB, all_hB⟩⟩
+
+theorem tableI_parts_orientation :
+    ((∃ g : Space ≃ᵃⁱ[ℝ] Space, isoDet g = 1 ∧ g '' convexHull ℝ {(!₂[0, 0, 0] : Space), (!₂[0, 0, 1] : Space), (!₂[1, 1, 1] : Space), (!₂[1, -1, 1] : Space)} = convexHull ℝ {(!₂[0, 0, 2] : Space), (!₂[0, 0, 1] : Space), (!₂[1, 1, 1] : Space), (!₂[1, -1, 1] : Space)}) ∧
+      ∃ g : Space ≃ᵃⁱ[ℝ] Space, isoDet g = -1 ∧ g '' convexHull ℝ {(!₂[0, 0, 0] : Space), (!₂[0, 0, 1] : Space), (!₂[1, 1, 1] : Space), (!₂[1, -1, 1] : Space)} = convexHull ℝ {(!₂[0, 0, 2] : Space), (!₂[0, 0, 1] : Space), (!₂[1, 1, 1] : Space), (!₂[1, -1, 1] : Space)}) ∧
+      ((∃ g : Space ≃ᵃⁱ[ℝ] Space, isoDet g = 1 ∧ g '' convexHull ℝ {(!₂[0, 0, 0] : Space), (!₂[0, 0, 1] : Space), (!₂[1, 1, 1] : Space), (!₂[1, -1, 1] : Space)} = convexHull ℝ {(!₂[0, 0, 0] : Space), (!₂[0, 0, 1] : Space), (!₂[-1, -1, 1] : Space), (!₂[1, -1, 1] : Space)}) ∧
+      ∃ g : Space ≃ᵃⁱ[ℝ] Space, isoDet g = -1 ∧ g '' convexHull ℝ {(!₂[0, 0, 0] : Space), (!₂[0, 0, 1] : Space), (!₂[1, 1, 1] : Space), (!₂[1, -1, 1] : Space)} = convexHull ℝ {(!₂[0, 0, 0] : Space), (!₂[0, 0, 1] : Space), (!₂[-1, -1, 1] : Space), (!₂[1, -1, 1] : Space)}) ∧
+      ((∃ g : Space ≃ᵃⁱ[ℝ] Space, isoDet g = 1 ∧ g '' convexHull ℝ {(!₂[1/2, 0, 1] : Space), (!₂[0, 0, 0] : Space), (!₂[1, 1, 1] : Space), (!₂[1, -1, 1] : Space)} = convexHull ℝ {(!₂[1/2, 0, 1] : Space), (!₂[0, 0, 2] : Space), (!₂[1, 1, 1] : Space), (!₂[1, -1, 1] : Space)}) ∧
+      ∃ g : Space ≃ᵃⁱ[ℝ] Space, isoDet g = -1 ∧ g '' convexHull ℝ {(!₂[1/2, 0, 1] : Space), (!₂[0, 0, 0] : Space), (!₂[1, 1, 1] : Space), (!₂[1, -1, 1] : Space)} = convexHull ℝ {(!₂[1/2, 0, 1] : Space), (!₂[0, 0, 2] : Space), (!₂[1, 1, 1] : Space), (!₂[1, -1, 1] : Space)}) ∧
+      ((∃ g : Space ≃ᵃⁱ[ℝ] Space, isoDet g = 1 ∧ g '' convexHull ℝ {(!₂[1/2, 0, 1] : Space), (!₂[0, 0, 0] : Space), (!₂[1, 1, 1] : Space), (!₂[1, -1, 1] : Space)} = convexHull ℝ {(!₂[1/2, 0, 1] : Space), (!₂[1, 1, 1] : Space), (!₂[0, 0, 0] : Space), (!₂[0, 0, 2] : Space)}) ∧
+      ∃ g : Space ≃ᵃⁱ[ℝ] Space, isoDet g = -1 ∧ g '' convexHull ℝ {(!₂[1/2, 0, 1] : Space), (!₂[0, 0, 0] : Space), (!₂[1, 1, 1] : Space), (!₂[1, -1, 1] : Space)} = convexHull ℝ {(!₂[1/2, 0, 1] : Space), (!₂[1, 1, 1] : Space), (!₂[0, 0, 0] : Space), (!₂[0, 0, 2] : Space)}) ∧
+      ((∃ g : Space ≃ᵃⁱ[ℝ] Space, isoDet g = 1 ∧ g '' convexHull ℝ {(!₂[1/2, 0, 1] : Space), (!₂[0, 0, 0] : Space), (!₂[1, 1, 1] : Space), (!₂[1, -1, 1] : Space)} = convexHull ℝ {(!₂[1/2, 0, 1] : Space), (!₂[1, -1, 1] : Space), (!₂[0, 0, 0] : Space), (!₂[0, 0, 2] : Space)}) ∧
+      ∃ g : Space ≃ᵃⁱ[ℝ] Space, isoDet g = -1 ∧ g '' convexHull ℝ {(!₂[1/2, 0, 1] : Space), (!₂[0, 0, 0] : Space), (!₂[1, 1, 1] : Space), (!₂[1, -1, 1] : Space)} = convexHull ℝ {(!₂[1/2, 0, 1] : Space), (!₂[1, -1, 1] : Space), (!₂[0, 0, 0] : Space), (!₂[0, 0, 2] : Space)}) ∧
+      ((∃ g : Space ≃ᵃⁱ[ℝ] Space, isoDet g = 1 ∧ g '' convexHull ℝ {(!₂[0, 0, 0] : Space), (!₂[1, 1, 1] : Space), (!₂[1/2, -1/2, 3/2] : Space), (!₂[0, 0, 2] : Space)} = convexHull ℝ {(!₂[1, 1, 1] : Space), (!₂[0, 0, 0] : Space), (!₂[1/2, -1/2, 3/2] : Space), (!₂[1, -1, 1] : Space)}) ∧
+      ∀ g : Space ≃ᵃⁱ[ℝ] Space, g '' convexHull ℝ {(!₂[0, 0, 0] : Space), (!₂[1, 1, 1] : Space), (!₂[1/2, -1/2, 3/2] : Space), (!₂[0, 0, 2] : Space)} = convexHull ℝ {(!₂[1, 1, 1] : Space), (!₂[0, 0, 0] : Space), (!₂[1/2, -1/2, 3/2] : Space), (!₂[1, -1, 1] : Space)} → isoDet g = 1) :=
+  ⟨⟨exp_n2a, exm_n2a⟩, ⟨exp_n2b, exm_n2b⟩, ⟨exp_n4a, exm_n4a⟩, ⟨exp_n4b, exm_n4b⟩, ⟨exp_n4c, exm_n4c⟩, ⟨ex_t2h, all_t2h⟩⟩
+
+theorem baumgartnerT2_symmetry_trivial (g : Space ≃ᵃⁱ[ℝ] Space) (h : g '' baumgartnerT2 = baumgartnerT2) :
+    g = AffineIsometryEquiv.refl ℝ Space :=
+  t2_sym_refl g h
+
+theorem sommerville2_congruent_to_no_member (a k : ℝ) (hk : 0 < k) :
+    ¬ CongruentSets (scaleSet k (goldbergTetra1 a)) sommerville2 ∧
+      ¬ CongruentSets (scaleSet k (goldbergTetra2 a)) sommerville2 ∧
+      ¬ CongruentSets (scaleSet k (goldbergTetra3 a)) sommerville2 :=
+  ⟨s2_fam1_ncongr a k hk, s2_fam2_ncongr a k hk, s2_fam3_ncongr a k hk⟩
+
+theorem sommerville4_congruent_to_no_member (a k : ℝ) (hk : 0 < k) :
+    ¬ CongruentSets (scaleSet k (goldbergTetra1 a)) sommerville4 ∧
+      ¬ CongruentSets (scaleSet k (goldbergTetra2 a)) sommerville4 ∧
+      ¬ CongruentSets (scaleSet k (goldbergTetra3 a)) sommerville4 :=
+  ⟨s4_fam1_ncongr a k hk, s4_fam2_ncongr a k hk, s4_fam3_ncongr a k hk⟩
+
+theorem goldberg_screw (a : ℝ) (ha : 0 < a) :
+    ∃ g : Space ≃ᵃⁱ[ℝ] Space, isoDet g = 1 ∧ g (!₂[0, 0, 0] : Space) = (!₂[1, 0, a] : Space) ∧ g (!₂[1, 0, a] : Space) = (!₂[1/2, √3/2, 2*a] : Space) ∧
+      g (!₂[1/2, √3/2, 2*a] : Space) = (!₂[0, 0, 3*a] : Space) ∧ g (!₂[0, 0, 3*a] : Space) = (!₂[1, 0, 4*a] : Space) ∧ g (!₂[1, 0, 4*a] : Space) = (!₂[1/2, √3/2, 5*a] : Space) ∧
+      ∀ z : ℝ, g (!₂[1/2, √3/6, z] : Space) = (!₂[1/2, √3/6, z + a] : Space) :=
+  screw_exists a ha
+
+theorem goldberg_halfTurn (a : ℝ) (ha : 0 < a) :
+    ∃ g : Space ≃ᵃⁱ[ℝ] Space, isoDet g = 1 ∧ g (!₂[0, 0, 0] : Space) = (!₂[0, 0, 3*a] : Space) ∧ g (!₂[1, 0, a] : Space) = (!₂[1/2, √3/2, 2*a] : Space) ∧
+      g (!₂[1/2, √3/2, 2*a] : Space) = (!₂[1, 0, a] : Space) ∧ g (!₂[0, 0, 3*a] : Space) = (!₂[0, 0, 0] : Space) ∧ g (!₂[0, 0, 3*a/2] : Space) = (!₂[0, 0, 3*a/2] : Space) ∧
+      g (!₂[3/4, √3/4, 3*a/2] : Space) = (!₂[3/4, √3/4, 3*a/2] : Space) :=
+  halfturn_exists a ha
+
+theorem hill_first_type_congruent (a r : ℝ) (ha : 0 < a) (hr : 0 < r) (hrel : 4 * r ^ 2 * a ^ 2 = 3 - r ^ 2) (A B C D : Space)
+    (hAB : dist A B = √(r ^ 2 + 1)) (hAC : dist A C = √(9 - 3 * r ^ 2)) (hAD : dist A D = 2) (hBC : dist B C = 2) (hBD : dist B D = √(r ^ 2 + 1)) (hCD : dist C D = √(r ^ 2 + 1)) :
+    CongruentSets (scaleSet (2 * r / √3) (goldbergTetra1 a)) (convexHull ℝ {A, B, C, D}) :=
+  hill_congr1 a r ha hr hrel A B C D hAB hAC hAD hBC hBD hCD
+
+theorem hill_second_type_congruent (a r : ℝ) (ha : 0 < a) (hr : 0 < r) (hrel : 4 * r ^ 2 * a ^ 2 = 3 - r ^ 2) (A B C D : Space)
+    (hAB : dist A B = √(r ^ 2 + 1)) (hAC : dist A C = √(5 * r ^ 2 + 1) / 2) (hAD : dist A D = √(r ^ 2 + 1)) (hBC : dist B C = √(5 * r ^ 2 + 1) / 2) (hBD : dist B D = 2) (hCD : dist C D = √(9 - 3 * r ^ 2) / 2) :
+    CongruentSets (scaleSet (2 * r / √3) (goldbergTetra2 a)) (convexHull ℝ {A, B, C, D}) :=
+  hill_congr2 a r ha hr hrel A B C D hAB hAC hAD hBC hBD hCD
+
+theorem hill_third_type_congruent (a r : ℝ) (ha : 0 < a) (hr : 0 < r) (hrel : 4 * r ^ 2 * a ^ 2 = 3 - r ^ 2) (A B C D : Space)
+    (hAB : dist A B = √(9 - 3 * r ^ 2)) (hAC : dist A C = √(r ^ 2 + 9) / 2) (hAD : dist A D = √(r ^ 2 + 1)) (hBC : dist B C = √(r ^ 2 + 9) / 2) (hBD : dist B D = 2) (hCD : dist C D = √(r ^ 2 + 1) / 2) :
+    CongruentSets (scaleSet (2 * r / √3) (goldbergTetra3 a)) (convexHull ℝ {A, B, C, D}) :=
+  hill_congr3 a r ha hr hrel A B C D hAB hAC hAD hBC hBD hCD
+
+theorem specialMembers_congruent :
+    CongruentSets (scaleSet (2 * √6 / 3) (goldbergTetra1 (√2/4))) sommerville1 ∧
+      CongruentSets (scaleSet (2 * √6 / 3) (goldbergTetra2 (√2/2))) sommerville3 ∧
+      CongruentSets (scaleSet (2 * √6 / 3) (goldbergTetra2 (√2/4))) baumgartnerT2 ∧
+      CongruentSets (scaleSet (2 * √6 / 3) (goldbergTetra3 (√2/4))) baumgartnerT2 :=
+  ⟨member_g1_s1_congr, member_g2_s3_congr, member_g2_t2_congr, member_g3_t2_congr⟩
+
+theorem hill_goldberg_parameters :
+    (∀ r : ℝ, 0 < r → r ^ 2 < 3 → ∃ a : ℝ, 0 < a ∧ 4 * r ^ 2 * a ^ 2 = 3 - r ^ 2) ∧
+      ∀ a : ℝ, 0 < a → ∃ r : ℝ, 0 < r ∧ r ^ 2 < 3 ∧ 4 * r ^ 2 * a ^ 2 = 3 - r ^ 2 :=
+  hill_params
 
 theorem goldbergTetra1_dehnInvariant (a : ℝ) (ha : 0 < a) : dehnInvariant (goldbergTetra1 a) = 0 :=
   dehnInv_g1 a ha

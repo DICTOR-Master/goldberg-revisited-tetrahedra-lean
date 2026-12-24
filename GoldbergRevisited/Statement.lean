@@ -23,7 +23,7 @@ tetrahedra in Euclidean space", Proc. Edinburgh Math. Soc. 41 (1923) 49–57) an
 Table I), in coordinates. The dihedral angle of a tetrahedron at an edge is the angle between the components of
 the other two edge vectors perpendicular to the edge. The centre pyramid of the cube (`cubePyramid`) and `intShift`
 are kept from Part I because the framework modules use them. `DihedralRow`, `triArea` and `cornerExcess` serve the
-printed values of Hill and Sommerville; `dehnInvariant` and the definitions before it are the Dehn invariant of the
+printed values of Hill and Sommerville; `scaleSet`, `CongruentSets`, `isoDet` and `edgeDet` the congruences; `dehnInvariant` and the definitions before it are the Dehn invariant of the
 DehnCanon library, for sets of Euclidean 3-space (`TetraDehnInv.lean` shows the two equal).
 -/
 
@@ -179,5 +179,24 @@ is the input: no list of edges is given -/
 noncomputable def dehnInvariant (P : Set Space) : DehnValue :=
   ∑ᶠ θ : AngleClass,
     TensorProduct.tmul ℚ (MeasureTheory.Measure.hausdorffMeasure 1 {x | edgeClass P x = θ}).toReal θ
+
+/-- `k` times the set `P` -/
+def scaleSet (k : ℝ) (P : Set Space) : Set Space := (fun x => k • x) '' P
+
+/-- **congruent sets**: an isometry of space (a rotation, reflection or translation, or a product of these)
+carries `P` onto `Q` -/
+def CongruentSets (P Q : Set Space) : Prop := ∃ g : Space ≃ᵃⁱ[ℝ] Space, g '' P = Q
+
+/-- the determinant of the linear part of an isometry of space: `1` for a direct isometry (a rotation, a
+translation, a screw), `-1` for one that reverses orientation (a mirror image) -/
+noncomputable def isoDet (g : Space ≃ᵃⁱ[ℝ] Space) : ℝ :=
+  LinearMap.det (g.linearIsometryEquiv.toLinearEquiv : Space →ₗ[ℝ] Space)
+
+/-- the determinant of the edge vectors `B - A`, `C - A`, `D - A` of the tetrahedron `A B C D` (six times its
+signed volume) -/
+def edgeDet (A B C D : Space) : ℝ :=
+  (B 0 - A 0) * ((C 1 - A 1) * (D 2 - A 2) - (C 2 - A 2) * (D 1 - A 1)) -
+    (B 1 - A 1) * ((C 0 - A 0) * (D 2 - A 2) - (C 2 - A 2) * (D 0 - A 0)) +
+    (B 2 - A 2) * ((C 0 - A 0) * (D 1 - A 1) - (C 1 - A 1) * (D 0 - A 0))
 
 end GoldbergRevisited
