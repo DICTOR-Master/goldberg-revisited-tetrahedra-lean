@@ -5,6 +5,9 @@ public import GoldbergRevisited.TetraControls
 public import GoldbergRevisited.TetraDehn
 public import GoldbergRevisited.TetraFamDehn
 public import GoldbergRevisited.TetraTable
+public import GoldbergRevisited.TetraParts
+public import GoldbergRevisited.TetraSym
+public import GoldbergRevisited.TetraDehnInv
 /-! Axioms of every compared theorem and of the library theorems (Dehn invariants, controls). Expected for each:
 `[propext, Classical.choice, Quot.sound]`. Run: `lake env lean checks/Axioms.lean`. -/
 
@@ -59,3 +62,40 @@ open GoldbergRevisited
 #print axioms hill_MABD_sommerville4
 #print axioms edmonds_three_halves
 #print axioms edmonds_two_thirds
+#print axioms hill_first_type_angles
+#print axioms hill_second_type_angles
+#print axioms hill_third_type_angles
+#print axioms hill_cos_CAD
+#print axioms hill_footnote_formula
+#print axioms edmonds_prop_5_1
+#print axioms sommerville1_solidAngles
+#print axioms sommerville2_solidAngles
+#print axioms sommerville2_rightAngles
+#print axioms sommerville_prism_relations
+#print axioms sommerville2_in_no_family
+#print axioms sommerville4_in_no_family
+#print axioms baumgartnerT2_no_symmetry
+#print axioms goldberg_prism_tetrahedra
+#print axioms goldbergTetra1_member_sommerville1
+#print axioms goldbergTetra2_member_sommerville3
+#print axioms goldbergTetra2_member_baumgartnerT2
+#print axioms goldbergTetra3_member_baumgartnerT2
+#print axioms sommerville2_halves
+#print axioms sommerville4_quarters
+#print axioms baumgartnerT2_halves
+#print axioms hill_BCDH
+#print axioms hill_APOC
+#print axioms hill_ABEO
+#print axioms hill_MPDB
+#print axioms hill_circle_ABD
+#print axioms goldbergFamilies_volume
+#print axioms tableI_volume
+#print axioms hill_first_type_volume
+#print axioms goldbergTetra1_dehnInvariant
+#print axioms goldbergTetra2_dehnInvariant
+#print axioms goldbergTetra3_dehnInvariant
+#print axioms sommerville1_dehnInvariant
+#print axioms sommerville2_dehnInvariant
+#print axioms sommerville3_dehnInvariant
+#print axioms sommerville4_dehnInvariant
+#print axioms baumgartnerT2_dehnInvariant

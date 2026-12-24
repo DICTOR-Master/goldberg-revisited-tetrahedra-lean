@@ -11,3 +11,8 @@ public import GoldbergRevisited.TetraControls
 public import GoldbergRevisited.TetraDehn
 public import GoldbergRevisited.TetraFamDehn
 public import GoldbergRevisited.TetraTable
+public import GoldbergRevisited.TetVolume
+public import GoldbergRevisited.TetraValues
+public import GoldbergRevisited.TetraParts
+public import GoldbergRevisited.TetraSym
+public import GoldbergRevisited.TetraDehnInv

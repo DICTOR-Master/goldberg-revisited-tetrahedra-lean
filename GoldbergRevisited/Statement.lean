@@ -22,7 +22,9 @@ space-fillers", J. Combin. Theory A 16 (1974) 348–354), the four tetrahedra of
 tetrahedra in Euclidean space", Proc. Edinburgh Math. Soc. 41 (1923) 49–57) and Baumgartner's `T₂` (Goldberg 1974,
 Table I), in coordinates. The dihedral angle of a tetrahedron at an edge is the angle between the components of
 the other two edge vectors perpendicular to the edge. The centre pyramid of the cube (`cubePyramid`) and `intShift`
-are kept from Part I because the framework modules use them.
+are kept from Part I because the framework modules use them. `DihedralRow`, `triArea` and `cornerExcess` serve the
+printed values of Hill and Sommerville; `dehnInvariant` and the definitions before it are the Dehn invariant of the
+DehnCanon library, for sets of Euclidean 3-space (`TetraDehnInv.lean` shows the two equal).
 -/
 
 namespace GoldbergRevisited
@@ -123,5 +125,59 @@ similar (Hill gives his tetrahedra by their lengths in his own unit) -/
 def ScaledLengths (k : ℝ) (A B C D : Space) (lAB lAC lAD lBC lBD lCD : ℝ) : Prop :=
   k * dist A B = lAB ∧ k * dist A C = lAC ∧ k * dist A D = lAD ∧ k * dist B C = lBC ∧ k * dist B D = lBD ∧
     k * dist C D = lCD
+
+/-- **a row of dihedral angles**: the six dihedral angles of the tetrahedron `A B C D`, in the order
+`AB, AC, AD, BC, BD, CD` (as in `TetraRow`, without the lengths) -/
+def DihedralRow (A B C D : Space) (θAB θAC θAD θBC θBD θCD : ℝ) : Prop :=
+  dihedral A B C D = θAB ∧ dihedral A C B D = θAC ∧ dihedral A D B C = θAD ∧ dihedral B C A D = θBC ∧
+    dihedral B D A C = θBD ∧ dihedral C D A B = θCD
+
+/-- the area of the triangle `p q r`: half of `√(|q - p|² |r - p|² - ⟪q - p, r - p⟫²)` -/
+noncomputable def triArea (p q r : Space) : ℝ :=
+  √(inner ℝ (q - p) (q - p) * inner ℝ (r - p) (r - p) - inner ℝ (q - p) (r - p) ^ 2) / 2
+
+/-- **the spherical excess of the corner `A` of the tetrahedron `A B C D`**: the sum of the dihedral angles at the
+three edges through `A`, minus `π`. By Girard's theorem this is the solid angle of the corner (the area that the
+corner cuts out of the unit sphere about `A`); the whole sphere is `4π` -/
+noncomputable def cornerExcess (A B C D : Space) : ℝ :=
+  dihedral A B C D + dihedral A C B D + dihedral A D B C - π
+
+/-- the rational multiples of `π`, a `ℚ`-subspace of `ℝ` -/
+noncomputable def piRationals : Submodule ℚ ℝ := Submodule.span ℚ {π}
+
+/-- angles modulo the rational multiples of `π` -/
+abbrev AngleClass := ℝ ⧸ piRationals
+
+/-- where Dehn invariants live: `ℝ ⊗[ℚ] (ℝ / ℚπ)` -/
+abbrev DehnValue := TensorProduct ℚ ℝ AngleClass
+
+/-- the cone of directions that stay in `P` near the point `x` of `P` (empty when `x ∉ P`) -/
+def stayCone (P : Set Space) (x : Space) : Set Space := {v | x ∈ P ∧ ∃ t : ℝ, 0 < t ∧ x + t • v ∈ P}
+
+/-- the span of the directions `v` of a cone for which `-v` is in the cone too -/
+def coneLine (T : Set Space) : Submodule ℝ Space := Submodule.span ℝ {v | v ∈ T ∧ -v ∈ T}
+
+/-- the part of the cone `T` inside the open unit disc of the space perpendicular to `K` -/
+def wedgePart (T : Set Space) (K : Submodule ℝ Space) : Set K.orthogonal := {w | (w : Space) ∈ T ∧ ‖w‖ < 1}
+
+/-- the angle of the cone `T` around the line `K`: `2π ×` (area of `T` inside the unit disc of the plane
+perpendicular to `K`) / (area of that unit disc) -/
+noncomputable def wedgeSize (T : Set Space) (K : Submodule ℝ Space) : ℝ :=
+  2 * π * ((MeasureTheory.volume (wedgePart T K)).toReal /
+    (MeasureTheory.volume (Metric.ball (0 : K.orthogonal) 1)).toReal)
+
+/-- the angle class in `ℝ / ℚπ` of a cone: its angle around `coneLine` when that is a line, else `0` -/
+noncomputable def coneClass (T : Set Space) : AngleClass :=
+  if Module.finrank ℝ (coneLine T) = 1 then Submodule.Quotient.mk (wedgeSize T (coneLine T)) else 0
+
+/-- the dihedral angle class of the set `P` at the point `x` (`0` unless `x` is an edge point) -/
+noncomputable def edgeClass (P : Set Space) (x : Space) : AngleClass := coneClass (stayCone P x)
+
+/-- **the Dehn invariant of a set**, in `ℝ ⊗[ℚ] (ℝ / ℚπ)`: the sum over the angle classes `θ` of (the length of
+the set of edge points of `P` with class `θ`) `⊗ θ`; length is the 1-dimensional Hausdorff measure. The set alone
+is the input: no list of edges is given -/
+noncomputable def dehnInvariant (P : Set Space) : DehnValue :=
+  ∑ᶠ θ : AngleClass,
+    TensorProduct.tmul ℚ (MeasureTheory.Measure.hausdorffMeasure 1 {x | edgeClass P x = θ}).toReal θ
 
 end GoldbergRevisited

@@ -20,8 +20,13 @@ project:
     fail. Hill's three types of 1895 are proved to be Goldberg's three families
     (six lengths in a vertex order, with Hill's scale), and Hill's MABD to be
     Sommerville No. 4; two exchanged values of Edmonds (2007) are decided.
-    The library also proves the Dehn invariant zero for every family member
-    and the five tetrahedra of Table I.
+    The other printed values hold as printed and are compared theorems:
+    Hill's dihedral angles, cos CAD, footnote formula, volume and special
+    figures; Sommerville's solid angles and prism relations; Edmonds's
+    Proposition 5.1; Goldberg's prism tetrahedra, special members, halves,
+    quarters and volumes; No. 2 and No. 4 in no family; T2 unsymmetric.
+    The Dehn invariant is zero for every family member and the five
+    tetrahedra of Table I.
   authors:
     - "DICTO"
   license: "Apache-2.0"
@@ -40,7 +45,7 @@ sources:
     type: "paper"
     location: "https://dictospheres.com"
     relationship: "formalizes"
-    note: "Theorem 1, Propositions 3 and 4, the table check of Section 4 and the Hill identifications of Section 2."
+    note: "Theorem 1, Propositions 3, 4 and 5, the table check of Section 4 (with 4.1, 4.2, 4.3) and the Hill identifications of Section 2."
     license: "CC-BY-SA-4.0"
     author_endorsement: "participated"
   - title: "Three infinite families of tetrahedral space-fillers"
@@ -50,7 +55,7 @@ sources:
     type: "paper"
     location: "https://doi.org/10.1016/0097-3165(74)90058-2"
     relationship: "formalizes"
-    note: "Tables I and II and the construction of Section 3."
+    note: "Tables I and II, the construction of Section 3, the special members, parts, fractions and remarks of pp. 349-354."
     license: "unknown"
     author_endorsement: "none"
   - title: "Determination of the volumes of certain species of tetrahedra without employment of the method of limits"
@@ -60,7 +65,7 @@ sources:
     type: "paper"
     location: "Proc. London Math. Soc. 27 (1895-96) 39-53"
     relationship: "formalizes"
-    note: "the three types (Arts. 4, 6, 7) and the special figures of Art. 9."
+    note: "the three types (Arts. 4, 6, 7) with their lengths, dihedral angles and volume, the footnote formula of p. 46, BCDH (p. 50), the special figures of Art. 9 and APOC (p. 53)."
     license: "public domain"
     author_endorsement: "none"
   - title: "Sommerville's missing tetrahedra"
@@ -70,7 +75,17 @@ sources:
     type: "paper"
     location: "https://doi.org/10.1007/s00454-006-1293-4"
     relationship: "formalizes"
-    note: "the two equations of case (xi), pp. 294-295."
+    note: "Proposition 5.1 (p. 291) and the two equations of case (xi), pp. 294-295."
+    license: "unknown"
+    author_endorsement: "none"
+  - title: "Space-filling tetrahedra in Euclidean space"
+    authors:
+      - "D. M. Y. Sommerville"
+    id: "Proc. Edinburgh Math. Soc. 41 (1923) 49-57"
+    type: "paper"
+    location: "Proc. Edinburgh Math. Soc. 41 (1923) 49-57"
+    relationship: "formalizes"
+    note: "the angles of Figs. 7-10, the solid angles of p. 56, the values of p. 57 and the relations of the prism case (pp. 54-55)."
     license: "unknown"
     author_endorsement: "none"
 
@@ -88,7 +103,7 @@ related_formalizations:
       new compared statements.
   - id: "PALOMAR-2026-11-20-000003"
     relationship: "other"
-    note: "DICTO's entry dehn-canon-lean, the source of the DehnCanon library (copied) used for the Dehn invariants (library, not compared)."
+    note: "DICTO's entry dehn-canon-lean, the source of the DehnCanon library (copied) used for the Dehn invariants; its definition of the Dehn invariant is restated in the statement file for sets of 3-space (dehnInvariant) and shown equal to it."
   - id: "PALOMAR-2026-11-20-000013"
     relationship: "other"
     note: "DICTO's Grünbaum k = 10 entry; the covering step of Tiling.lean follows its method."
@@ -101,9 +116,8 @@ related_formalizations:
 
 status:
   scope: >-
-    Formalised (compared theorems): goldbergTetra1_fillsSpace, goldbergTetra2_fillsSpace, goldbergTetra3_fillsSpace, sommerville1_fillsSpace, sommerville2_fillsSpace, sommerville3_fillsSpace, sommerville4_fillsSpace, baumgartnerT2_fillsSpace, sommerville4_dihedralSum, sommerville4_dihedralSum_ne_printed, baumgartnerT2_dihedralSum, baumgartnerT2_AD, baumgartnerT2_BD, goldbergTetra1_table, goldbergTetra2_table, goldbergTetra3_table, sommerville1_table, sommerville2_table, sommerville3_table, sommerville4_table, baumgartnerT2_table, goldbergTetra1_dihedralSum, goldbergTetra2_dihedralSum, goldbergTetra3_dihedralSum, goldbergTetra3_dihedralSum_ne_printed, sommerville1_dihedralSum, sommerville2_dihedralSum, sommerville3_dihedralSum, baumgartnerT2_AD_ne_printed, hill_first_type, hill_second_type, hill_third_type, hill_sommerville1, hill_ABOD_sommerville2, hill_MABD_sommerville4, edmonds_three_halves, edmonds_two_thirds. Library, not compared:
-    the Dehn invariant zero for every family member and the five tetrahedra of
-    Table I (TetraFamDehn, TetraDehn); negative controls (TetraControls). Not formalised: the faithfulness of the transcriptions to the printed pages (Goldberg's Tables I and II, Hill's lengths, Edmonds's two equations and the values of p he assigns them); the definition of φ in the T2 row of Table I (cut off in the copy read); that six lengths in a vertex order fix a tetrahedron up to isometry (classical; it is what turns the ScaledLengths statements into "Hill's types are Goldberg's families"), and that 4r²a² = 3 - r² matches all 0 < r² < 3 with all a > 0; Hill's printed angles and volumes (the identifications are proved through his lengths); that the tilings are face to face or use directly congruent copies only; which tetrahedra fill space (open).
+    Formalised (compared theorems): goldbergTetra1_fillsSpace, goldbergTetra2_fillsSpace, goldbergTetra3_fillsSpace, sommerville1_fillsSpace, sommerville2_fillsSpace, sommerville3_fillsSpace, sommerville4_fillsSpace, baumgartnerT2_fillsSpace, sommerville4_dihedralSum, sommerville4_dihedralSum_ne_printed, baumgartnerT2_dihedralSum, baumgartnerT2_AD, baumgartnerT2_BD, goldbergTetra1_table, goldbergTetra2_table, goldbergTetra3_table, sommerville1_table, sommerville2_table, sommerville3_table, sommerville4_table, baumgartnerT2_table, goldbergTetra1_dihedralSum, goldbergTetra2_dihedralSum, goldbergTetra3_dihedralSum, goldbergTetra3_dihedralSum_ne_printed, sommerville1_dihedralSum, sommerville2_dihedralSum, sommerville3_dihedralSum, baumgartnerT2_AD_ne_printed, hill_first_type, hill_second_type, hill_third_type, hill_sommerville1, hill_ABOD_sommerville2, hill_MABD_sommerville4, edmonds_three_halves, edmonds_two_thirds, hill_first_type_angles, hill_second_type_angles, hill_third_type_angles, hill_cos_CAD, hill_footnote_formula, edmonds_prop_5_1, sommerville1_solidAngles, sommerville2_solidAngles, sommerville2_rightAngles, sommerville_prism_relations, sommerville2_in_no_family, sommerville4_in_no_family, baumgartnerT2_no_symmetry, goldberg_prism_tetrahedra, goldbergTetra1_member_sommerville1, goldbergTetra2_member_sommerville3, goldbergTetra2_member_baumgartnerT2, goldbergTetra3_member_baumgartnerT2, sommerville2_halves, sommerville4_quarters, baumgartnerT2_halves, hill_BCDH, hill_APOC, hill_ABEO, hill_MPDB, hill_circle_ABD, goldbergFamilies_volume, tableI_volume, hill_first_type_volume, goldbergTetra1_dehnInvariant, goldbergTetra2_dehnInvariant, goldbergTetra3_dehnInvariant, sommerville1_dehnInvariant, sommerville2_dehnInvariant, sommerville3_dehnInvariant, sommerville4_dehnInvariant, baumgartnerT2_dehnInvariant. Library, not compared:
+    negative controls (TetraControls). Not formalised: the faithfulness of the transcriptions to the printed pages (Goldberg's Tables I and II, Hill's lengths, angles and volume, Sommerville's values, Edmonds's formulas, equations and the values of p he assigns them); the definition of φ in the T2 row of Table I (cut off in the copy read); that six lengths in a vertex order fix a tetrahedron up to isometry and that an isometry between two tetrahedra carries corners to corners (classical; they turn the ScaledLengths statements into congruences and the statements over all corner orders into "in no family" and "unsymmetric"), and that 4r²a² = 3 - r² matches all 0 < r² < 3 with all a > 0; that the spherical excess at a corner is its solid angle (Girard's theorem); whether a congruence of two parts is direct or a reflection, and the screw motion as a compared statement; that the tilings are face to face or use directly congruent copies only; Debrunner's theorem; which tetrahedra fill space (open).
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -120,7 +134,7 @@ automation:
         Python scripts (sympy, exact) and checked in Lean (decide +kernel,
         linear_combination with computed cofactors); plain Mathlib tactics otherwise.
       cost:
-        wall_time: "about two days (22-23 December 2026)"
+        wall_time: "about three days (22-24 December 2026)"
         spend_usd: "subscription-based"
         hardware: "local Linux workstation"
       prompting_notes: >-
@@ -146,7 +160,14 @@ fidelity:
     stated as six lengths in a vertex order (ScaledLengths), which determines a
     tetrahedron up to isometry, with Hill's scale 2r/√3 and the relation
     4r²a² = 3 - r² between his r and Goldberg's a. (5) FillsSpace allows any
-    isometries, reflections included.
+    isometries, reflections included. (6) Hill's dihedral angles are stated on
+    Goldberg's corners (angles do not depend on the scale); his volume in his
+    unit a = 1 on a tetrahedron given in coordinates with his six lengths.
+    (7) Sommerville's solid angles are stated as the spherical excess at a
+    corner (cornerExcess), as fractions of 4π. (8) "In no family" and
+    "unsymmetric" are stated in the form of lengths, for every order of the
+    corners. (9) The Dehn invariant is the set-based invariant of the
+    DehnCanon library, restated in the statement file (dehnInvariant).
 
 review:
   status: "self-assessed"
@@ -156,7 +177,9 @@ review:
     The statement file was compared with the paper (correspondence in CLAIMS.md and in the alignment section). In the repository, TetraControls has certificates that fail
     (a moved copy, a doubled lattice), and the compared theorems
     sommerville4_dihedralSum_ne_printed, goldbergTetra3_dihedralSum_ne_printed
-    and baumgartnerT2_AD_ne_printed show the printed values fail. The paper
+    and baumgartnerT2_AD_ne_printed show the printed values fail; the special
+    members (No. 1, No. 3, T2) pass the membership relations that No. 2 and
+    No. 4 fail. The paper
     has not had human peer review.
 
 alignment:
@@ -347,6 +370,191 @@ alignment:
       module: "Challenge"
       status: "proved"
       note: "2∠CA + 3∠AD = 2π holds and 2∠AB + 3∠BC = 2π fails."
+    - source: "Goldberg Revisited (including Hill); the Tetrahedra, Section 4.1, Hill's first type, angles"
+      lean: "GoldbergRevisited.hill_first_type_angles"
+      module: "Challenge"
+      status: "proved"
+      note: "Hill's six printed dihedral angles (Art. 4) for every r, a > 0 with 4r²a² = 3 - r²."
+    - source: "Goldberg Revisited (including Hill); the Tetrahedra, Section 4.1, Hill's second type, angles"
+      lean: "GoldbergRevisited.hill_second_type_angles"
+      module: "Challenge"
+      status: "proved"
+      note: "Hill's six printed dihedral angles of BDJA (Art. 6)."
+    - source: "Goldberg Revisited (including Hill); the Tetrahedra, Section 4.1, Hill's third type, angles"
+      lean: "GoldbergRevisited.hill_third_type_angles"
+      module: "Challenge"
+      status: "proved"
+      note: "Hill's six printed dihedral angles of ACKB (Art. 7)."
+    - source: "Goldberg Revisited (including Hill); the Tetrahedra, Section 4.1, Hill's cos CAD"
+      lean: "GoldbergRevisited.hill_cos_CAD"
+      module: "Challenge"
+      status: "proved"
+      note: "cos CAD = √(3 - r²)/√3 (p. 46)."
+    - source: "Goldberg Revisited (including Hill); the Tetrahedra, Section 4.1, Hill's footnote formula"
+      lean: "GoldbergRevisited.hill_footnote_formula"
+      module: "Challenge"
+      status: "proved"
+      note: "the cosine of a dihedral angle from six lengths and two face areas, for every tetrahedron with non-degenerate faces."
+    - source: "Goldberg Revisited (including Hill); the Tetrahedra, Section 4.3, Edmonds's Proposition 5.1"
+      lean: "GoldbergRevisited.edmonds_prop_5_1"
+      module: "Challenge"
+      status: "proved"
+      note: "the six cosines for every tetrahedron with AB = BC = CD = p, CA = AD = DB = q."
+    - source: "Goldberg Revisited (including Hill); the Tetrahedra, Section 4.2, solid angles of No. 1"
+      lean: "GoldbergRevisited.sommerville1_solidAngles"
+      module: "Challenge"
+      status: "proved"
+      note: "1/24 of 4π at each corner (spherical excess)."
+    - source: "Goldberg Revisited (including Hill); the Tetrahedra, Section 4.2, solid angles of No. 2"
+      lean: "GoldbergRevisited.sommerville2_solidAngles"
+      module: "Challenge"
+      status: "proved"
+      note: "1/48, 1/24, 1/8, 1/48 of 4π at A, B, C, D (spherical excess)."
+    - source: "Goldberg Revisited (including Hill); the Tetrahedra, Section 4.2, No. 2, right angles"
+      lean: "GoldbergRevisited.sommerville2_rightAngles"
+      module: "Challenge"
+      status: "proved"
+      note: "three right face angles at one corner."
+    - source: "Goldberg Revisited (including Hill); the Tetrahedra, Section 4.2, Sommerville's prism case"
+      lean: "GoldbergRevisited.sommerville_prism_relations"
+      module: "Challenge"
+      status: "proved"
+      note: "the three printed relations of pp. 54-55."
+    - source: "Goldberg Revisited (including Hill); the Tetrahedra, Table 1, No. 2 in no family"
+      lean: "GoldbergRevisited.sommerville2_in_no_family"
+      module: "Challenge"
+      status: "proved"
+      note: "no member of the three families, in any scale and corner order, has the six lengths of No. 2."
+    - source: "Goldberg Revisited (including Hill); the Tetrahedra, Table 1, No. 4 in no family"
+      lean: "GoldbergRevisited.sommerville4_in_no_family"
+      module: "Challenge"
+      status: "proved"
+      note: "no member of the three families, in any scale and corner order, has the six lengths of No. 4."
+    - source: "Goldberg Revisited (including Hill); the Tetrahedra, Section 4, T2 unsymmetric"
+      lean: "GoldbergRevisited.baumgartnerT2_no_symmetry"
+      module: "Challenge"
+      status: "proved"
+      note: "the only corner order of T2 keeping its six lengths is the identity."
+    - source: "Goldberg Revisited (including Hill); the Tetrahedra, Section 2, Goldberg's prism"
+      lean: "GoldbergRevisited.goldberg_prism_tetrahedra"
+      module: "Challenge"
+      status: "proved"
+      note: "ABCD, BCDE, CDEF have the same six lengths, every a > 0."
+    - source: "Goldberg Revisited (including Hill); the Tetrahedra, Table 1, first family at α = π/3"
+      lean: "GoldbergRevisited.goldbergTetra1_member_sommerville1"
+      module: "Challenge"
+      status: "proved"
+      note: "the member a² = 1/8 scaled by 2√6/3 has the lengths of No. 1."
+    - source: "Goldberg Revisited (including Hill); the Tetrahedra, Table 1, second family at α = π/4"
+      lean: "GoldbergRevisited.goldbergTetra2_member_sommerville3"
+      module: "Challenge"
+      status: "proved"
+      note: "the member a² = 1/2 scaled by 2√6/3 has the lengths of No. 3."
+    - source: "Goldberg Revisited (including Hill); the Tetrahedra, Table 1, second family at α = π/3"
+      lean: "GoldbergRevisited.goldbergTetra2_member_baumgartnerT2"
+      module: "Challenge"
+      status: "proved"
+      note: "the member a² = 1/8 scaled by 2√6/3 has the lengths of T2."
+    - source: "Goldberg Revisited (including Hill); the Tetrahedra, Table 1, third family at α = π/3"
+      lean: "GoldbergRevisited.goldbergTetra3_member_baumgartnerT2"
+      module: "Challenge"
+      status: "proved"
+      note: "the member a² = 1/8 scaled by 2√6/3 has the lengths of T2."
+    - source: "Goldberg Revisited (including Hill); the Tetrahedra, Section 4, No. 2 as half of No. 1 and of No. 3"
+      lean: "GoldbergRevisited.sommerville2_halves"
+      module: "Challenge"
+      status: "proved"
+      note: "the halves have the same six lengths."
+    - source: "Goldberg Revisited (including Hill); the Tetrahedra, Section 4, No. 4 as a quarter of No. 1"
+      lean: "GoldbergRevisited.sommerville4_quarters"
+      module: "Challenge"
+      status: "proved"
+      note: "the four parts about the centre have the same six lengths."
+    - source: "Goldberg Revisited (including Hill); the Tetrahedra, Section 4, T2 as half of No. 1"
+      lean: "GoldbergRevisited.baumgartnerT2_halves"
+      module: "Challenge"
+      status: "proved"
+      note: "the two halves have the same six lengths."
+    - source: "Goldberg Revisited (including Hill); the Tetrahedra, Section 4.1, Hill's BCDH"
+      lean: "GoldbergRevisited.hill_BCDH"
+      module: "Challenge"
+      status: "proved"
+      note: "Hill's six lengths, and BCDH is of the second type with R²(4 - r²) = r²."
+    - source: "Goldberg Revisited (including Hill); the Tetrahedra, Section 4.1, Hill's APOC"
+      lean: "GoldbergRevisited.hill_APOC"
+      module: "Challenge"
+      status: "proved"
+      note: "Hill's printed lengths of p. 53."
+    - source: "Goldberg Revisited (including Hill); the Tetrahedra, Section 4.1, Hill's Art. 9 (A)"
+      lean: "GoldbergRevisited.hill_ABEO"
+      module: "Challenge"
+      status: "proved"
+      note: "the halves of ABOD and ABEO as the first type at r² = 1."
+    - source: "Goldberg Revisited (including Hill); the Tetrahedra, Section 4.1, Hill's Art. 9 (B)"
+      lean: "GoldbergRevisited.hill_MPDB"
+      module: "Challenge"
+      status: "proved"
+      note: "M equidistant, the halves of MABD and MPDB as the third type at r² = 1."
+    - source: "Goldberg Revisited (including Hill); the Tetrahedra, Section 4.1, Hill's circle of ABD"
+      lean: "GoldbergRevisited.hill_circle_ABD"
+      module: "Challenge"
+      status: "proved"
+      note: "radius 3√2/4."
+    - source: "Goldberg Revisited (including Hill); the Tetrahedra, Section 4, volumes of the families"
+      lean: "GoldbergRevisited.goldbergFamilies_volume"
+      module: "Challenge"
+      status: "proved"
+      note: "√3a/4, √3a/8, √3a/8 (1/3 of the prism; 1/2 of the first), every a > 0."
+    - source: "Goldberg Revisited (including Hill); the Tetrahedra, Section 4, the fractions of Table I"
+      lean: "GoldbergRevisited.tableI_volume"
+      module: "Challenge"
+      status: "proved"
+      note: "volumes 2/3, 1/3, 2/3, 1/6, 1/3."
+    - source: "Goldberg Revisited (including Hill); the Tetrahedra, Section 4.1, Hill's volume"
+      lean: "GoldbergRevisited.hill_first_type_volume"
+      module: "Challenge"
+      status: "proved"
+      note: "r²√(3 - r²)/3 in Hill's unit, 0 < r² < 3."
+    - source: "Goldberg Revisited (including Hill); the Tetrahedra, Proposition 5, first family"
+      lean: "GoldbergRevisited.goldbergTetra1_dehnInvariant"
+      module: "Challenge"
+      status: "proved"
+      note: "Dehn invariant zero for every a > 0."
+    - source: "Goldberg Revisited (including Hill); the Tetrahedra, Proposition 5, second family"
+      lean: "GoldbergRevisited.goldbergTetra2_dehnInvariant"
+      module: "Challenge"
+      status: "proved"
+      note: "Dehn invariant zero for every a > 0."
+    - source: "Goldberg Revisited (including Hill); the Tetrahedra, Proposition 5, third family"
+      lean: "GoldbergRevisited.goldbergTetra3_dehnInvariant"
+      module: "Challenge"
+      status: "proved"
+      note: "Dehn invariant zero for every a > 0."
+    - source: "Goldberg Revisited (including Hill); the Tetrahedra, Proposition 5, Sommerville No. 1"
+      lean: "GoldbergRevisited.sommerville1_dehnInvariant"
+      module: "Challenge"
+      status: "proved"
+      note: "Dehn invariant zero."
+    - source: "Goldberg Revisited (including Hill); the Tetrahedra, Proposition 5, Sommerville No. 2"
+      lean: "GoldbergRevisited.sommerville2_dehnInvariant"
+      module: "Challenge"
+      status: "proved"
+      note: "Dehn invariant zero."
+    - source: "Goldberg Revisited (including Hill); the Tetrahedra, Proposition 5, Sommerville No. 3"
+      lean: "GoldbergRevisited.sommerville3_dehnInvariant"
+      module: "Challenge"
+      status: "proved"
+      note: "Dehn invariant zero."
+    - source: "Goldberg Revisited (including Hill); the Tetrahedra, Proposition 5, Sommerville No. 4"
+      lean: "GoldbergRevisited.sommerville4_dehnInvariant"
+      module: "Challenge"
+      status: "proved"
+      note: "Dehn invariant zero."
+    - source: "Goldberg Revisited (including Hill); the Tetrahedra, Proposition 5, Baumgartner's T2"
+      lean: "GoldbergRevisited.baumgartnerT2_dehnInvariant"
+      module: "Challenge"
+      status: "proved"
+      note: "Dehn invariant zero."
 
 acknowledgements: >-
   Mathlib and the Lean FRO toolchain; the Palomar template. Mathematical

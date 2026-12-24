@@ -9,6 +9,9 @@ public import GoldbergRevisited.TetraNo4
 public import GoldbergRevisited.TetraT2
 public import GoldbergRevisited.TetraAngles
 public import GoldbergRevisited.TetraTable
+public import GoldbergRevisited.TetraParts
+public import GoldbergRevisited.TetraSym
+public import GoldbergRevisited.TetraDehnInv
 
 @[expose] public section
 
@@ -43,7 +46,18 @@ Goldberg's Table I prints. In Baumgartner's `T₂` (corners `P (0, 0, 0)`, `R (1
 cosine `-√3/6`, and the angle at `BD = PN` is acute, with cosine `√3/6`; Table I prints `AD = 90° - φ` and
 `BD = 90° + φ` with `φ > 0`. The six angles of `T₂` sum to `7π/3`; `T₂` is the member `α = π/3` (`a² = 1/8`, scale `2√6/3`) of Goldberg's third family, where his Table II prints the sum
 `7π/3 - α = 2π` and `goldbergTetra3_dihedralSum` gives `8π/3 - α = 7π/3`; that `T₂` is this member is read from the
-lengths of `goldbergTetra3_table` and `baumgartnerT2_table` and is not a compared statement.
+lengths of `goldbergTetra3_table` and `baumgartnerT2_table`, and is the compared statement
+`goldbergTetra3_member_baumgartnerT2`.
+
+**The printed values of Hill, Sommerville and Edmonds.** Hill's printed dihedral angles of his three types
+(`DihedralRow`), his `cos CAD`, his footnote formula for a dihedral angle (`triArea` is the area of a triangle), his
+`BCDH`, his figures of Art. 9, `APOC`, and his volume `(1/3) r² √(3 - r²)` of the first type; Sommerville's solid
+angles (`cornerExcess`: the sum of the three dihedral angles at a corner minus `π`) and his prism relations;
+Edmonds's Proposition 5.1; Goldberg's prism tetrahedra, special members, halves, quarters and volumes. All hold as
+printed.
+
+**The Dehn invariants.** `dehnInvariant P`, defined from the set `P` alone, is zero for every member of the three
+families and for the five tetrahedra of Table I.
 -/
 
 namespace GoldbergRevisited
@@ -215,5 +229,207 @@ theorem edmonds_two_thirds :
       2 * dihedral (!₂[0, 0, 0] : Space) (!₂[1/2, √3/2, 2*√5/5] : Space) (!₂[1, 0, √5/5] : Space) (!₂[0, 0, 3*√5/5] : Space) + 3 * dihedral (!₂[0, 0, 0] : Space) (!₂[0, 0, 3*√5/5] : Space) (!₂[1, 0, √5/5] : Space) (!₂[1/2, √3/2, 2*√5/5] : Space) = 2 * π ∧
       2 * dihedral (!₂[0, 0, 0] : Space) (!₂[1, 0, √5/5] : Space) (!₂[1/2, √3/2, 2*√5/5] : Space) (!₂[0, 0, 3*√5/5] : Space) + 3 * dihedral (!₂[1, 0, √5/5] : Space) (!₂[1/2, √3/2, 2*√5/5] : Space) (!₂[0, 0, 0] : Space) (!₂[0, 0, 3*√5/5] : Space) < 2 * π :=
   edm_e23_all
+
+theorem hill_first_type_angles (a r : ℝ) (ha : 0 < a) (hr : 0 < r) (hrel : 4 * r ^ 2 * a ^ 2 = 3 - r ^ 2) :
+    DihedralRow (!₂[0, 0, 0] : Space) (!₂[1, 0, a] : Space) (!₂[0, 0, 3*a] : Space) (!₂[1/2, √3/2, 2*a] : Space)
+      (Real.arccos (√(3 - r ^ 2) / 2)) (π / 3) (π / 2) (π / 2) (Real.arccos ((r ^ 2 - 1) / 2)) (Real.arccos (√(3 - r ^ 2) / 2)) :=
+  hill_t1_angles a r ha hr hrel
+
+theorem hill_second_type_angles (a r : ℝ) (ha : 0 < a) (hr : 0 < r) (hrel : 4 * r ^ 2 * a ^ 2 = 3 - r ^ 2) :
+    DihedralRow (!₂[1, 0, a] : Space) (!₂[1/2, √3/2, 2*a] : Space) (!₂[0, 0, 3*a/2] : Space) (!₂[0, 0, 0] : Space)
+      (Real.arccos (√(1 + r ^ 2) / 2)) (Real.arccos (-(√(3 - r ^ 2) / (2 * √(1 + r ^ 2))))) (Real.arccos (√(3 - r ^ 2) / 2)) (Real.arccos (√(3 - r ^ 2) / (2 * √(1 + r ^ 2)))) (π / 2) (π / 3) :=
+  hill_t2_angles a r ha hr hrel
+
+theorem hill_third_type_angles (a r : ℝ) (ha : 0 < a) (hr : 0 < r) (hrel : 4 * r ^ 2 * a ^ 2 = 3 - r ^ 2) :
+    DihedralRow (!₂[0, 0, 0] : Space) (!₂[0, 0, 3*a] : Space) (!₂[3/4, √3/4, 3*a/2] : Space) (!₂[1, 0, a] : Space)
+      (π / 6) (Real.arccos (-(√(3 - r ^ 2) / (2 * √3)))) (Real.arccos (√(3 - r ^ 2) / 2)) (Real.arccos (√(3 - r ^ 2) / (2 * √3))) (π / 2) (Real.arccos ((r ^ 2 - 1) / 2)) :=
+  hill_t3_angles a r ha hr hrel
+
+theorem hill_cos_CAD (a r : ℝ) (ha : 0 < a) (hr : 0 < r) (hrel : 4 * r ^ 2 * a ^ 2 = 3 - r ^ 2) :
+    Real.cos (InnerProductGeometry.angle ((!₂[0, 0, 3*a] : Space) - !₂[0, 0, 0]) ((!₂[1/2, √3/2, 2*a] : Space) - !₂[0, 0, 0])) =
+      √(3 - r ^ 2) / √3 :=
+  hill_cosCAD' a r ha hr hrel
+
+theorem hill_footnote_formula (A B C D : Space) (h1 : 0 < triArea B C A) (h2 : 0 < triArea B C D) :
+    Real.cos (dihedral B C A D) =
+      ((dist A C ^ 2 - dist A B ^ 2) * (dist B D ^ 2 - dist D C ^ 2) +
+        dist B C ^ 2 * (dist A C ^ 2 + dist A B ^ 2 + dist B D ^ 2 + dist D C ^ 2 - dist B C ^ 2 - 2 * dist A D ^ 2)) /
+        (16 * triArea B C A * triArea B C D) :=
+  hill_dihedral_formula' A B C D h1 h2
+
+theorem edmonds_prop_5_1 (A B C D : Space) (p q : ℝ) (hp : 0 < p) (hq : 0 < q) (h1 : q < 2 * p) (h2 : p < 2 * q)
+    (hAB : dist A B = p) (hBC : dist B C = p) (hCD : dist C D = p) (hCA : dist C A = q) (hAD : dist A D = q)
+    (hDB : dist D B = q) :
+    Real.cos (dihedral C A B D) = q * (3 * p ^ 2 - 2 * q ^ 2) / (p * √((4 * p ^ 2 - q ^ 2) * (4 * q ^ 2 - p ^ 2))) ∧
+      Real.cos (dihedral B D C A) = q * (3 * p ^ 2 - 2 * q ^ 2) / (p * √((4 * p ^ 2 - q ^ 2) * (4 * q ^ 2 - p ^ 2))) ∧
+      Real.cos (dihedral A B C D) = p * (3 * q ^ 2 - 2 * p ^ 2) / (q * √((4 * p ^ 2 - q ^ 2) * (4 * q ^ 2 - p ^ 2))) ∧
+      Real.cos (dihedral D C B A) = p * (3 * q ^ 2 - 2 * p ^ 2) / (q * √((4 * p ^ 2 - q ^ 2) * (4 * q ^ 2 - p ^ 2))) ∧
+      Real.cos (dihedral B C A D) = ((p ^ 2 - q ^ 2) ^ 2 + p ^ 4) / (q ^ 2 * (4 * p ^ 2 - q ^ 2)) ∧
+      Real.cos (dihedral A D B C) = ((p ^ 2 - q ^ 2) ^ 2 + q ^ 4) / (p ^ 2 * (4 * q ^ 2 - p ^ 2)) :=
+  edmonds_formulas A B C D p q hp hq h1 h2 hAB hBC hCD hCA hAD hDB
+
+theorem sommerville1_solidAngles :
+    cornerExcess (!₂[0, 0, 0] : Space) (!₂[1, 1, 1] : Space) (!₂[1, -1, 1] : Space) (!₂[0, 0, 2] : Space) = 4 * π / 24 ∧
+      cornerExcess (!₂[1, 1, 1] : Space) (!₂[0, 0, 0] : Space) (!₂[1, -1, 1] : Space) (!₂[0, 0, 2] : Space) = 4 * π / 24 ∧
+      cornerExcess (!₂[1, -1, 1] : Space) (!₂[0, 0, 0] : Space) (!₂[1, 1, 1] : Space) (!₂[0, 0, 2] : Space) = 4 * π / 24 ∧
+      cornerExcess (!₂[0, 0, 2] : Space) (!₂[0, 0, 0] : Space) (!₂[1, 1, 1] : Space) (!₂[1, -1, 1] : Space) = 4 * π / 24 :=
+  so1_excess
+
+theorem sommerville2_solidAngles :
+    cornerExcess (!₂[1, 1, 1] : Space) (!₂[0, 0, 0] : Space) (!₂[0, 0, 1] : Space) (!₂[1, -1, 1] : Space) = 4 * π / 48 ∧
+      cornerExcess (!₂[0, 0, 0] : Space) (!₂[1, 1, 1] : Space) (!₂[0, 0, 1] : Space) (!₂[1, -1, 1] : Space) = 4 * π / 24 ∧
+      cornerExcess (!₂[0, 0, 1] : Space) (!₂[1, 1, 1] : Space) (!₂[0, 0, 0] : Space) (!₂[1, -1, 1] : Space) = 4 * π / 8 ∧
+      cornerExcess (!₂[1, -1, 1] : Space) (!₂[1, 1, 1] : Space) (!₂[0, 0, 0] : Space) (!₂[0, 0, 1] : Space) = 4 * π / 48 :=
+  so2_excess
+
+theorem sommerville2_rightAngles :
+    InnerProductGeometry.angle ((!₂[1, 1, 1] : Space) - (!₂[0, 0, 1] : Space)) ((!₂[0, 0, 0] : Space) - (!₂[0, 0, 1] : Space)) = π / 2 ∧
+      InnerProductGeometry.angle ((!₂[1, 1, 1] : Space) - (!₂[0, 0, 1] : Space)) ((!₂[1, -1, 1] : Space) - (!₂[0, 0, 1] : Space)) = π / 2 ∧
+      InnerProductGeometry.angle ((!₂[0, 0, 0] : Space) - (!₂[0, 0, 1] : Space)) ((!₂[1, -1, 1] : Space) - (!₂[0, 0, 1] : Space)) = π / 2 :=
+  so2_right
+
+theorem sommerville_prism_relations (p q : ℝ) :
+    3 * ((p ^ 2 + 4 * q ^ 2) - (p ^ 2 + q ^ 2)) = (3 * q) ^ 2 ∧ (2 * √2 * q) ^ 2 + q ^ 2 = (3 * q) ^ 2 ∧
+      3 * (2 : ℝ) ^ 2 = 4 * √3 ^ 2 :=
+  so_prism p q
+
+theorem sommerville2_in_no_family (a k : ℝ) (τ : Equiv.Perm (Fin 4)) :
+    (¬ ∀ i j : Fin 4, k * dist (![(!₂[0, 0, 0] : Space), (!₂[1, 0, a] : Space), (!₂[1/2, √3/2, 2*a] : Space), (!₂[0, 0, 3*a] : Space)] i) (![(!₂[0, 0, 0] : Space), (!₂[1, 0, a] : Space), (!₂[1/2, √3/2, 2*a] : Space), (!₂[0, 0, 3*a] : Space)] j) =
+      dist (![(!₂[1, 1, 1] : Space), (!₂[0, 0, 0] : Space), (!₂[0, 0, 1] : Space), (!₂[1, -1, 1] : Space)] (τ i)) (![(!₂[1, 1, 1] : Space), (!₂[0, 0, 0] : Space), (!₂[0, 0, 1] : Space), (!₂[1, -1, 1] : Space)] (τ j))) ∧
+    (¬ ∀ i j : Fin 4, k * dist (![(!₂[0, 0, 0] : Space), (!₂[1, 0, a] : Space), (!₂[1/2, √3/2, 2*a] : Space), (!₂[0, 0, 3*a/2] : Space)] i) (![(!₂[0, 0, 0] : Space), (!₂[1, 0, a] : Space), (!₂[1/2, √3/2, 2*a] : Space), (!₂[0, 0, 3*a/2] : Space)] j) =
+      dist (![(!₂[1, 1, 1] : Space), (!₂[0, 0, 0] : Space), (!₂[0, 0, 1] : Space), (!₂[1, -1, 1] : Space)] (τ i)) (![(!₂[1, 1, 1] : Space), (!₂[0, 0, 0] : Space), (!₂[0, 0, 1] : Space), (!₂[1, -1, 1] : Space)] (τ j))) ∧
+    (¬ ∀ i j : Fin 4, k * dist (![(!₂[0, 0, 0] : Space), (!₂[1, 0, a] : Space), (!₂[0, 0, 3*a] : Space), (!₂[3/4, √3/4, 3*a/2] : Space)] i) (![(!₂[0, 0, 0] : Space), (!₂[1, 0, a] : Space), (!₂[0, 0, 3*a] : Space), (!₂[3/4, √3/4, 3*a/2] : Space)] j) =
+      dist (![(!₂[1, 1, 1] : Space), (!₂[0, 0, 0] : Space), (!₂[0, 0, 1] : Space), (!₂[1, -1, 1] : Space)] (τ i)) (![(!₂[1, 1, 1] : Space), (!₂[0, 0, 0] : Space), (!₂[0, 0, 1] : Space), (!₂[1, -1, 1] : Space)] (τ j))) :=
+  s2_no_family a k τ
+
+theorem sommerville4_in_no_family (a k : ℝ) (τ : Equiv.Perm (Fin 4)) :
+    (¬ ∀ i j : Fin 4, k * dist (![(!₂[0, 0, 0] : Space), (!₂[1, 0, a] : Space), (!₂[1/2, √3/2, 2*a] : Space), (!₂[0, 0, 3*a] : Space)] i) (![(!₂[0, 0, 0] : Space), (!₂[1, 0, a] : Space), (!₂[1/2, √3/2, 2*a] : Space), (!₂[0, 0, 3*a] : Space)] j) =
+      dist (![(!₂[0, 0, 0] : Space), (!₂[1, 1, 1] : Space), (!₂[1, -1, 1] : Space), (!₂[1/2, 0, 1] : Space)] (τ i)) (![(!₂[0, 0, 0] : Space), (!₂[1, 1, 1] : Space), (!₂[1, -1, 1] : Space), (!₂[1/2, 0, 1] : Space)] (τ j))) ∧
+    (¬ ∀ i j : Fin 4, k * dist (![(!₂[0, 0, 0] : Space), (!₂[1, 0, a] : Space), (!₂[1/2, √3/2, 2*a] : Space), (!₂[0, 0, 3*a/2] : Space)] i) (![(!₂[0, 0, 0] : Space), (!₂[1, 0, a] : Space), (!₂[1/2, √3/2, 2*a] : Space), (!₂[0, 0, 3*a/2] : Space)] j) =
+      dist (![(!₂[0, 0, 0] : Space), (!₂[1, 1, 1] : Space), (!₂[1, -1, 1] : Space), (!₂[1/2, 0, 1] : Space)] (τ i)) (![(!₂[0, 0, 0] : Space), (!₂[1, 1, 1] : Space), (!₂[1, -1, 1] : Space), (!₂[1/2, 0, 1] : Space)] (τ j))) ∧
+    (¬ ∀ i j : Fin 4, k * dist (![(!₂[0, 0, 0] : Space), (!₂[1, 0, a] : Space), (!₂[0, 0, 3*a] : Space), (!₂[3/4, √3/4, 3*a/2] : Space)] i) (![(!₂[0, 0, 0] : Space), (!₂[1, 0, a] : Space), (!₂[0, 0, 3*a] : Space), (!₂[3/4, √3/4, 3*a/2] : Space)] j) =
+      dist (![(!₂[0, 0, 0] : Space), (!₂[1, 1, 1] : Space), (!₂[1, -1, 1] : Space), (!₂[1/2, 0, 1] : Space)] (τ i)) (![(!₂[0, 0, 0] : Space), (!₂[1, 1, 1] : Space), (!₂[1, -1, 1] : Space), (!₂[1/2, 0, 1] : Space)] (τ j))) :=
+  s4_no_family a k τ
+
+theorem baumgartnerT2_no_symmetry (τ : Equiv.Perm (Fin 4))
+    (h : ∀ i j : Fin 4, dist (![(!₂[1, 1, 1] : Space), (!₂[0, 0, 0] : Space), (!₂[0, 0, 2] : Space), (!₂[1/2, -1/2, 3/2] : Space)] (τ i)) (![(!₂[1, 1, 1] : Space), (!₂[0, 0, 0] : Space), (!₂[0, 0, 2] : Space), (!₂[1/2, -1/2, 3/2] : Space)] (τ j)) = dist (![(!₂[1, 1, 1] : Space), (!₂[0, 0, 0] : Space), (!₂[0, 0, 2] : Space), (!₂[1/2, -1/2, 3/2] : Space)] i) (![(!₂[1, 1, 1] : Space), (!₂[0, 0, 0] : Space), (!₂[0, 0, 2] : Space), (!₂[1/2, -1/2, 3/2] : Space)] j)) :
+    τ = 1 :=
+  t2_no_sym τ h
+
+theorem goldberg_prism_tetrahedra (a : ℝ) (ha : 0 < a) :
+    ScaledLengths (1) (!₂[1, 0, a] : Space) (!₂[1/2, √3/2, 2*a] : Space) (!₂[0, 0, 3*a] : Space) (!₂[1, 0, 4*a] : Space) (√(1 + a ^ 2)) (√(1 + 4 * a ^ 2)) (3 * a) (√(1 + a ^ 2)) (√(1 + 4 * a ^ 2)) (√(1 + a ^ 2)) ∧
+      ScaledLengths (1) (!₂[1/2, √3/2, 2*a] : Space) (!₂[0, 0, 3*a] : Space) (!₂[1, 0, 4*a] : Space) (!₂[1/2, √3/2, 5*a] : Space) (√(1 + a ^ 2)) (√(1 + 4 * a ^ 2)) (3 * a) (√(1 + a ^ 2)) (√(1 + 4 * a ^ 2)) (√(1 + a ^ 2)) :=
+  ⟨prism_BCDE a ha, prism_CDEF a ha⟩
+
+theorem goldbergTetra1_member_sommerville1  :
+    ScaledLengths (2 * √6 / 3) (!₂[0, 0, 0] : Space) (!₂[1, 0, √2/4] : Space) (!₂[0, 0, 3*√2/4] : Space) (!₂[1/2, √3/2, √2/2] : Space) (√3) (√3) (2) (2) (√3) (√3) :=
+  member_g1_s1
+
+theorem goldbergTetra2_member_sommerville3  :
+    ScaledLengths (2 * √6 / 3) (!₂[0, 0, 0] : Space) (!₂[0, 0, 3*√2/4] : Space) (!₂[1/2, √3/2, √2] : Space) (!₂[1, 0, √2/2] : Space) (√3) (2 * √2) (2) (√3) (√3) (2) :=
+  member_g2_s3
+
+theorem goldbergTetra2_member_baumgartnerT2  :
+    ScaledLengths (2 * √6 / 3) (!₂[1, 0, √2/4] : Space) (!₂[1/2, √3/2, √2/2] : Space) (!₂[0, 0, 0] : Space) (!₂[0, 0, 3*√2/8] : Space) (√3) (√3) (√11 / 2) (2) (√11 / 2) (√3 / 2) :=
+  member_g2_t2
+
+theorem goldbergTetra3_member_baumgartnerT2  :
+    ScaledLengths (2 * √6 / 3) (!₂[0, 0, 0] : Space) (!₂[0, 0, 3*√2/4] : Space) (!₂[1, 0, √2/4] : Space) (!₂[3/4, √3/4, 3*√2/8] : Space) (√3) (√3) (√11 / 2) (2) (√11 / 2) (√3 / 2) :=
+  member_g3_t2
+
+theorem sommerville2_halves  :
+    ScaledLengths (1) (!₂[0, 0, 0] : Space) (!₂[0, 0, 1] : Space) (!₂[1, 1, 1] : Space) (!₂[1, -1, 1] : Space) (1) (√3) (√3) (√2) (√2) (2) ∧
+      ScaledLengths (1) (!₂[0, 0, 2] : Space) (!₂[0, 0, 1] : Space) (!₂[1, 1, 1] : Space) (!₂[1, -1, 1] : Space) (1) (√3) (√3) (√2) (√2) (2) ∧
+      ScaledLengths (1) (!₂[0, 0, 0] : Space) (!₂[0, 0, 1] : Space) (!₂[-1, -1, 1] : Space) (!₂[1, -1, 1] : Space) (1) (√3) (√3) (√2) (√2) (2) :=
+  ⟨part_s2_a, part_s2_b, part_s2_c⟩
+
+theorem sommerville4_quarters  :
+    ScaledLengths (1) (!₂[1/2, 0, 1] : Space) (!₂[0, 0, 0] : Space) (!₂[1, 1, 1] : Space) (!₂[1, -1, 1] : Space) (√5 / 2) (√5 / 2) (√5 / 2) (√3) (√3) (2) ∧
+      ScaledLengths (1) (!₂[1/2, 0, 1] : Space) (!₂[0, 0, 2] : Space) (!₂[1, 1, 1] : Space) (!₂[1, -1, 1] : Space) (√5 / 2) (√5 / 2) (√5 / 2) (√3) (√3) (2) ∧
+      ScaledLengths (1) (!₂[1/2, 0, 1] : Space) (!₂[1, 1, 1] : Space) (!₂[0, 0, 0] : Space) (!₂[0, 0, 2] : Space) (√5 / 2) (√5 / 2) (√5 / 2) (√3) (√3) (2) ∧
+      ScaledLengths (1) (!₂[1/2, 0, 1] : Space) (!₂[1, -1, 1] : Space) (!₂[0, 0, 0] : Space) (!₂[0, 0, 2] : Space) (√5 / 2) (√5 / 2) (√5 / 2) (√3) (√3) (2) :=
+  ⟨part_s4_a, part_s4_b, part_s4_c, part_s4_d⟩
+
+theorem baumgartnerT2_halves  :
+    ScaledLengths (1) (!₂[0, 0, 0] : Space) (!₂[1, 1, 1] : Space) (!₂[1/2, -1/2, 3/2] : Space) (!₂[0, 0, 2] : Space) (√3) (√11 / 2) (2) (√11 / 2) (√3) (√3 / 2) ∧
+      ScaledLengths (1) (!₂[1, 1, 1] : Space) (!₂[0, 0, 0] : Space) (!₂[1/2, -1/2, 3/2] : Space) (!₂[1, -1, 1] : Space) (√3) (√11 / 2) (2) (√11 / 2) (√3) (√3 / 2) :=
+  ⟨part_t2_a, part_t2_b⟩
+
+theorem hill_BCDH (a r R : ℝ) (ha : 0 < a) (hr : 0 < r) (hR : 0 < R) (hrel : 4 * r ^ 2 * a ^ 2 = 3 - r ^ 2) (hRr : R ^ 2 * (4 - r ^ 2) = r ^ 2) :
+    ScaledLengths (2 * r / √3) (!₂[1, 0, a] : Space) (!₂[1/2, √3/2, -a] : Space) (!₂[0, 0, 3*a] : Space) (!₂[1/2, √3/2, 2*a] : Space) (2) (2) (√(r ^ 2 + 1)) (2 * √(4 - r ^ 2)) (√(9 - 3 * r ^ 2)) (√(r ^ 2 + 1)) ∧
+      ScaledLengths (2 * R / √3) (!₂[1, 0, a] : Space) (!₂[1/2, √3/2, -a] : Space) (!₂[0, 0, 3*a] : Space) (!₂[1/2, √3/2, 2*a] : Space) (√(R ^ 2 + 1)) (√(R ^ 2 + 1)) (√(5 * R ^ 2 + 1) / 2) (2) (√(9 - 3 * R ^ 2) / 2) (√(5 * R ^ 2 + 1) / 2) :=
+  ⟨hill_bcdh a r ha hr hrel, hill_bcdh2 a R ha hR (hill_bcdh_rel hr hrel hRr)⟩
+
+theorem hill_APOC (a r : ℝ) (ha : 0 < a) (hr : 0 < r) (hrel : 4 * r ^ 2 * a ^ 2 = 3 - r ^ 2) :
+    ScaledLengths (2 * r / √3) (!₂[0, 0, 0] : Space) (!₂[1/2, 0, 2*a] : Space) (!₂[1/4, √3/4, a] : Space) (!₂[0, 0, 3*a] : Space) (√(4 - r ^ 2)) (1) (√(9 - 3 * r ^ 2)) (1) (1) (√(4 - r ^ 2)) ∧
+      2 * r / √3 * dist (!₂[1/2, 0, 2*a] : Space) (!₂[1/2, √3/2, 2*a] : Space) = r ∧
+      2 * r / √3 * dist (!₂[1/4, √3/4, a] : Space) (!₂[1, 0, a] : Space) = r :=
+  ⟨hill_apoc a r ha hr hrel, hill_apoc_PD a r ha hr hrel, hill_apoc_OB a r ha hr hrel⟩
+
+theorem hill_ABEO  :
+    ScaledLengths (1) (!₂[0, 0, 0] : Space) (!₂[1, 1, 1] : Space) (!₂[0, 0, 1] : Space) (!₂[1, 0, 1] : Space) (√3) (1) (√2) (√2) (1) (1) ∧
+      ScaledLengths (1) (!₂[0, 0, 2] : Space) (!₂[1, 1, 1] : Space) (!₂[0, 0, 1] : Space) (!₂[1, 0, 1] : Space) (√3) (1) (√2) (√2) (1) (1) ∧
+      ScaledLengths (√2) (!₂[0, 0, 0] : Space) (!₂[0, 0, 1] : Space) (!₂[1, 1, 1] : Space) (!₂[1, 0, 1] : Space) (√2) (√6) (2) (2) (√2) (√2) :=
+  ⟨hill_abeo_a, hill_abeo_b, hill_abeo_c⟩
+
+theorem hill_MPDB  :
+    1 * dist (!₂[1/2, 0, 1] : Space) (!₂[0, 0, 0] : Space) = √5 / 2 ∧
+      1 * dist (!₂[1/2, 0, 1] : Space) (!₂[1, 1, 1] : Space) = √5 / 2 ∧
+      1 * dist (!₂[1/2, 0, 1] : Space) (!₂[1, -1, 1] : Space) = √5 / 2 ∧
+      1 * dist (!₂[1/2, 0, 1] : Space) (!₂[0, 0, 2] : Space) = √5 / 2 ∧
+      ScaledLengths (1) (!₂[1/2, 0, 1] : Space) (!₂[0, 0, 1] : Space) (!₂[0, 0, 2] : Space) (!₂[1, 1, 1] : Space) (1 / 2) (√5 / 2) (√5 / 2) (1) (√2) (√3) ∧
+      ScaledLengths (1) (!₂[1/2, 0, 1] : Space) (!₂[0, 0, 1] : Space) (!₂[0, 0, 0] : Space) (!₂[1, 1, 1] : Space) (1 / 2) (√5 / 2) (√5 / 2) (1) (√2) (√3) ∧
+      ScaledLengths (√2) (!₂[0, 0, 2] : Space) (!₂[1, 1, 1] : Space) (!₂[1/2, 0, 1] : Space) (!₂[0, 0, 1] : Space) (√6) (√10 / 2) (√2) (√10 / 2) (2) (√2 / 2) :=
+  ⟨hill_M_A, hill_M_B, hill_M_C, hill_M_D, hill_mpdb_a, hill_mpdb_b, hill_mpdb_c⟩
+
+theorem hill_circle_ABD  :
+    1 * dist (!₂[1/4, 1/4, 1] : Space) (!₂[0, 0, 0] : Space) = 3 * √2 / 4 ∧
+      1 * dist (!₂[1/4, 1/4, 1] : Space) (!₂[1, 1, 1] : Space) = 3 * √2 / 4 ∧
+      1 * dist (!₂[1/4, 1/4, 1] : Space) (!₂[0, 0, 2] : Space) = 3 * √2 / 4 ∧
+      (!₂[1/4, 1/4, 1] : Space) = (1 / 4 : ℝ) • (!₂[1, 1, 1] : Space) + (3 / 8 : ℝ) • (!₂[0, 0, 2] : Space) :=
+  ⟨hill_X_A, hill_X_B, hill_X_D, hill_X_plane⟩
+
+theorem goldbergFamilies_volume (a : ℝ) (ha : 0 < a) :
+    MeasureTheory.volume (goldbergTetra1 a) = ENNReal.ofReal (√3 * a / 4) ∧
+      MeasureTheory.volume (goldbergTetra2 a) = ENNReal.ofReal (√3 * a / 8) ∧
+      MeasureTheory.volume (goldbergTetra3 a) = ENNReal.ofReal (√3 * a / 8) :=
+  ⟨vol_g1 a ha, vol_g2 a ha, vol_g3 a ha⟩
+
+theorem tableI_volume  :
+    MeasureTheory.volume sommerville1 = ENNReal.ofReal (2 / 3) ∧
+      MeasureTheory.volume sommerville2 = ENNReal.ofReal (1 / 3) ∧
+      MeasureTheory.volume sommerville3 = ENNReal.ofReal (2 / 3) ∧
+      MeasureTheory.volume sommerville4 = ENNReal.ofReal (1 / 6) ∧
+      MeasureTheory.volume baumgartnerT2 = ENNReal.ofReal (1 / 3) :=
+  ⟨vol_sommerville1, vol_sommerville2, vol_sommerville3, vol_sommerville4, vol_baumgartnerT2⟩
+
+theorem hill_first_type_volume (r : ℝ) (hr : 0 < r) (hr3 : r ^ 2 < 3) :
+    ScaledLengths (1) (!₂[0, 0, 0] : Space) (!₂[2*r*√3/3, 0, √3*√(3 - r ^ 2)/3] : Space) (!₂[0, 0, √3*√(3 - r ^ 2)] : Space) (!₂[r*√3/3, r, 2*√3*√(3 - r ^ 2)/3] : Space) (√(r ^ 2 + 1)) (√(9 - 3 * r ^ 2)) (2) (2) (√(r ^ 2 + 1)) (√(r ^ 2 + 1)) ∧
+      MeasureTheory.volume (convexHull ℝ {(!₂[0, 0, 0] : Space), (!₂[2*r*√3/3, 0, √3*√(3 - r ^ 2)/3] : Space), (!₂[0, 0, √3*√(3 - r ^ 2)] : Space), (!₂[r*√3/3, r, 2*√3*√(3 - r ^ 2)/3] : Space)}) = ENNReal.ofReal (r ^ 2 * √(3 - r ^ 2) / 3) :=
+  ⟨hill_unit r hr hr3, hill_unit_vol r hr hr3⟩
+
+theorem goldbergTetra1_dehnInvariant (a : ℝ) (ha : 0 < a) : dehnInvariant (goldbergTetra1 a) = 0 :=
+  dehnInv_g1 a ha
+
+theorem goldbergTetra2_dehnInvariant (a : ℝ) (ha : 0 < a) : dehnInvariant (goldbergTetra2 a) = 0 :=
+  dehnInv_g2 a ha
+
+theorem goldbergTetra3_dehnInvariant (a : ℝ) (ha : 0 < a) : dehnInvariant (goldbergTetra3 a) = 0 :=
+  dehnInv_g3 a ha
+
+theorem sommerville1_dehnInvariant : dehnInvariant sommerville1 = 0 :=
+  dehnInv_s1
+
+theorem sommerville2_dehnInvariant : dehnInvariant sommerville2 = 0 :=
+  dehnInv_s2
+
+theorem sommerville3_dehnInvariant : dehnInvariant sommerville3 = 0 :=
+  dehnInv_s3
+
+theorem sommerville4_dehnInvariant : dehnInvariant sommerville4 = 0 :=
+  dehnInv_s4
+
+theorem baumgartnerT2_dehnInvariant : dehnInvariant baumgartnerT2 = 0 :=
+  dehnInv_t2
 
 end GoldbergRevisited

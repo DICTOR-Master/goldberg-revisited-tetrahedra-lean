@@ -35,7 +35,18 @@ Goldberg's Table I prints. In Baumgartner's `T₂` (corners `P (0, 0, 0)`, `R (1
 cosine `-√3/6`, and the angle at `BD = PN` is acute, with cosine `√3/6`; Table I prints `AD = 90° - φ` and
 `BD = 90° + φ` with `φ > 0`. The six angles of `T₂` sum to `7π/3`; `T₂` is the member `α = π/3` (`a² = 1/8`, scale `2√6/3`) of Goldberg's third family, where his Table II prints the sum
 `7π/3 - α = 2π` and `goldbergTetra3_dihedralSum` gives `8π/3 - α = 7π/3`; that `T₂` is this member is read from the
-lengths of `goldbergTetra3_table` and `baumgartnerT2_table` and is not a compared statement.
+lengths of `goldbergTetra3_table` and `baumgartnerT2_table`, and is the compared statement
+`goldbergTetra3_member_baumgartnerT2`.
+
+**The printed values of Hill, Sommerville and Edmonds.** Hill's printed dihedral angles of his three types
+(`DihedralRow`), his `cos CAD`, his footnote formula for a dihedral angle (`triArea` is the area of a triangle), his
+`BCDH`, his figures of Art. 9, `APOC`, and his volume `(1/3) r² √(3 - r²)` of the first type; Sommerville's solid
+angles (`cornerExcess`: the sum of the three dihedral angles at a corner minus `π`) and his prism relations;
+Edmonds's Proposition 5.1; Goldberg's prism tetrahedra, special members, halves, quarters and volumes. All hold as
+printed.
+
+**The Dehn invariants.** `dehnInvariant P`, defined from the set `P` alone, is zero for every member of the three
+families and for the five tetrahedra of Table I.
 -/
 
 namespace GoldbergRevisited
@@ -136,6 +147,60 @@ similar (Hill gives his tetrahedra by their lengths in his own unit) -/
 def ScaledLengths (k : ℝ) (A B C D : Space) (lAB lAC lAD lBC lBD lCD : ℝ) : Prop :=
   k * dist A B = lAB ∧ k * dist A C = lAC ∧ k * dist A D = lAD ∧ k * dist B C = lBC ∧ k * dist B D = lBD ∧
     k * dist C D = lCD
+
+/-- **a row of dihedral angles**: the six dihedral angles of the tetrahedron `A B C D`, in the order
+`AB, AC, AD, BC, BD, CD` (as in `TetraRow`, without the lengths) -/
+def DihedralRow (A B C D : Space) (θAB θAC θAD θBC θBD θCD : ℝ) : Prop :=
+  dihedral A B C D = θAB ∧ dihedral A C B D = θAC ∧ dihedral A D B C = θAD ∧ dihedral B C A D = θBC ∧
+    dihedral B D A C = θBD ∧ dihedral C D A B = θCD
+
+/-- the area of the triangle `p q r`: half of `√(|q - p|² |r - p|² - ⟪q - p, r - p⟫²)` -/
+noncomputable def triArea (p q r : Space) : ℝ :=
+  √(inner ℝ (q - p) (q - p) * inner ℝ (r - p) (r - p) - inner ℝ (q - p) (r - p) ^ 2) / 2
+
+/-- **the spherical excess of the corner `A` of the tetrahedron `A B C D`**: the sum of the dihedral angles at the
+three edges through `A`, minus `π`. By Girard's theorem this is the solid angle of the corner (the area that the
+corner cuts out of the unit sphere about `A`); the whole sphere is `4π` -/
+noncomputable def cornerExcess (A B C D : Space) : ℝ :=
+  dihedral A B C D + dihedral A C B D + dihedral A D B C - π
+
+/-- the rational multiples of `π`, a `ℚ`-subspace of `ℝ` -/
+noncomputable def piRationals : Submodule ℚ ℝ := Submodule.span ℚ {π}
+
+/-- angles modulo the rational multiples of `π` -/
+abbrev AngleClass := ℝ ⧸ piRationals
+
+/-- where Dehn invariants live: `ℝ ⊗[ℚ] (ℝ / ℚπ)` -/
+abbrev DehnValue := TensorProduct ℚ ℝ AngleClass
+
+/-- the cone of directions that stay in `P` near the point `x` of `P` (empty when `x ∉ P`) -/
+def stayCone (P : Set Space) (x : Space) : Set Space := {v | x ∈ P ∧ ∃ t : ℝ, 0 < t ∧ x + t • v ∈ P}
+
+/-- the span of the directions `v` of a cone for which `-v` is in the cone too -/
+def coneLine (T : Set Space) : Submodule ℝ Space := Submodule.span ℝ {v | v ∈ T ∧ -v ∈ T}
+
+/-- the part of the cone `T` inside the open unit disc of the space perpendicular to `K` -/
+def wedgePart (T : Set Space) (K : Submodule ℝ Space) : Set K.orthogonal := {w | (w : Space) ∈ T ∧ ‖w‖ < 1}
+
+/-- the angle of the cone `T` around the line `K`: `2π ×` (area of `T` inside the unit disc of the plane
+perpendicular to `K`) / (area of that unit disc) -/
+noncomputable def wedgeSize (T : Set Space) (K : Submodule ℝ Space) : ℝ :=
+  2 * π * ((MeasureTheory.volume (wedgePart T K)).toReal /
+    (MeasureTheory.volume (Metric.ball (0 : K.orthogonal) 1)).toReal)
+
+/-- the angle class in `ℝ / ℚπ` of a cone: its angle around `coneLine` when that is a line, else `0` -/
+noncomputable def coneClass (T : Set Space) : AngleClass :=
+  if Module.finrank ℝ (coneLine T) = 1 then Submodule.Quotient.mk (wedgeSize T (coneLine T)) else 0
+
+/-- the dihedral angle class of the set `P` at the point `x` (`0` unless `x` is an edge point) -/
+noncomputable def edgeClass (P : Set Space) (x : Space) : AngleClass := coneClass (stayCone P x)
+
+/-- **the Dehn invariant of a set**, in `ℝ ⊗[ℚ] (ℝ / ℚπ)`: the sum over the angle classes `θ` of (the length of
+the set of edge points of `P` with class `θ`) `⊗ θ`; length is the 1-dimensional Hausdorff measure. The set alone
+is the input: no list of edges is given -/
+noncomputable def dehnInvariant (P : Set Space) : DehnValue :=
+  ∑ᶠ θ : AngleClass,
+    TensorProduct.tmul ℚ (MeasureTheory.Measure.hausdorffMeasure 1 {x | edgeClass P x = θ}).toReal θ
 
 -- END DEFINITIONS
 
@@ -343,6 +408,263 @@ theorem edmonds_two_thirds :
     ScaledLengths (√5 / 3) (!₂[0, 0, 0] : Space) (!₂[1, 0, √5/5] : Space) (!₂[1/2, √3/2, 2*√5/5] : Space) (!₂[0, 0, 3*√5/5] : Space) (√(2 / 3)) 1 1 (√(2 / 3)) 1 (√(2 / 3)) ∧
       2 * dihedral (!₂[0, 0, 0] : Space) (!₂[1/2, √3/2, 2*√5/5] : Space) (!₂[1, 0, √5/5] : Space) (!₂[0, 0, 3*√5/5] : Space) + 3 * dihedral (!₂[0, 0, 0] : Space) (!₂[0, 0, 3*√5/5] : Space) (!₂[1, 0, √5/5] : Space) (!₂[1/2, √3/2, 2*√5/5] : Space) = 2 * π ∧
       2 * dihedral (!₂[0, 0, 0] : Space) (!₂[1, 0, √5/5] : Space) (!₂[1/2, √3/2, 2*√5/5] : Space) (!₂[0, 0, 3*√5/5] : Space) + 3 * dihedral (!₂[1, 0, √5/5] : Space) (!₂[1/2, √3/2, 2*√5/5] : Space) (!₂[0, 0, 0] : Space) (!₂[0, 0, 3*√5/5] : Space) < 2 * π := by
+  sorry
+
+
+/-! ## The printed values of Hill, Sommerville and Edmonds, the parts and special members, the volumes
+
+Hill's dihedral angles of his three types as printed (`DihedralRow`, on Goldberg's corners: angles do not depend on
+the scale), his `cos CAD`, his footnote formula, his `BCDH`, his figures of Art. 9 and `APOC` (`ScaledLengths`), and
+his volume of the first type in his own unit; Edmonds's Proposition 5.1 for every tetrahedron of case (xi);
+Sommerville's solid angles of No. 1 and No. 2 as spherical excess and the relations of his prism case; Goldberg's
+prism tetrahedra, the special members named in the header of his Table II, the halves and quarters of his Table I, and
+the volumes of the three families and of the five tetrahedra of Table I (Lebesgue measure); No. 2 and No. 4 in no
+family and `T₂` unsymmetric, in the form of lengths. Every one of these printed values holds as printed. -/
+
+/-- **Hill's first type, the six dihedral angles as printed** (1895, Art. 4, p. 46): right angles at `BC` and `AD`, 60° at `AC`, `cos = √(3 - r²)/2` at `AB` and `CD`, `cos = (r² - 1)/2` at `BD`. Hill's `A, B, C, D` are Goldberg's `A, B, D, C` of the member `a` with `4r²a² = 3 - r²`, as in `hill_first_type` (dihedral angles do not depend on the scale); the row is in the order `AB, AC, AD, BC, BD, CD` of Hill's letters -/
+theorem hill_first_type_angles (a r : ℝ) (ha : 0 < a) (hr : 0 < r) (hrel : 4 * r ^ 2 * a ^ 2 = 3 - r ^ 2) :
+    DihedralRow (!₂[0, 0, 0] : Space) (!₂[1, 0, a] : Space) (!₂[0, 0, 3*a] : Space) (!₂[1/2, √3/2, 2*a] : Space)
+      (Real.arccos (√(3 - r ^ 2) / 2)) (π / 3) (π / 2) (π / 2) (Real.arccos ((r ^ 2 - 1) / 2)) (Real.arccos (√(3 - r ^ 2) / 2)) := by
+  sorry
+
+/-- **Hill's second type `BDJA`, the six dihedral angles as printed** (Art. 6, p. 49): a right angle at `AD`, 60° at `AJ`, `cos = √(3 - r²)/2` at `AB`, `cos = √(1 + r²)/2` at `DB`, `cos = ±√(3 - r²)/(2√(1 + r²))` at `JD` (plus) and `JB` (minus). The corners are Goldberg's `B, C, G, A`, as in `hill_second_type`; the row is in the order `BD, BJ, BA, DJ, DA, JA` -/
+theorem hill_second_type_angles (a r : ℝ) (ha : 0 < a) (hr : 0 < r) (hrel : 4 * r ^ 2 * a ^ 2 = 3 - r ^ 2) :
+    DihedralRow (!₂[1, 0, a] : Space) (!₂[1/2, √3/2, 2*a] : Space) (!₂[0, 0, 3*a/2] : Space) (!₂[0, 0, 0] : Space)
+      (Real.arccos (√(1 + r ^ 2) / 2)) (Real.arccos (-(√(3 - r ^ 2) / (2 * √(1 + r ^ 2))))) (Real.arccos (√(3 - r ^ 2) / 2)) (Real.arccos (√(3 - r ^ 2) / (2 * √(1 + r ^ 2)))) (π / 2) (π / 3) := by
+  sorry
+
+/-- **Hill's third type `ACKB`, the six dihedral angles as printed** (Art. 7, p. 50): a right angle at `BC`, 30° at `AC`, `cos = √(3 - r²)/2` at `AB`, `cos = (r² - 1)/2` at `BK`, `cos = ±√(3 - r²)/(2√3)` at `KC` (plus) and `KA` (minus). The corners are Goldberg's `A, D, H, B`, as in `hill_third_type`; the row is in the order `AC, AK, AB, CK, CB, KB` -/
+theorem hill_third_type_angles (a r : ℝ) (ha : 0 < a) (hr : 0 < r) (hrel : 4 * r ^ 2 * a ^ 2 = 3 - r ^ 2) :
+    DihedralRow (!₂[0, 0, 0] : Space) (!₂[0, 0, 3*a] : Space) (!₂[3/4, √3/4, 3*a/2] : Space) (!₂[1, 0, a] : Space)
+      (π / 6) (Real.arccos (-(√(3 - r ^ 2) / (2 * √3)))) (Real.arccos (√(3 - r ^ 2) / 2)) (Real.arccos (√(3 - r ^ 2) / (2 * √3))) (π / 2) (Real.arccos ((r ^ 2 - 1) / 2)) := by
+  sorry
+
+/-- **Hill's `cos CAD = √(3 - r²)/√3`** (p. 46): the angle at `A` between Hill's edges `AC` and `AD` of the first type (Goldberg's `AD` and `AC`) -/
+theorem hill_cos_CAD (a r : ℝ) (ha : 0 < a) (hr : 0 < r) (hrel : 4 * r ^ 2 * a ^ 2 = 3 - r ^ 2) :
+    Real.cos (InnerProductGeometry.angle ((!₂[0, 0, 3*a] : Space) - !₂[0, 0, 0]) ((!₂[1/2, √3/2, 2*a] : Space) - !₂[0, 0, 0])) =
+      √(3 - r ^ 2) / √3 := by
+  sorry
+
+/-- **Hill's footnote formula for the cosine of a dihedral angle** (1895, p. 46), for every tetrahedron `A B C D` whose faces `ABC` and `DBC` are not degenerate: the cosine of the angle at `BC` is `((AC² - AB²)(BD² - DC²) + BC²(AC² + AB² + BD² + DC² - BC² - 2AD²)) / (16 · area ABC · area DBC)` -/
+theorem hill_footnote_formula (A B C D : Space) (h1 : 0 < triArea B C A) (h2 : 0 < triArea B C D) :
+    Real.cos (dihedral B C A D) =
+      ((dist A C ^ 2 - dist A B ^ 2) * (dist B D ^ 2 - dist D C ^ 2) +
+        dist B C ^ 2 * (dist A C ^ 2 + dist A B ^ 2 + dist B D ^ 2 + dist D C ^ 2 - dist B C ^ 2 - 2 * dist A D ^ 2)) /
+        (16 * triArea B C A * triArea B C D) := by
+  sorry
+
+/-- **Edmonds's Proposition 5.1** (2007, p. 291), for every tetrahedron with `AB = BC = CD = p` and `CA = AD = DB = q` (`q < 2p`, `p < 2q`: the faces are not degenerate): the cosines of the dihedral angles at `CA` and `DB`, at `AB` and `CD`, at `BC` and at `AD`. `edmonds_three_halves` and `edmonds_two_thirds` give such tetrahedra at `p = √(3/2)` and `p = √(2/3)`, `q = 1` -/
+theorem edmonds_prop_5_1 (A B C D : Space) (p q : ℝ) (hp : 0 < p) (hq : 0 < q) (h1 : q < 2 * p) (h2 : p < 2 * q)
+    (hAB : dist A B = p) (hBC : dist B C = p) (hCD : dist C D = p) (hCA : dist C A = q) (hAD : dist A D = q)
+    (hDB : dist D B = q) :
+    Real.cos (dihedral C A B D) = q * (3 * p ^ 2 - 2 * q ^ 2) / (p * √((4 * p ^ 2 - q ^ 2) * (4 * q ^ 2 - p ^ 2))) ∧
+      Real.cos (dihedral B D C A) = q * (3 * p ^ 2 - 2 * q ^ 2) / (p * √((4 * p ^ 2 - q ^ 2) * (4 * q ^ 2 - p ^ 2))) ∧
+      Real.cos (dihedral A B C D) = p * (3 * q ^ 2 - 2 * p ^ 2) / (q * √((4 * p ^ 2 - q ^ 2) * (4 * q ^ 2 - p ^ 2))) ∧
+      Real.cos (dihedral D C B A) = p * (3 * q ^ 2 - 2 * p ^ 2) / (q * √((4 * p ^ 2 - q ^ 2) * (4 * q ^ 2 - p ^ 2))) ∧
+      Real.cos (dihedral B C A D) = ((p ^ 2 - q ^ 2) ^ 2 + p ^ 4) / (q ^ 2 * (4 * p ^ 2 - q ^ 2)) ∧
+      Real.cos (dihedral A D B C) = ((p ^ 2 - q ^ 2) ^ 2 + q ^ 4) / (p ^ 2 * (4 * q ^ 2 - p ^ 2)) := by
+  sorry
+
+/-- **Sommerville's solid angles of No. 1** (1923, p. 56): `1/24` of the whole (`4π`) at each of the four corners, as the spherical excess `cornerExcess` (corners in the lettering of `sommerville1_table`) -/
+theorem sommerville1_solidAngles :
+    cornerExcess (!₂[0, 0, 0] : Space) (!₂[1, 1, 1] : Space) (!₂[1, -1, 1] : Space) (!₂[0, 0, 2] : Space) = 4 * π / 24 ∧
+      cornerExcess (!₂[1, 1, 1] : Space) (!₂[0, 0, 0] : Space) (!₂[1, -1, 1] : Space) (!₂[0, 0, 2] : Space) = 4 * π / 24 ∧
+      cornerExcess (!₂[1, -1, 1] : Space) (!₂[0, 0, 0] : Space) (!₂[1, 1, 1] : Space) (!₂[0, 0, 2] : Space) = 4 * π / 24 ∧
+      cornerExcess (!₂[0, 0, 2] : Space) (!₂[0, 0, 0] : Space) (!₂[1, 1, 1] : Space) (!₂[1, -1, 1] : Space) = 4 * π / 24 := by
+  sorry
+
+/-- **Sommerville's solid angles of No. 2** (1923, p. 56): `1/48, 1/48, 1/24, 1/8` of the whole; in the lettering of `sommerville2_table` the corners `A, B, C, D` have `1/48, 1/24, 1/8, 1/48` -/
+theorem sommerville2_solidAngles :
+    cornerExcess (!₂[1, 1, 1] : Space) (!₂[0, 0, 0] : Space) (!₂[0, 0, 1] : Space) (!₂[1, -1, 1] : Space) = 4 * π / 48 ∧
+      cornerExcess (!₂[0, 0, 0] : Space) (!₂[1, 1, 1] : Space) (!₂[0, 0, 1] : Space) (!₂[1, -1, 1] : Space) = 4 * π / 24 ∧
+      cornerExcess (!₂[0, 0, 1] : Space) (!₂[1, 1, 1] : Space) (!₂[0, 0, 0] : Space) (!₂[1, -1, 1] : Space) = 4 * π / 8 ∧
+      cornerExcess (!₂[1, -1, 1] : Space) (!₂[1, 1, 1] : Space) (!₂[0, 0, 0] : Space) (!₂[0, 0, 1] : Space) = 4 * π / 48 := by
+  sorry
+
+/-- **No. 2 has three right angles at one corner** (Goldberg 1974, Table I): the three face angles at `C (0, 0, 1)` in the lettering of `sommerville2_table` -/
+theorem sommerville2_rightAngles :
+    InnerProductGeometry.angle ((!₂[1, 1, 1] : Space) - (!₂[0, 0, 1] : Space)) ((!₂[0, 0, 0] : Space) - (!₂[0, 0, 1] : Space)) = π / 2 ∧
+      InnerProductGeometry.angle ((!₂[1, 1, 1] : Space) - (!₂[0, 0, 1] : Space)) ((!₂[1, -1, 1] : Space) - (!₂[0, 0, 1] : Space)) = π / 2 ∧
+      InnerProductGeometry.angle ((!₂[0, 0, 0] : Space) - (!₂[0, 0, 1] : Space)) ((!₂[1, -1, 1] : Space) - (!₂[0, 0, 1] : Space)) = π / 2 := by
+  sorry
+
+/-- **the relations of Sommerville's prism case** (1923, pp. 54–55): with `a² = p² + 4q²`, `b² = p² + q²`, `d = 3q`, `3(a² - b²) = d²`; for No. 1, `p = 2√2 q` gives `AB = 3q`; and `3a² = 4b²` for `a = 2`, `b = √3` -/
+theorem sommerville_prism_relations (p q : ℝ) :
+    3 * ((p ^ 2 + 4 * q ^ 2) - (p ^ 2 + q ^ 2)) = (3 * q) ^ 2 ∧ (2 * √2 * q) ^ 2 + q ^ 2 = (3 * q) ^ 2 ∧
+      3 * (2 : ℝ) ^ 2 = 4 * √3 ^ 2 := by
+  sorry
+
+/-- **No. 2 is a member of none of the three families** (Goldberg 1974, p. 354), in the form of lengths: for every `a`, every factor `k` and every order `τ` of the corners of No. 2 (lettering of `sommerville2_table`), the corners of the member `a` of the first, the second and the third family (in the order of the tables), scaled by `k`, do not have the six lengths of No. 2 in the order `τ`. (A similarity between two tetrahedra carries corners to corners, so it would give such a `k` and `τ`.) -/
+theorem sommerville2_in_no_family (a k : ℝ) (τ : Equiv.Perm (Fin 4)) :
+    (¬ ∀ i j : Fin 4, k * dist (![(!₂[0, 0, 0] : Space), (!₂[1, 0, a] : Space), (!₂[1/2, √3/2, 2*a] : Space), (!₂[0, 0, 3*a] : Space)] i) (![(!₂[0, 0, 0] : Space), (!₂[1, 0, a] : Space), (!₂[1/2, √3/2, 2*a] : Space), (!₂[0, 0, 3*a] : Space)] j) =
+      dist (![(!₂[1, 1, 1] : Space), (!₂[0, 0, 0] : Space), (!₂[0, 0, 1] : Space), (!₂[1, -1, 1] : Space)] (τ i)) (![(!₂[1, 1, 1] : Space), (!₂[0, 0, 0] : Space), (!₂[0, 0, 1] : Space), (!₂[1, -1, 1] : Space)] (τ j))) ∧
+    (¬ ∀ i j : Fin 4, k * dist (![(!₂[0, 0, 0] : Space), (!₂[1, 0, a] : Space), (!₂[1/2, √3/2, 2*a] : Space), (!₂[0, 0, 3*a/2] : Space)] i) (![(!₂[0, 0, 0] : Space), (!₂[1, 0, a] : Space), (!₂[1/2, √3/2, 2*a] : Space), (!₂[0, 0, 3*a/2] : Space)] j) =
+      dist (![(!₂[1, 1, 1] : Space), (!₂[0, 0, 0] : Space), (!₂[0, 0, 1] : Space), (!₂[1, -1, 1] : Space)] (τ i)) (![(!₂[1, 1, 1] : Space), (!₂[0, 0, 0] : Space), (!₂[0, 0, 1] : Space), (!₂[1, -1, 1] : Space)] (τ j))) ∧
+    (¬ ∀ i j : Fin 4, k * dist (![(!₂[0, 0, 0] : Space), (!₂[1, 0, a] : Space), (!₂[0, 0, 3*a] : Space), (!₂[3/4, √3/4, 3*a/2] : Space)] i) (![(!₂[0, 0, 0] : Space), (!₂[1, 0, a] : Space), (!₂[0, 0, 3*a] : Space), (!₂[3/4, √3/4, 3*a/2] : Space)] j) =
+      dist (![(!₂[1, 1, 1] : Space), (!₂[0, 0, 0] : Space), (!₂[0, 0, 1] : Space), (!₂[1, -1, 1] : Space)] (τ i)) (![(!₂[1, 1, 1] : Space), (!₂[0, 0, 0] : Space), (!₂[0, 0, 1] : Space), (!₂[1, -1, 1] : Space)] (τ j))) := by
+  sorry
+
+/-- **No. 4 is a member of none of the three families** (Goldberg 1974, p. 354), in the form of lengths, as `sommerville2_in_no_family` (lettering of `sommerville4_table`) -/
+theorem sommerville4_in_no_family (a k : ℝ) (τ : Equiv.Perm (Fin 4)) :
+    (¬ ∀ i j : Fin 4, k * dist (![(!₂[0, 0, 0] : Space), (!₂[1, 0, a] : Space), (!₂[1/2, √3/2, 2*a] : Space), (!₂[0, 0, 3*a] : Space)] i) (![(!₂[0, 0, 0] : Space), (!₂[1, 0, a] : Space), (!₂[1/2, √3/2, 2*a] : Space), (!₂[0, 0, 3*a] : Space)] j) =
+      dist (![(!₂[0, 0, 0] : Space), (!₂[1, 1, 1] : Space), (!₂[1, -1, 1] : Space), (!₂[1/2, 0, 1] : Space)] (τ i)) (![(!₂[0, 0, 0] : Space), (!₂[1, 1, 1] : Space), (!₂[1, -1, 1] : Space), (!₂[1/2, 0, 1] : Space)] (τ j))) ∧
+    (¬ ∀ i j : Fin 4, k * dist (![(!₂[0, 0, 0] : Space), (!₂[1, 0, a] : Space), (!₂[1/2, √3/2, 2*a] : Space), (!₂[0, 0, 3*a/2] : Space)] i) (![(!₂[0, 0, 0] : Space), (!₂[1, 0, a] : Space), (!₂[1/2, √3/2, 2*a] : Space), (!₂[0, 0, 3*a/2] : Space)] j) =
+      dist (![(!₂[0, 0, 0] : Space), (!₂[1, 1, 1] : Space), (!₂[1, -1, 1] : Space), (!₂[1/2, 0, 1] : Space)] (τ i)) (![(!₂[0, 0, 0] : Space), (!₂[1, 1, 1] : Space), (!₂[1, -1, 1] : Space), (!₂[1/2, 0, 1] : Space)] (τ j))) ∧
+    (¬ ∀ i j : Fin 4, k * dist (![(!₂[0, 0, 0] : Space), (!₂[1, 0, a] : Space), (!₂[0, 0, 3*a] : Space), (!₂[3/4, √3/4, 3*a/2] : Space)] i) (![(!₂[0, 0, 0] : Space), (!₂[1, 0, a] : Space), (!₂[0, 0, 3*a] : Space), (!₂[3/4, √3/4, 3*a/2] : Space)] j) =
+      dist (![(!₂[0, 0, 0] : Space), (!₂[1, 1, 1] : Space), (!₂[1, -1, 1] : Space), (!₂[1/2, 0, 1] : Space)] (τ i)) (![(!₂[0, 0, 0] : Space), (!₂[1, 1, 1] : Space), (!₂[1, -1, 1] : Space), (!₂[1/2, 0, 1] : Space)] (τ j))) := by
+  sorry
+
+/-- **`T₂` is unsymmetric** (Goldberg 1974, Table I and p. 349), in the form of lengths: the only order `τ` of the corners of `T₂` (lettering of `baumgartnerT2_table`) that keeps all six lengths is the identity. (A congruence of `T₂` with its mirror image would give a symmetry of `T₂` that reverses orientation, and a symmetry carries corners to corners keeping the lengths; so `T₂` is not congruent to its mirror image.) -/
+theorem baumgartnerT2_no_symmetry (τ : Equiv.Perm (Fin 4))
+    (h : ∀ i j : Fin 4, dist (![(!₂[1, 1, 1] : Space), (!₂[0, 0, 0] : Space), (!₂[0, 0, 2] : Space), (!₂[1/2, -1/2, 3/2] : Space)] (τ i)) (![(!₂[1, 1, 1] : Space), (!₂[0, 0, 0] : Space), (!₂[0, 0, 2] : Space), (!₂[1/2, -1/2, 3/2] : Space)] (τ j)) = dist (![(!₂[1, 1, 1] : Space), (!₂[0, 0, 0] : Space), (!₂[0, 0, 2] : Space), (!₂[1/2, -1/2, 3/2] : Space)] i) (![(!₂[1, 1, 1] : Space), (!₂[0, 0, 0] : Space), (!₂[0, 0, 2] : Space), (!₂[1/2, -1/2, 3/2] : Space)] j)) :
+    τ = 1 := by
+  sorry
+
+/-- **Goldberg's prism (1974, Section 3): the three tetrahedra `ABCD`, `BCDE`, `CDEF` are congruent.** With `E (1, 0, 4a)` and `F (1/2, √3/2, 5a)` the next two points of the prism, `BCDE` and `CDEF` have the six lengths of `ABCD` (`goldbergTetra1_table`: `b, c, 3a, b, c, b`) in the same vertex order; this gives the printed lengths `DE = EF = b`, `CE = DF = c` -/
+theorem goldberg_prism_tetrahedra (a : ℝ) (ha : 0 < a) :
+    ScaledLengths (1) (!₂[1, 0, a] : Space) (!₂[1/2, √3/2, 2*a] : Space) (!₂[0, 0, 3*a] : Space) (!₂[1, 0, 4*a] : Space) (√(1 + a ^ 2)) (√(1 + 4 * a ^ 2)) (3 * a) (√(1 + a ^ 2)) (√(1 + 4 * a ^ 2)) (√(1 + a ^ 2)) ∧
+      ScaledLengths (1) (!₂[1/2, √3/2, 2*a] : Space) (!₂[0, 0, 3*a] : Space) (!₂[1, 0, 4*a] : Space) (!₂[1/2, √3/2, 5*a] : Space) (√(1 + a ^ 2)) (√(1 + 4 * a ^ 2)) (3 * a) (√(1 + a ^ 2)) (√(1 + 4 * a ^ 2)) (√(1 + a ^ 2)) := by
+  sorry
+
+/-- **Goldberg's Table II, header: the first family at `α = π/3` is Sommerville's No. 1.** The member `a = √2/4` (`a² = 1/8`), scaled by `2√6/3`, with its corners in the order `A, B, D, C`, has the six lengths of the row of No. 1 in Table I (`sommerville1_table`) -/
+theorem goldbergTetra1_member_sommerville1  :
+    ScaledLengths (2 * √6 / 3) (!₂[0, 0, 0] : Space) (!₂[1, 0, √2/4] : Space) (!₂[0, 0, 3*√2/4] : Space) (!₂[1/2, √3/2, √2/2] : Space) (√3) (√3) (2) (2) (√3) (√3) := by
+  sorry
+
+/-- **Goldberg's Table II, header: the second family at `α = π/4` is Sommerville's No. 3.** The member `a = √2/2` (`a² = 1/2`), scaled by `2√6/3`, with its corners in the order `A, G, C, B`, has the six lengths of the row of No. 3 in Table I (`sommerville3_table`) -/
+theorem goldbergTetra2_member_sommerville3  :
+    ScaledLengths (2 * √6 / 3) (!₂[0, 0, 0] : Space) (!₂[0, 0, 3*√2/4] : Space) (!₂[1/2, √3/2, √2] : Space) (!₂[1, 0, √2/2] : Space) (√3) (2 * √2) (2) (√3) (√3) (2) := by
+  sorry
+
+/-- **Goldberg's Table II, header: the second family at `α = π/3` is Baumgartner's `T₂`.** The member `a = √2/4`, scaled by `2√6/3`, with its corners in the order `B, C, A, G`, has the six lengths of the row of `T₂` in Table I (`baumgartnerT2_table`) -/
+theorem goldbergTetra2_member_baumgartnerT2  :
+    ScaledLengths (2 * √6 / 3) (!₂[1, 0, √2/4] : Space) (!₂[1/2, √3/2, √2/2] : Space) (!₂[0, 0, 0] : Space) (!₂[0, 0, 3*√2/8] : Space) (√3) (√3) (√11 / 2) (2) (√11 / 2) (√3 / 2) := by
+  sorry
+
+/-- **Goldberg's Table II, header: the third family at `α = π/3` is Baumgartner's `T₂`.** The member `a = √2/4`, scaled by `2√6/3`, with its corners in the order `A, D, B, H`, has the six lengths of the row of `T₂` in Table I (`baumgartnerT2_table`) -/
+theorem goldbergTetra3_member_baumgartnerT2  :
+    ScaledLengths (2 * √6 / 3) (!₂[0, 0, 0] : Space) (!₂[0, 0, 3*√2/4] : Space) (!₂[1, 0, √2/4] : Space) (!₂[3/4, √3/4, 3*√2/8] : Space) (√3) (√3) (√11 / 2) (2) (√11 / 2) (√3 / 2) := by
+  sorry
+
+/-- **No. 2 is half of No. 1 and half of No. 3** (Goldberg 1974, Table I and p. 349). `M (0, 0, 1)` is the midpoint of the edge `PQ` of No. 1 (`P (0, 0, 0)`, `Q (0, 0, 2)`, `R (1, 1, 1)`, `S (1, -1, 1)`) and of the edge `RT` of No. 3 (`P, R, S, T (-1, -1, 1)`). The halves `PMRS` and `QMRS` of No. 1 and the halves `PMRS` and `PMTS` of No. 3 have the same six lengths in the same vertex order; `PMRS` is `sommerville2` -/
+theorem sommerville2_halves  :
+    ScaledLengths (1) (!₂[0, 0, 0] : Space) (!₂[0, 0, 1] : Space) (!₂[1, 1, 1] : Space) (!₂[1, -1, 1] : Space) (1) (√3) (√3) (√2) (√2) (2) ∧
+      ScaledLengths (1) (!₂[0, 0, 2] : Space) (!₂[0, 0, 1] : Space) (!₂[1, 1, 1] : Space) (!₂[1, -1, 1] : Space) (1) (√3) (√3) (√2) (√2) (2) ∧
+      ScaledLengths (1) (!₂[0, 0, 0] : Space) (!₂[0, 0, 1] : Space) (!₂[-1, -1, 1] : Space) (!₂[1, -1, 1] : Space) (1) (√3) (√3) (√2) (√2) (2) := by
+  sorry
+
+/-- **No. 4 is a quarter of No. 1: the four parts about the centre are congruent** (Goldberg 1974, p. 349). `Z (1/2, 0, 1)` is at the distance `√5/2` from the four corners of No. 1; the four tetrahedra on `Z` and the faces `PRS`, `QRS`, `RPQ`, `SPQ` have the same six lengths in the same vertex order; `ZPRS` is `sommerville4` -/
+theorem sommerville4_quarters  :
+    ScaledLengths (1) (!₂[1/2, 0, 1] : Space) (!₂[0, 0, 0] : Space) (!₂[1, 1, 1] : Space) (!₂[1, -1, 1] : Space) (√5 / 2) (√5 / 2) (√5 / 2) (√3) (√3) (2) ∧
+      ScaledLengths (1) (!₂[1/2, 0, 1] : Space) (!₂[0, 0, 2] : Space) (!₂[1, 1, 1] : Space) (!₂[1, -1, 1] : Space) (√5 / 2) (√5 / 2) (√5 / 2) (√3) (√3) (2) ∧
+      ScaledLengths (1) (!₂[1/2, 0, 1] : Space) (!₂[1, 1, 1] : Space) (!₂[0, 0, 0] : Space) (!₂[0, 0, 2] : Space) (√5 / 2) (√5 / 2) (√5 / 2) (√3) (√3) (2) ∧
+      ScaledLengths (1) (!₂[1/2, 0, 1] : Space) (!₂[1, -1, 1] : Space) (!₂[0, 0, 0] : Space) (!₂[0, 0, 2] : Space) (√5 / 2) (√5 / 2) (√5 / 2) (√3) (√3) (2) := by
+  sorry
+
+/-- **`T₂` is half of No. 1** (Goldberg 1974, Table I and p. 349). `N (1/2, -1/2, 3/2)` is the midpoint of the edge `QS` of No. 1; the halves `PRNQ` (`baumgartnerT2`) and `RPNS` have the same six lengths in the same vertex order (the half-turn about the line through `N` and the midpoint of `PR` exchanges them) -/
+theorem baumgartnerT2_halves  :
+    ScaledLengths (1) (!₂[0, 0, 0] : Space) (!₂[1, 1, 1] : Space) (!₂[1/2, -1/2, 3/2] : Space) (!₂[0, 0, 2] : Space) (√3) (√11 / 2) (2) (√11 / 2) (√3) (√3 / 2) ∧
+      ScaledLengths (1) (!₂[1, 1, 1] : Space) (!₂[0, 0, 0] : Space) (!₂[1/2, -1/2, 3/2] : Space) (!₂[1, -1, 1] : Space) (√3) (√11 / 2) (2) (√11 / 2) (√3) (√3 / 2) := by
+  sorry
+
+/-- **Hill's `BCDH` (1895, p. 50) and its type.** `O` is the midpoint of Hill's `AD` and `H` the reflection of Hill's `C` in `O` (in Goldberg's coordinates `H (1/2, √3/2, -a)`). Hill's printed lengths `BH = BC = 2`, `BD = DC = √(r² + 1)`, `HC = 2√(4 - r²)`, `HD = √(9 - 3r²)` hold (first part, in the order `BH, BC, BD, HC, HD, CD`, scale `2r/√3` as in `hill_first_type`); and `BCDH` is a tetrahedron of the second type with the parameter `R`, `R²(4 - r²) = r²`: with the scale `2R/√3` its corners `B, H, C, D` have the lengths of `B, A, D, J` of `hill_second_type` at `R` (second part) -/
+theorem hill_BCDH (a r R : ℝ) (ha : 0 < a) (hr : 0 < r) (hR : 0 < R) (hrel : 4 * r ^ 2 * a ^ 2 = 3 - r ^ 2) (hRr : R ^ 2 * (4 - r ^ 2) = r ^ 2) :
+    ScaledLengths (2 * r / √3) (!₂[1, 0, a] : Space) (!₂[1/2, √3/2, -a] : Space) (!₂[0, 0, 3*a] : Space) (!₂[1/2, √3/2, 2*a] : Space) (2) (2) (√(r ^ 2 + 1)) (2 * √(4 - r ^ 2)) (√(9 - 3 * r ^ 2)) (√(r ^ 2 + 1)) ∧
+      ScaledLengths (2 * R / √3) (!₂[1, 0, a] : Space) (!₂[1/2, √3/2, -a] : Space) (!₂[0, 0, 3*a] : Space) (!₂[1/2, √3/2, 2*a] : Space) (√(R ^ 2 + 1)) (√(R ^ 2 + 1)) (√(5 * R ^ 2 + 1) / 2) (2) (√(9 - 3 * R ^ 2) / 2) (√(5 * R ^ 2 + 1) / 2) := by
+  sorry
+
+/-- **Hill's `APOC` (1895, p. 53).** `P` is the midpoint of Hill's `BC` and `O` the midpoint of his `AD` (in Goldberg's coordinates `P (1/2, 0, 2a)`, `O (1/4, √3/4, a)`; Hill's `C` is Goldberg's `D`). Hill's printed lengths `PA = OC = √(4 - r²)`, `PO = AO = PC = 1`, `AC = √(9 - 3r²)` (in the order `AP, AO, AC, PO, PC, OC`) and `PD = OB = r`, scale `2r/√3` -/
+theorem hill_APOC (a r : ℝ) (ha : 0 < a) (hr : 0 < r) (hrel : 4 * r ^ 2 * a ^ 2 = 3 - r ^ 2) :
+    ScaledLengths (2 * r / √3) (!₂[0, 0, 0] : Space) (!₂[1/2, 0, 2*a] : Space) (!₂[1/4, √3/4, a] : Space) (!₂[0, 0, 3*a] : Space) (√(4 - r ^ 2)) (1) (√(9 - 3 * r ^ 2)) (1) (1) (√(4 - r ^ 2)) ∧
+      2 * r / √3 * dist (!₂[1/2, 0, 2*a] : Space) (!₂[1/2, √3/2, 2*a] : Space) = r ∧
+      2 * r / √3 * dist (!₂[1/4, √3/4, a] : Space) (!₂[1, 0, a] : Space) = r := by
+  sorry
+
+/-- **Hill's Art. 9 (A): the halves `ABEO` and `DBEO` of `ABOD`, and `ABEO` is of the first type with `r² = 1`.** Hill's tetrahedron at `r² = 2` is placed as in `hill_sommerville1` (`A (0, 0, 0)`, `B (1, 1, 1)`, `C (1, -1, 1)`, `D (0, 0, 2)`); `O (1, 0, 1)` is the midpoint of `BC` and `E (0, 0, 1)` the midpoint of `AD`. Hill's printed lengths `AB = √3`, `AE = OE = BO = 1`, `AO = BE = √2` (first part); `DBEO` has the same six lengths with `B, E, O` fixed, so the two halves are mirror images in the plane `BEO` (second part); scaled by `√2`, `A, E, B, O` have the lengths `√2, √6, 2, 2, √2, √2` of `A, B, C, D` of the first type at `r = 1` (third part) -/
+theorem hill_ABEO  :
+    ScaledLengths (1) (!₂[0, 0, 0] : Space) (!₂[1, 1, 1] : Space) (!₂[0, 0, 1] : Space) (!₂[1, 0, 1] : Space) (√3) (1) (√2) (√2) (1) (1) ∧
+      ScaledLengths (1) (!₂[0, 0, 2] : Space) (!₂[1, 1, 1] : Space) (!₂[0, 0, 1] : Space) (!₂[1, 0, 1] : Space) (√3) (1) (√2) (√2) (1) (1) ∧
+      ScaledLengths (√2) (!₂[0, 0, 0] : Space) (!₂[0, 0, 1] : Space) (!₂[1, 1, 1] : Space) (!₂[1, 0, 1] : Space) (√2) (√6) (2) (2) (√2) (√2) := by
+  sorry
+
+/-- **Hill's Art. 9 (B): `M` is equidistant from `A, B, C, D`; the halves `MPDB` and `MPAB` of `MABD`; `MPDB` is of the third type with `r² = 1`.** Placement as in `hill_ABEO`; `M (1/2, 0, 1)`, and `P (0, 0, 1)` is the midpoint of `AD`. `MA = MB = MC = MD = √5/2` (first four parts); Hill's printed lengths `MP = 1/2`, `MD = MB = √5/2`, `PD = 1`, `PB = √2`, `DB = √3` (fifth part); `MPAB` has the same six lengths with `M, P, B` fixed, so the two halves are mirror images in the plane `MPB` (sixth part); scaled by `√2`, `D, B, M, P` have the lengths `√6, √10/2, √2, √10/2, 2, √2/2` of `A, C, K, B` of the third type at `r = 1` (last part) -/
+theorem hill_MPDB  :
+    1 * dist (!₂[1/2, 0, 1] : Space) (!₂[0, 0, 0] : Space) = √5 / 2 ∧
+      1 * dist (!₂[1/2, 0, 1] : Space) (!₂[1, 1, 1] : Space) = √5 / 2 ∧
+      1 * dist (!₂[1/2, 0, 1] : Space) (!₂[1, -1, 1] : Space) = √5 / 2 ∧
+      1 * dist (!₂[1/2, 0, 1] : Space) (!₂[0, 0, 2] : Space) = √5 / 2 ∧
+      ScaledLengths (1) (!₂[1/2, 0, 1] : Space) (!₂[0, 0, 1] : Space) (!₂[0, 0, 2] : Space) (!₂[1, 1, 1] : Space) (1 / 2) (√5 / 2) (√5 / 2) (1) (√2) (√3) ∧
+      ScaledLengths (1) (!₂[1/2, 0, 1] : Space) (!₂[0, 0, 1] : Space) (!₂[0, 0, 0] : Space) (!₂[1, 1, 1] : Space) (1 / 2) (√5 / 2) (√5 / 2) (1) (√2) (√3) ∧
+      ScaledLengths (√2) (!₂[0, 0, 2] : Space) (!₂[1, 1, 1] : Space) (!₂[1/2, 0, 1] : Space) (!₂[0, 0, 1] : Space) (√6) (√10 / 2) (√2) (√10 / 2) (2) (√2 / 2) := by
+  sorry
+
+/-- **Hill's Art. 9 (B), p. 52: the radius of the circle through `A, B, D` is `3√2/4`.** The point `X (1/4, 1/4, 1)` is at the distance `3√2/4` from `A (0, 0, 0)`, `B (1, 1, 1)` and `D (0, 0, 2)` and lies in their plane (`X = B/4 + 3D/8`, `A` the origin) -/
+theorem hill_circle_ABD  :
+    1 * dist (!₂[1/4, 1/4, 1] : Space) (!₂[0, 0, 0] : Space) = 3 * √2 / 4 ∧
+      1 * dist (!₂[1/4, 1/4, 1] : Space) (!₂[1, 1, 1] : Space) = 3 * √2 / 4 ∧
+      1 * dist (!₂[1/4, 1/4, 1] : Space) (!₂[0, 0, 2] : Space) = 3 * √2 / 4 ∧
+      (!₂[1/4, 1/4, 1] : Space) = (1 / 4 : ℝ) • (!₂[1, 1, 1] : Space) + (3 / 8 : ℝ) • (!₂[0, 0, 2] : Space) := by
+  sorry
+
+/-- **Goldberg's Table II: the first family is 1/3 of the triangular prism, the second and the third are 1/2 of the first.** The prism over the triangle of edge `1` (area `√3/4`) cut off at the heights of `A, B, C` and `D, E, F` has the volume `(√3/4) · 3a`; the volumes are `√3 a/4`, `√3 a/8`, `√3 a/8` (Lebesgue measure) -/
+theorem goldbergFamilies_volume (a : ℝ) (ha : 0 < a) :
+    MeasureTheory.volume (goldbergTetra1 a) = ENNReal.ofReal (√3 * a / 4) ∧
+      MeasureTheory.volume (goldbergTetra2 a) = ENNReal.ofReal (√3 * a / 8) ∧
+      MeasureTheory.volume (goldbergTetra3 a) = ENNReal.ofReal (√3 * a / 8) := by
+  sorry
+
+/-- **Goldberg's Table I, the fractions** (No. 2 = 1/2 of No. 1 = 1/2 of No. 3, No. 3 = 1/12 of the cube, No. 4 = 1/4 of No. 1, `T₂` = 1/2 of No. 1): the volumes of No. 1 to No. 4 and `T₂` are `2/3`, `1/3`, `2/3`, `1/6`, `1/3` (Lebesgue measure; the cube `[-1, 1]³` of No. 3 has the volume `8`) -/
+theorem tableI_volume  :
+    MeasureTheory.volume sommerville1 = ENNReal.ofReal (2 / 3) ∧
+      MeasureTheory.volume sommerville2 = ENNReal.ofReal (1 / 3) ∧
+      MeasureTheory.volume sommerville3 = ENNReal.ofReal (2 / 3) ∧
+      MeasureTheory.volume sommerville4 = ENNReal.ofReal (1 / 6) ∧
+      MeasureTheory.volume baumgartnerT2 = ENNReal.ofReal (1 / 3) := by
+  sorry
+
+/-- **Hill's volume of the first type, `(1/3) r² √(3 - r²)`** (1895, p. 47; Hill's unit `a = 1`). For `0 < r² < 3` the tetrahedron with the corners `A (0, 0, 0)`, `B (2r/√3, 0, s/√3)`, `C (0, 0, √3 s)`, `D (r/√3, r, 2s/√3)`, `s = √(3 - r²)` (Goldberg's member `a = s/2r` of the first family, scaled by `2r/√3`), has Hill's six lengths `AB = BD = DC = √(r² + 1)`, `AC = √(9 - 3r²)`, `AD = BC = 2` (first part), and its volume (Lebesgue measure) is `r² √(3 - r²)/3` (second part) -/
+theorem hill_first_type_volume (r : ℝ) (hr : 0 < r) (hr3 : r ^ 2 < 3) :
+    ScaledLengths (1) (!₂[0, 0, 0] : Space) (!₂[2*r*√3/3, 0, √3*√(3 - r ^ 2)/3] : Space) (!₂[0, 0, √3*√(3 - r ^ 2)] : Space) (!₂[r*√3/3, r, 2*√3*√(3 - r ^ 2)/3] : Space) (√(r ^ 2 + 1)) (√(9 - 3 * r ^ 2)) (2) (2) (√(r ^ 2 + 1)) (√(r ^ 2 + 1)) ∧
+      MeasureTheory.volume (convexHull ℝ {(!₂[0, 0, 0] : Space), (!₂[2*r*√3/3, 0, √3*√(3 - r ^ 2)/3] : Space), (!₂[0, 0, √3*√(3 - r ^ 2)] : Space), (!₂[r*√3/3, r, 2*√3*√(3 - r ^ 2)/3] : Space)}) = ENNReal.ofReal (r ^ 2 * √(3 - r ^ 2) / 3) := by
+  sorry
+
+
+/-! ## The Dehn invariants
+
+`dehnInvariant P` is defined from the set `P` alone (no list of edges is given): the sum over the angle classes `θ`
+in `ℝ / ℚπ` of (the length of the set of edge points of `P` with class `θ`) `⊗ θ`. It vanishes for every member of
+the three families and for the five tetrahedra of Table I. -/
+
+/-- **the Dehn invariant of every member of the first family is zero** -/
+theorem goldbergTetra1_dehnInvariant (a : ℝ) (ha : 0 < a) : dehnInvariant (goldbergTetra1 a) = 0 := by
+  sorry
+
+/-- **the Dehn invariant of every member of the second family is zero** -/
+theorem goldbergTetra2_dehnInvariant (a : ℝ) (ha : 0 < a) : dehnInvariant (goldbergTetra2 a) = 0 := by
+  sorry
+
+/-- **the Dehn invariant of every member of the third family is zero** -/
+theorem goldbergTetra3_dehnInvariant (a : ℝ) (ha : 0 < a) : dehnInvariant (goldbergTetra3 a) = 0 := by
+  sorry
+
+/-- **the Dehn invariant of Sommerville's No. 1 is zero** -/
+theorem sommerville1_dehnInvariant : dehnInvariant sommerville1 = 0 := by
+  sorry
+
+/-- **the Dehn invariant of Sommerville's No. 2 is zero** -/
+theorem sommerville2_dehnInvariant : dehnInvariant sommerville2 = 0 := by
+  sorry
+
+/-- **the Dehn invariant of Sommerville's No. 3 is zero** -/
+theorem sommerville3_dehnInvariant : dehnInvariant sommerville3 = 0 := by
+  sorry
+
+/-- **the Dehn invariant of Sommerville's No. 4 is zero** -/
+theorem sommerville4_dehnInvariant : dehnInvariant sommerville4 = 0 := by
+  sorry
+
+/-- **the Dehn invariant of Baumgartner's `T₂` is zero** -/
+theorem baumgartnerT2_dehnInvariant : dehnInvariant baumgartnerT2 = 0 := by
   sorry
 
 end GoldbergRevisited

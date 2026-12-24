@@ -7,11 +7,14 @@ tetrahedral space-fillers", J. Combin. Theory A 16 (1974) 348–354; Hill's thre
 tetrahedra (1923) and Baumgartner's `T₂` fill space; every length and angle of Goldberg's two tables is proved as a cell of the exact solid (as printed, except the
 angles of `T₂` at `AD` and `BD`, which the print exchanges), and the wrong printed values are proved to fail; Hill's three types are Goldberg's three
 families and Hill's `MABD` is Sommerville's No. 4; two exchanged values of Edmonds (2007) are decided; the Dehn
-invariants of every family member and of the five tetrahedra of Goldberg's Table I are zero.
+invariants of every family member and of the five tetrahedra of Goldberg's Table I are zero. The other printed values
+are compared theorems too, and all hold as printed: Hill's dihedral angles, his `cos CAD`, his footnote formula, his
+volume and his special figures; Sommerville's solid angles and prism relations; Edmonds's Proposition 5.1; Goldberg's
+prism tetrahedra, special members, halves, quarters and volumes; No. 2 and No. 4 in no family; `T₂` unsymmetric.
 Lean `v4.35.0-rc2`, Mathlib `v4.35.0-rc2`. No `sorry` outside `Challenge.lean`, no `native_decide`; axioms
 `propext`, `Classical.choice`, `Quot.sound` only.
 
-## Compared statements (`Challenge.lean`, `Solution.lean`, `comparator.json`: 37 theorems)
+## Compared statements (`Challenge.lean`, `Solution.lean`, `comparator.json`: 74 theorems, 29 definitions)
 
 * `goldbergTetra1_fillsSpace`, `goldbergTetra2_fillsSpace`, `goldbergTetra3_fillsSpace` (every `a > 0`).
 * `sommerville1_fillsSpace` to `sommerville4_fillsSpace`, `baumgartnerT2_fillsSpace`.
@@ -30,6 +33,63 @@ Lean `v4.35.0-rc2`, Mathlib `v4.35.0-rc2`. No `sorry` outside `Challenge.lean`, 
   `hill_sommerville1`, `hill_ABOD_sommerville2`, `hill_MABD_sommerville4` (Art. 9).
 * Edmonds 2007, case (xi): `edmonds_three_halves`, `edmonds_two_thirds` (at `p = √(3/2)` the equation
   `2∠AB + 3∠BC = 2π` holds and `2∠CA + 3∠AD = 2π` fails; at `p = √(2/3)` the reverse).
+* Hill's printed angles and volume: `hill_first_type_angles`, `hill_second_type_angles`, `hill_third_type_angles`
+  (`DihedralRow`: the six dihedral angles in the order `AB, AC, AD, BC, BD, CD`, as printed in Arts. 4, 6, 7, for every
+  `r, a > 0` with `4r²a² = 3 - r²`); `hill_cos_CAD`; `hill_footnote_formula` (his formula for the cosine of a dihedral
+  angle from the six lengths and two face areas, for every tetrahedron with non-degenerate faces; `triArea`);
+  `hill_first_type_volume` (`r²√(3 - r²)/3` in Hill's unit, `0 < r² < 3`, Lebesgue measure); `hill_BCDH` (his six
+  lengths, and `BCDH` is of the second type with `R²(4 - r²) = r²`); `hill_APOC`; `hill_ABEO`, `hill_MPDB`,
+  `hill_circle_ABD` (Art. 9: the halves, their types at `r² = 1`, `M` equidistant, the radius `3√2/4`).
+* Sommerville 1923: `sommerville1_solidAngles`, `sommerville2_solidAngles` (`1/24` four times; `1/48, 1/24, 1/8, 1/48`
+  of `4π`, as the spherical excess `cornerExcess`); `sommerville2_rightAngles`; `sommerville_prism_relations`. His
+  angles of Figs. 7–10 and of p. 57 are the cells of `sommerville1_table` to `sommerville4_table`.
+* Edmonds 2007, Proposition 5.1: `edmonds_prop_5_1` (the six cosines, for every tetrahedron with `AB = BC = CD = p`,
+  `CA = AD = DB = q`, `q < 2p`, `p < 2q`).
+* Goldberg 1974, the other printed statements: `goldberg_prism_tetrahedra` (`ABCD`, `BCDE`, `CDEF` have the same six
+  lengths); `goldbergTetra1_member_sommerville1`, `goldbergTetra2_member_sommerville3`,
+  `goldbergTetra2_member_baumgartnerT2`, `goldbergTetra3_member_baumgartnerT2` (the special members of Table II);
+  `sommerville2_halves`, `sommerville4_quarters`, `baumgartnerT2_halves`; `goldbergFamilies_volume` (`√3a/4`, `√3a/8`,
+  `√3a/8`: 1/3 of the prism, and 1/2 of that); `tableI_volume` (`2/3, 1/3, 2/3, 1/6, 1/3`);
+  `sommerville2_in_no_family`, `sommerville4_in_no_family`, `baumgartnerT2_no_symmetry` (in the form of lengths, for
+  every order of the corners).
+* The Dehn invariants (`dehnInvariant P`, defined from the set `P` alone): `goldbergTetra1_dehnInvariant`,
+  `goldbergTetra2_dehnInvariant`, `goldbergTetra3_dehnInvariant` (every `a > 0`), `sommerville1_dehnInvariant` to
+  `sommerville4_dehnInvariant`, `baumgartnerT2_dehnInvariant`.
+
+## The identifications and their certificates
+
+Two tetrahedra given by corners in a vertex order are identified by their six lengths (`ScaledLengths k A B C D …`:
+`k` times the six lengths, order `AB, AC, AD, BC, BD, CD`). Each certificate is: the parameter of the member, the
+factor `k`, the order of the corners, and for each of the six lengths `l` the identity `k² · |PQ|² = l²` between the
+exact squared distance of the coordinates and the square of the printed value, closed by `linear_combination` with
+cofactors of `√n² - n` (and of Hill's relation) computed in exact arithmetic by the generating script.
+
+* Hill's types and Goldberg's families (`hill_first_type`, `hill_second_type`, `hill_third_type`): member `a` with
+  `4r²a² = 3 - r²`, `k = 2r/√3`, Hill's `A, B, C, D` = Goldberg's `A, B, D, C`; `BDJA` = `B, C, G, A`; `ACKB` =
+  `A, D, H, B`. The dihedral angles (`hill_…_type_angles`) are the cells of Goldberg's Table II at these corners,
+  converted: `cos α = √(3 - r²)/2`, `cos(π - 2α) = (r² - 1)/2`, and the like for `β`, `γ` (`TetraValues.lean`).
+* The special members: first family, `a² = 1/8`, `k = 2√6/3`, order `A, B, D, C` = No. 1; second family, `a² = 1/2`,
+  order `A, G, C, B` = No. 3; second family, `a² = 1/8`, order `B, C, A, G` = `T₂`; third family, `a² = 1/8`, order
+  `A, D, B, H` = `T₂` (all `k = 2√6/3`).
+* Hill's Art. 9: the `r² = 2` tetrahedron on the corners of No. 1 (`hill_sommerville1`); `ABOD` = No. 2; `MABD` =
+  No. 4; `ABEO`, scaled by `√2`, in the order `A, E, B, O` = the first type at `r = 1`; `MPDB`, scaled by `√2`, in
+  the order `D, B, M, P` = the third type at `r = 1`; `BCDH`, in the order `B, H, C, D` with `k = 2R/√3`, = the second
+  type at `R`, `R²(4 - r²) = r²` (the script derives `16R²a² = 3 - R²`).
+* Halves and quarters: the parts have the same six lengths in the same vertex order (`k = 1`).
+* Not a member (`sommerville2_in_no_family`, `sommerville4_in_no_family`): the six squared lengths of a member, times
+  `k²`, are linear in `k²` and `k²a²`, so they satisfy four linear relations and one inequality free of `a` and `k`
+  (`rel1`, `rel2`, `rel3` in `TetraSym.lean`; first family: `AB² = BC² = CD²`, `AC² = BD²`, `3(AC² - AB²) = AD²`,
+  `AD² ≤ 9AB²`). The integers `4 · length²` of No. 2 (`12, 8, 16, 4, 12, 8`) and of No. 4 (`12, 12, 5, 16, 5, 5`)
+  satisfy them in none of the 24 orders of the corners (`decide`, kernel evaluation). In the same way the only order
+  of the corners of `T₂` (`12, 12, 11, 16, 11, 3`) that keeps the six lengths is the identity
+  (`baumgartnerT2_no_symmetry`).
+* Volumes: `volume_tet` (`TetVolume.lean`): the convex hull of `a, b, c, d` has Lebesgue measure
+  `|det(b - a, c - b, d - c)|/6`, exactly (the six orthoschemes of the unit cube, one for each order of the
+  coordinates, cover it and meet in null sets, so each has measure `1/6`; an affine map multiplies by `|det|`). Each
+  volume statement is this with the determinant computed by the script.
+* Solid angles: `cornerExcess A B C D` is the sum of the three dihedral angles at the edges through `A`, minus `π`;
+  the values follow from the table cells. That the spherical excess is the solid angle (Girard's theorem) is not
+  formalised.
 
 ## The modules
 
@@ -49,15 +109,24 @@ Lean `v4.35.0-rc2`, Mathlib `v4.35.0-rc2`. No `sorry` outside `Challenge.lean`, 
   (each copy of No. 1 cut from its centre into the four cones over its faces); `T₂`, twelve (each copy of No. 1 and its
   half-turn about the axis through `(1/2, 1/2, 1/2)` and `(1/2, -1/2, 3/2)`).
 * `TetraAngles.lean`: every dihedral angle of No. 4 and `T₂`, exactly.
-* `TetraDehn.lean` (library, not compared): `sommerville1_dehnSet` … `baumgartnerT2_dehnSet`, with the Dehn invariant
+* `TetraDehn.lean`: `sommerville1_dehnSet` … `baumgartnerT2_dehnSet`, with the Dehn invariant
   of the `DehnCanon` library (copied word for word from DICTO's entry dehn-canon-lean, PALOMAR-2026-11-20-000003); proof bodies generated by `scripts/emit_dehn.py`.
-* `TetraFamDehn.lean` (library, not compared): `goldbergTetra1_dehnSet`, `goldbergTetra2_dehnSet`,
+* `TetraFamDehn.lean`: `goldbergTetra1_dehnSet`, `goldbergTetra2_dehnSet`,
   `goldbergTetra3_dehnSet`: the Dehn invariant of every member of the three families is zero (the angle relations
   `2α + (π − 2α) = π` and their analogues, proved for every `a > 0`); proof bodies generated by
   `scripts/emit_fam_dehn.py` (exact cofactors of `s² − 3` and `a · ai − 1`).
 * `TetraTable.lean`: the table cells, sums, Hill and Edmonds statements; helpers `cos_dihedral_of` (the cosine of a
   dihedral angle from the six inner products of the edge vectors at one corner), `dist_eq_of`, `smul_dist_eq_of`;
   cell proofs generated by `scripts/emit_table.py` (exact values and `linear_combination` cofactors from sympy).
+* `TetraDehnInv.lean`: `dehnInvariant_eq` (`dehnInvariant P`, the definition of the statement file, equals
+  `DehnCanon.Library.dehnSet P` by unfolding) and the eight Dehn theorems for `dehnInvariant`.
+* `TetVolume.lean`: `volume_T0_eq` (the orthoscheme has volume exactly `1/6`) and `volume_tet`.
+* `TetraValues.lean`: Hill's angles, `cos CAD` and footnote formula (`cos_dihedral_gram`: the cosine of a dihedral
+  angle from inner products; `inner_of_dist`: inner products from lengths), Edmonds's Proposition 5.1
+  (`edmonds_formulas`), the solid angles (`cornerExcess_of_row`), `dihedral_swap`, `dihedral_rev`.
+* `TetraParts.lean`: the lengths of the prism, the special members, the parts, Hill's figures, and the volumes;
+  generated by `scripts/emit_values.py` (the module header followed by the generated theorems).
+* `TetraSym.lean`: No. 2 and No. 4 in no family, `T₂` without symmetry (see above).
 * `TetraControls.lean`: negative controls (a moved copy fails the separation check; doubled lattices fail the volume
   check).
 * `checks/Axioms.lean`: `#print axioms` for every theorem above.
@@ -67,13 +136,19 @@ Lean `v4.35.0-rc2`, Mathlib `v4.35.0-rc2`. No `sorry` outside `Challenge.lean`, 
 * `GoldbergRevisited/Statement.lean`: `IsConvexBody P` (compact, convex, non-empty interior); `IsTiling P g` (for
   `g : ι → Space ≃ᵃⁱ[ℝ] Space`: `P` is a convex body, `ι` is countable, the copies `g i '' P` cover space, have
   pairwise disjoint interiors, and are locally finite: every bounded set meets only finitely many copies);
-  `FillsSpace P` (some such family exists); `intShift`, and the piece `cubePyramid`. 
+  `FillsSpace P` (some such family exists); `intShift`, and the piece `cubePyramid`; the pieces, `dihedral`,
+  `TetraRow`, `ScaledLengths`, `DihedralRow`, `triArea`, `cornerExcess`; and the Dehn invariant: `piRationals`
+  (`ℚπ`), `AngleClass` (`ℝ/ℚπ`), `DehnValue` (`ℝ ⊗ ℝ/ℚπ`), `stayCone` (the directions that stay in the set near a
+  point), `coneLine`, `wedgePart`, `wedgeSize`, `coneClass`, `edgeClass` (the angle class of the set at a point: zero
+  unless the point is on an edge) and `dehnInvariant` (the sum over the classes `θ` of the length of the set of points
+  of class `θ`, `⊗ θ`).
 * `GoldbergRevisited/Basic.lean`: rational vectors (`Q3`, `toSp`), the functional `lin n`, separation of convex
   hulls (`hull_sub_le`, `hull_sub_lt`, `volume_hull_inter_of_le`), the linear map with given columns (`colMap`,
   `det_colMap`, `volume_colMap_image`), planes are null.
 * `GoldbergRevisited/Volume.lean`: `volume_T0` (the orthoscheme `0 ≤ z₂ ≤ z₁ ≤ z₀ ≤ 1` has volume ≥ 1/6: six
   permuted copies cover the unit cube) and `volume_tet_ge` (the convex hull of `a, b, c, d` has volume
-  ≥ `|det(b − a, c − b, d − c)| / 6`). Only lower bounds are needed.
+  ≥ `|det(b − a, c − b, d − c)| / 6`). The tiling certificates need only lower bounds; the equalities are in
+  `TetVolume.lean`.
 * `GoldbergRevisited/Cert.lean`: rational rigid motions `Mot` (`v ↦ A v + t`, `A` orthogonal, checked) as isometries
   of space; hulls of rational point lists; soundness of the separation check (`sepAny_sound`) and of the tetrahedron
   volumes (`volume_tetL_ge`).
