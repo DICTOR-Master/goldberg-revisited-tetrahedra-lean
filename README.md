@@ -5,7 +5,7 @@ DICTO · Goldberg Revisited (including Hill); the Tetrahedra · with Claude (Ant
 Every member of each of Goldberg's three families of tetrahedra (M. Goldberg, "Three infinite families of
 tetrahedral space-fillers", J. Combin. Theory A 16 (1974) 348–354; Hill's three types of 1895), Sommerville's four
 tetrahedra (1923) and Baumgartner's `T₂` fill space; every length and angle of Goldberg's two tables is proved as a cell of the exact solid (as printed, except the
-angles of `T₂` at `AD` and `BD`, which the print exchanges), and the wrong printed values are proved to fail; Hill's three types are Goldberg's three
+angles of `T₂` at `AD` and `BD`, which the print exchanges for `φ > 0`; the cell defining `φ` was not read, see CLAIMS.md), and the wrong printed values are proved to fail; Hill's three types are Goldberg's three
 families and Hill's `MABD` is Sommerville's No. 4; two exchanged values of Edmonds (2007) are decided; the Dehn
 invariants of every family member and of the five tetrahedra of Goldberg's Table I are zero. The other printed values
 are compared theorems too, and all hold as printed: Hill's dihedral angles, his `cos CAD`, his footnote formula, his
@@ -18,7 +18,7 @@ Goldberg's screw is a direct isometry.
 Lean `v4.35.0-rc2`, Mathlib `v4.35.0-rc2`. No `sorry` outside `Challenge.lean`, no `native_decide`; axioms
 `propext`, `Classical.choice`, `Quot.sound` only.
 
-## Compared statements (`Challenge.lean`, `Solution.lean`, `comparator.json`: 91 theorems, 33 definitions)
+## Compared statements (`Challenge.lean`, `Solution.lean`, `comparator.json`: 91 theorems, 33 definitions and 3 abbreviations)
 
 * `goldbergTetra1_fillsSpace`, `goldbergTetra2_fillsSpace`, `goldbergTetra3_fillsSpace` (every `a > 0`).
 * `sommerville1_fillsSpace` to `sommerville4_fillsSpace`, `baumgartnerT2_fillsSpace`.
@@ -169,7 +169,7 @@ cofactors of `√n² - n` (and of Hill's relation) computed in exact arithmetic 
 * `GoldbergRevisited/Statement.lean`: `IsConvexBody P` (compact, convex, non-empty interior); `IsTiling P g` (for
   `g : ι → Space ≃ᵃⁱ[ℝ] Space`: `P` is a convex body, `ι` is countable, the copies `g i '' P` cover space, have
   pairwise disjoint interiors, and are locally finite: every bounded set meets only finitely many copies);
-  `FillsSpace P` (some such family exists); `intShift`, and the piece `cubePyramid`; the pieces, `dihedral`,
+  `FillsSpace P` (some such family exists); `intShift` and the piece `cubePyramid` (both from the statement file of Part I; used by no compared statement here); the pieces, `dihedral`,
   `TetraRow`, `ScaledLengths`, `DihedralRow`, `triArea`, `cornerExcess`, `scaleSet`, `CongruentSets`, `isoDet`,
   `edgeDet`; and the Dehn invariant: `piRationals`
   (`ℚπ`), `AngleClass` (`ℝ/ℚπ`), `DehnValue` (`ℝ ⊗ ℝ/ℚπ`), `stayCone` (the directions that stay in the set near a

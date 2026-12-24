@@ -33,7 +33,7 @@ of the third family). `dihedral p q r s` is the dihedral angle of the tetrahedro
 Goldberg's Table I prints. In Baumgartner's `T₂` (corners `P (0, 0, 0)`, `R (1, 1, 1)`, `N (1/2, -1/2, 3/2)`,
 `Q (0, 0, 2)`; Goldberg's letters `A = R`, `B = P`, `C = Q`, `D = N`) the angle at `AD = RN` is obtuse, with
 cosine `-√3/6`, and the angle at `BD = PN` is acute, with cosine `√3/6`; Table I prints `AD = 90° - φ` and
-`BD = 90° + φ` with `φ > 0`. The six angles of `T₂` sum to `7π/3`; `T₂` is the member `α = π/3` (`a² = 1/8`, scale `2√6/3`) of Goldberg's third family, where his Table II prints the sum
+`BD = 90° + φ`: exchanged for `φ > 0` (the cell that defines `φ` is cut off in the copy read; `sin φ = √3/6` is the value of Table II at `α = π/3`). The six angles of `T₂` sum to `7π/3`; `T₂` is the member `α = π/3` (`a² = 1/8`, scale `2√6/3`) of Goldberg's third family, where his Table II prints the sum
 `7π/3 - α = 2π` and `goldbergTetra3_dihedralSum` gives `8π/3 - α = 7π/3`; that `T₂` is this member is read from the
 lengths of `goldbergTetra3_table` and `baumgartnerT2_table`, and is the compared statement
 `goldbergTetra3_member_baumgartnerT2`.
@@ -165,7 +165,7 @@ noncomputable def triArea (p q r : Space) : ℝ :=
   √(inner ℝ (q - p) (q - p) * inner ℝ (r - p) (r - p) - inner ℝ (q - p) (r - p) ^ 2) / 2
 
 /-- **the spherical excess of the corner `A` of the tetrahedron `A B C D`**: the sum of the dihedral angles at the
-three edges through `A`, minus `π`. By Girard's theorem this is the solid angle of the corner (the area that the
+three edges through `A`, minus `π`. By Girard's theorem (not formalised here) this is the solid angle of the corner (the area that the
 corner cuts out of the unit sphere about `A`); the whole sphere is `4π` -/
 noncomputable def cornerExcess (A B C D : Space) : ℝ :=
   dihedral A B C D + dihedral A C B D + dihedral A D B C - π
@@ -498,7 +498,7 @@ theorem sommerville1_solidAngles :
       cornerExcess (!₂[0, 0, 2] : Space) (!₂[0, 0, 0] : Space) (!₂[1, 1, 1] : Space) (!₂[1, -1, 1] : Space) = 4 * π / 24 := by
   sorry
 
-/-- **Sommerville's solid angles of No. 2** (1923, p. 56): `1/48, 1/48, 1/24, 1/8` of the whole; in the lettering of `sommerville2_table` the corners `A, B, C, D` have `1/48, 1/24, 1/8, 1/48` -/
+/-- **Sommerville's solid angles of No. 2** (1923, p. 56): `1/48, 1/48, 1/24, 1/8` of the whole (`4π`), as the spherical excess `cornerExcess`; in the lettering of `sommerville2_table` the corners `A, B, C, D` have `1/48, 1/24, 1/8, 1/48` -/
 theorem sommerville2_solidAngles :
     cornerExcess (!₂[1, 1, 1] : Space) (!₂[0, 0, 0] : Space) (!₂[0, 0, 1] : Space) (!₂[1, -1, 1] : Space) = 4 * π / 48 ∧
       cornerExcess (!₂[0, 0, 0] : Space) (!₂[1, 1, 1] : Space) (!₂[0, 0, 1] : Space) (!₂[1, -1, 1] : Space) = 4 * π / 24 ∧
@@ -539,7 +539,7 @@ theorem sommerville4_in_no_family (a k : ℝ) (τ : Equiv.Perm (Fin 4)) :
       dist (![(!₂[0, 0, 0] : Space), (!₂[1, 1, 1] : Space), (!₂[1, -1, 1] : Space), (!₂[1/2, 0, 1] : Space)] (τ i)) (![(!₂[0, 0, 0] : Space), (!₂[1, 1, 1] : Space), (!₂[1, -1, 1] : Space), (!₂[1/2, 0, 1] : Space)] (τ j))) := by
   sorry
 
-/-- **`T₂` is unsymmetric** (Goldberg 1974, Table I and p. 349), in the form of lengths: the only order `τ` of the corners of `T₂` (lettering of `baumgartnerT2_table`) that keeps all six lengths is the identity. (A congruence of `T₂` with its mirror image would give a symmetry of `T₂` that reverses orientation, and a symmetry carries corners to corners keeping the lengths; so `T₂` is not congruent to its mirror image.) -/
+/-- **`T₂` is unsymmetric** (Goldberg 1974, Table I and p. 349), in the form of lengths: the only order `τ` of the corners of `T₂` (lettering of `baumgartnerT2_table`) that keeps all six lengths is the identity. (A direct congruence of `T₂` with its mirror image would give a symmetry of `T₂` that reverses orientation, and a symmetry carries corners to corners keeping the lengths; so `T₂` is not directly congruent to its mirror image.) -/
 theorem baumgartnerT2_no_symmetry (τ : Equiv.Perm (Fin 4))
     (h : ∀ i j : Fin 4, dist (![(!₂[1, 1, 1] : Space), (!₂[0, 0, 0] : Space), (!₂[0, 0, 2] : Space), (!₂[1/2, -1/2, 3/2] : Space)] (τ i)) (![(!₂[1, 1, 1] : Space), (!₂[0, 0, 0] : Space), (!₂[0, 0, 2] : Space), (!₂[1/2, -1/2, 3/2] : Space)] (τ j)) = dist (![(!₂[1, 1, 1] : Space), (!₂[0, 0, 0] : Space), (!₂[0, 0, 2] : Space), (!₂[1/2, -1/2, 3/2] : Space)] i) (![(!₂[1, 1, 1] : Space), (!₂[0, 0, 0] : Space), (!₂[0, 0, 2] : Space), (!₂[1/2, -1/2, 3/2] : Space)] j)) :
     τ = 1 := by
@@ -705,7 +705,7 @@ theorem hill_halves_orientation :
       ∀ g : Space ≃ᵃⁱ[ℝ] Space, g '' convexHull ℝ {(!₂[1/2, 0, 1] : Space), (!₂[0, 0, 1] : Space), (!₂[0, 0, 2] : Space), (!₂[1, 1, 1] : Space)} = convexHull ℝ {(!₂[1/2, 0, 1] : Space), (!₂[0, 0, 1] : Space), (!₂[0, 0, 0] : Space), (!₂[1, 1, 1] : Space)} → isoDet g = -1) := by
   sorry
 
-/-- **The parts of Goldberg's Table I: direct or mirror congruence** (`isoDet g` is the determinant of the isometry `g`; points as in `sommerville2_halves`, `sommerville4_quarters`, `baumgartnerT2_halves`). In order: the halves `PMRS`, `QMRS` of No. 1: there are a direct congruence and a mirror image (the part has a mirror symmetry); the halves `PMRS`, `PMTS` of No. 3: there are a direct congruence and a mirror image (the part has a mirror symmetry); the quarter `ZPRS` of No. 1 and the quarters `ZQRS`, `ZRPQ`, `ZSPQ`: there are a direct congruence and a mirror image (the part has a mirror symmetry); there are a direct congruence and a mirror image (the part has a mirror symmetry); there are a direct congruence and a mirror image (the part has a mirror symmetry); the halves `PRNQ`, `RPNS` of No. 1 (`T₂`): every congruence is direct (determinant `1`) -/
+/-- **The parts of Goldberg's Table I: direct or mirror congruence** (`isoDet g` is the determinant of the isometry `g`; points as in `sommerville2_halves`, `sommerville4_quarters`, `baumgartnerT2_halves`). Five pairs of parts, each with both a direct congruence and a mirror image between the two parts (the part has a mirror symmetry): the halves `PMRS`, `QMRS` of No. 1; the halves `PMRS`, `PMTS` of No. 3; the quarter `ZPRS` of No. 1 with each of the quarters `ZQRS`, `ZRPQ`, `ZSPQ`. Then the halves `PRNQ`, `RPNS` of No. 1 (`T₂`): a direct congruence exists and every congruence is direct (determinant `1`) -/
 theorem tableI_parts_orientation :
     ((∃ g : Space ≃ᵃⁱ[ℝ] Space, isoDet g = 1 ∧ g '' convexHull ℝ {(!₂[0, 0, 0] : Space), (!₂[0, 0, 1] : Space), (!₂[1, 1, 1] : Space), (!₂[1, -1, 1] : Space)} = convexHull ℝ {(!₂[0, 0, 2] : Space), (!₂[0, 0, 1] : Space), (!₂[1, 1, 1] : Space), (!₂[1, -1, 1] : Space)}) ∧
       ∃ g : Space ≃ᵃⁱ[ℝ] Space, isoDet g = -1 ∧ g '' convexHull ℝ {(!₂[0, 0, 0] : Space), (!₂[0, 0, 1] : Space), (!₂[1, 1, 1] : Space), (!₂[1, -1, 1] : Space)} = convexHull ℝ {(!₂[0, 0, 2] : Space), (!₂[0, 0, 1] : Space), (!₂[1, 1, 1] : Space), (!₂[1, -1, 1] : Space)}) ∧

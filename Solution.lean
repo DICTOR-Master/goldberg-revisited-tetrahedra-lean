@@ -46,7 +46,7 @@ of the third family). `dihedral p q r s` is the dihedral angle of the tetrahedro
 Goldberg's Table I prints. In Baumgartner's `T₂` (corners `P (0, 0, 0)`, `R (1, 1, 1)`, `N (1/2, -1/2, 3/2)`,
 `Q (0, 0, 2)`; Goldberg's letters `A = R`, `B = P`, `C = Q`, `D = N`) the angle at `AD = RN` is obtuse, with
 cosine `-√3/6`, and the angle at `BD = PN` is acute, with cosine `√3/6`; Table I prints `AD = 90° - φ` and
-`BD = 90° + φ` with `φ > 0`. The six angles of `T₂` sum to `7π/3`; `T₂` is the member `α = π/3` (`a² = 1/8`, scale `2√6/3`) of Goldberg's third family, where his Table II prints the sum
+`BD = 90° + φ`: exchanged for `φ > 0` (the cell that defines `φ` is cut off in the copy read; `sin φ = √3/6` is the value of Table II at `α = π/3`). The six angles of `T₂` sum to `7π/3`; `T₂` is the member `α = π/3` (`a² = 1/8`, scale `2√6/3`) of Goldberg's third family, where his Table II prints the sum
 `7π/3 - α = 2π` and `goldbergTetra3_dihedralSum` gives `8π/3 - α = 7π/3`; that `T₂` is this member is read from the
 lengths of `goldbergTetra3_table` and `baumgartnerT2_table`, and is the compared statement
 `goldbergTetra3_member_baumgartnerT2`.

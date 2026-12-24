@@ -137,7 +137,7 @@ noncomputable def triArea (p q r : Space) : ℝ :=
   √(inner ℝ (q - p) (q - p) * inner ℝ (r - p) (r - p) - inner ℝ (q - p) (r - p) ^ 2) / 2
 
 /-- **the spherical excess of the corner `A` of the tetrahedron `A B C D`**: the sum of the dihedral angles at the
-three edges through `A`, minus `π`. By Girard's theorem this is the solid angle of the corner (the area that the
+three edges through `A`, minus `π`. By Girard's theorem (not formalised here) this is the solid angle of the corner (the area that the
 corner cuts out of the unit sphere about `A`); the whole sphere is `4π` -/
 noncomputable def cornerExcess (A B C D : Space) : ℝ :=
   dihedral A B C D + dihedral A C B D + dihedral A D B C - π
