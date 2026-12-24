@@ -18,7 +18,7 @@ Goldberg's screw is a direct isometry.
 Lean `v4.35.0-rc2`, Mathlib `v4.35.0-rc2`. No `sorry` outside `Challenge.lean`, no `native_decide`; axioms
 `propext`, `Classical.choice`, `Quot.sound` only.
 
-## Compared statements (`Challenge.lean`, `Solution.lean`, `comparator.json`: 91 theorems, 33 definitions and 3 abbreviations)
+## Compared statements (`Challenge.lean`, `Solution.lean`, `comparator.json`: 91 selected theorems; the 33 definitions and 3 abbreviations are part of the statement file)
 
 * `goldbergTetra1_fillsSpace`, `goldbergTetra2_fillsSpace`, `goldbergTetra3_fillsSpace` (every `a > 0`).
 * `sommerville1_fillsSpace` to `sommerville4_fillsSpace`, `baumgartnerT2_fillsSpace`.

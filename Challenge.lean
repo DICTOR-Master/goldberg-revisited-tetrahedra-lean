@@ -47,8 +47,8 @@ printed.
 
 **Congruence.** Six lengths in a vertex order fix a tetrahedron up to an isometry of space
 (`congruent_of_six_lengths`, `similar_of_scaled_lengths`), a congruence of tetrahedra carries corners to corners
-(`congruence_carries_corners`), and the sign of the determinant of the edge vectors tells a direct congruence from a
-mirror image (`congruence_determinant`); the identifications, "in no family", "unsymmetric", Hill's mirror images,
+(`congruence_carries_corners`), and an isometry multiplies the determinant of the edge vectors by its own determinant
+(`congruence_determinant`), so for corners not in one plane the signs tell a direct congruence from a mirror image; the identifications, "in no family", "unsymmetric", Hill's mirror images,
 Goldberg's screw and the half-turn are stated as congruences of sets.
 
 **The Dehn invariants.** `dehnInvariant P`, defined from the set `P` alone, is zero for every member of the three
@@ -659,7 +659,8 @@ theorem hill_first_type_volume (r : ℝ) (hr : 0 < r) (hr3 : r ^ 2 < 3) :
 `CongruentSets P Q`: an isometry of space carries `P` onto `Q`; `scaleSet k P` is `k` times `P`; `isoDet g` is the
 determinant of the isometry `g` (`1` direct, `-1` mirror image); `edgeDet A B C D` is the determinant of the edge
 vectors. Six lengths in a vertex order give a congruence; a congruence of tetrahedra carries corners to corners;
-the sign of the determinant tells a direct congruence from a mirror image. With these: Hill's three types and the
+an isometry multiplies the determinant of the edge vectors by its own determinant, so for corners not in one plane the signs
+tell a direct congruence from a mirror image. With these: Hill's three types and the
 special members as congruences, No. 2 and No. 4 congruent to no similar copy of a member, `T₂` with no symmetry,
 Hill's halves as mirror images, the parts of Table I, Goldberg's screw and the half-turn of `ABCD`, and the
 correspondence of Hill's `r` with Goldberg's `a`. -/
@@ -670,7 +671,7 @@ theorem congruent_of_six_lengths (A B C D A' B' C' D' : Space) (hAB : dist A B =
       g '' convexHull ℝ {A, B, C, D} = convexHull ℝ {A', B', C', D'} := by
   sorry
 
-/-- **`ScaledLengths` gives a similarity.** If `k ≥ 0` times the six lengths of `A B C D` are `l₁, …, l₆` (`ScaledLengths`), every tetrahedron `A' B' C' D'` with the six lengths `l₁, …, l₆` in this order is the image of `k` times `A B C D` under an isometry of space, corner by corner. (So each `ScaledLengths` theorem of this file says: every tetrahedron with the printed lengths is congruent to `k` times the stated solid.) -/
+/-- **`ScaledLengths` identifies the scaled solid up to isometry** (a similarity when `k > 0`; at `k = 0` the scaled solid is a single point). If `k ≥ 0` times the six lengths of `A B C D` are `l₁, …, l₆` (`ScaledLengths`), every tetrahedron `A' B' C' D'` with the six lengths `l₁, …, l₆` in this order is the image of `k` times `A B C D` under an isometry of space, corner by corner. (So each `ScaledLengths` theorem of this file, all with `k > 0`, says: every tetrahedron with the printed lengths is congruent to `k` times the stated solid, a similarity.) -/
 theorem similar_of_scaled_lengths (k : ℝ) (hk : 0 ≤ k) (A B C D : Space) (lAB lAC lAD lBC lBD lCD : ℝ)
     (h : ScaledLengths k A B C D lAB lAC lAD lBC lBD lCD) (A' B' C' D' : Space)
     (hAB : dist A' B' = lAB) (hAC : dist A' C' = lAC) (hAD : dist A' D' = lAD) (hBC : dist B' C' = lBC)
@@ -686,7 +687,7 @@ theorem congruence_carries_corners (A B C D A' B' C' D' : Space) (g : Space ≃�
     g '' {A, B, C, D} = {A', B', C', D'} := by
   sorry
 
-/-- **Direct or mirror image, by the sign of the determinant of the edge vectors.** An isometry `g` of space multiplies the determinant of the edge vectors of every tetrahedron by its own determinant `isoDet g`: the congruence is direct when the two determinants agree and a mirror image when they are opposite -/
+/-- **Direct or mirror image, by the sign of the determinant of the edge vectors.** An isometry `g` of space multiplies the determinant of the edge vectors of every tetrahedron by its own determinant `isoDet g`: the identity holds for all four points, coplanar or not. When the source determinant is nonzero (corners not in one plane), the sign comparison determines the orientation of the given correspondence of corners: direct when the two determinants agree, a mirror image when they are opposite. (For coplanar corners both determinants are zero, and the reflection in their plane fixes every corner and reverses orientation.) -/
 theorem congruence_determinant (g : Space ≃ᵃⁱ[ℝ] Space) (A B C D : Space) :
     edgeDet (g A) (g B) (g C) (g D) = isoDet g * edgeDet A B C D := by
   sorry

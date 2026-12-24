@@ -60,8 +60,8 @@ printed.
 
 **Congruence.** Six lengths in a vertex order fix a tetrahedron up to an isometry of space
 (`congruent_of_six_lengths`, `similar_of_scaled_lengths`), a congruence of tetrahedra carries corners to corners
-(`congruence_carries_corners`), and the sign of the determinant of the edge vectors tells a direct congruence from a
-mirror image (`congruence_determinant`); the identifications, "in no family", "unsymmetric", Hill's mirror images,
+(`congruence_carries_corners`), and an isometry multiplies the determinant of the edge vectors by its own determinant
+(`congruence_determinant`), so for corners not in one plane the signs tell a direct congruence from a mirror image; the identifications, "in no family", "unsymmetric", Hill's mirror images,
 Goldberg's screw and the half-turn are stated as congruences of sets.
 
 **The Dehn invariants.** `dehnInvariant P`, defined from the set `P` alone, is zero for every member of the three

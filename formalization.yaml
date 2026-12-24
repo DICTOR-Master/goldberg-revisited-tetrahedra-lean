@@ -16,8 +16,11 @@ project:
     of the exact solid (Table II for every a > 0; as printed except the
     angles of T2 at AD and BD), with the
     angle sums; the printed values that are wrong (the sum of Sommerville No. 4,
-    the sum of the third family, the angles of T2 at AD and BD) are proved to
-    fail. Hill's three types of 1895 are proved to be Goldberg's three families
+    the sum of the third family) are proved to fail. For T2 the angle at AD is
+    proved obtuse and the angle at BD acute, so the printed formulas for these two
+    angles are exchanged when phi > 0; the consulted copy cuts off Table I's
+    definition of phi, and the value used for the exact comparison is
+    reconstructed from Table II. Hill's three types of 1895 are proved to be Goldberg's three families
     (six lengths in a vertex order, with Hill's scale), and Hill's MABD to be
     Sommerville No. 4; two exchanged values of Edmonds (2007) are decided.
     The other printed values hold as printed and are compared theorems:
