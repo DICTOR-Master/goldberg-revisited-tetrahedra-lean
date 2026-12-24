@@ -17,7 +17,7 @@ inner products, and the cosine of the angle; the angle then follows from the inj
 * **Baumgartner's `T₂`** `P R N Q`: the angles are `π/6` at `PR`, `arccos (√3/6)` at `PN`, `π/2` at `PQ`,
   `π - arccos (√3/6)` at `RN`, `π/3` at `RQ` and `NQ`; the sum is `7π/3` (420°). In Goldberg's lettering of Table I
   (`A = R`, `B = P`, `C = Q`, `D = N`) the edge `AD = RN` carries the obtuse angle and `BD = PN` the acute one;
-  the table prints `AD = 90° - φ`, `BD = 90° + φ` with `φ > 0`, the two exchanged.
+  the table prints `AD = 90° - φ`, `BD = 90° + φ`: exchanged for `φ > 0` (the cell that defines `φ` is cut off in the copy read).
 -/
 
 namespace GoldbergRevisited
